@@ -1,0 +1,11 @@
+{
+  "id": 10007,
+  "name": "大喵唢呐",
+  "family": "wind",
+  "sustain": true,
+  "suggestedPolyphony": 1,
+  "layouts": [
+    { "keys": "QWERTYU ASDFGHJ", "rowC": [72, 60] }
+  ],
+  "actions": { "PitchBend": [] }
+}

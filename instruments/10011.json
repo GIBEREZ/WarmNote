@@ -1,0 +1,9 @@
+{
+  "id": 10011,
+  "name": "铃鼓",
+  "family": "percussion",
+  "sustain": false,
+  "suggestedPolyphony": null,
+  "layouts": [],
+  "actions": { "Tap": [], "Shake": [] }
+}

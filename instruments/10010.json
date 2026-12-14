@@ -1,0 +1,10 @@
+{
+  "id": 10010,
+  "name": "风翎鼓",
+  "family": "percussion",
+  "sustain": false,
+  "suggestedPolyphony": null,
+  "rhythmBpms": [60, 80, 100, 120, 140],
+  "layouts": [],
+  "actions": { "SwitchMode": ["Tab"], "Drum": ["A", "S", "D", "F", "H", "J", "K", "L"] }
+}

@@ -1,0 +1,13 @@
+{
+  "id": 10005,
+  "releaseGapMs": 24,
+  "minHoldMs": 75,
+  "name": "横笛",
+  "family": "wind",
+  "sustain": true,
+  "suggestedPolyphony": 1,
+  "layouts": [
+    { "keys": "QWERTYU ASDFGHJ", "rowC": [84, 72] }
+  ],
+  "actions": { "Tremolo": ["Shift"] }
+}

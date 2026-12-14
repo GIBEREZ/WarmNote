@@ -1,0 +1,13 @@
+{
+  "id": 10009,
+  "releaseGapMs": 20,
+  "minHoldMs": 140,
+  "name": "口琴",
+  "family": "wind",
+  "sustain": true,
+  "suggestedPolyphony": 1,
+  "layouts": [
+    { "keys": "QWERTYU ASDFGHJ", "rowC": [72, 60] }
+  ],
+  "actions": {}
+}

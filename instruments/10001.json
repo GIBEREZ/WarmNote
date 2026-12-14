@@ -1,0 +1,12 @@
+{
+  "id": 10001,
+  "releaseGapMs": 12,
+  "name": "竖琴",
+  "family": "plucked",
+  "sustain": false,
+  "suggestedPolyphony": 2,
+  "layouts": [
+    { "keys": "QWERTYU ASDFGHJ ZXCVBNM", "rowC": [72, 60, 48] }
+  ],
+  "actions": { "AutoPlay": ["Tab"] }
+}

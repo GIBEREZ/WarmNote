@@ -1,0 +1,12 @@
+{
+  "id": 10006,
+  "name": "里拉琴",
+  "family": "plucked",
+  "sustain": false,
+  "suggestedPolyphony": 4,
+  "layouts": [
+    { "keys": "QWERTYU ASDFGHJ ZXCVBNM", "rowC": [72, 60, 48] },
+    { "keys": "QWERTYU ASDFGHJ", "rowC": [72, 60] }
+  ],
+  "actions": {}
+}

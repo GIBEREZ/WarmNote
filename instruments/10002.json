@@ -1,0 +1,12 @@
+{
+  "id": 10002,
+  "name": "电吉他",
+  "family": "electricGuitar",
+  "sustain": true,
+  "suggestedPolyphony": 2,
+  "layouts": [
+    { "keys": "QWERTYU ASDFGHJ ZXCVBNM", "rowC": [72, 60, 48] },
+    { "keys": "QWERTYU ASDFGHJ", "rowC": [72, 60] }
+  ],
+  "actions": { "PowerChord": ["1", "2", "3", "4", "5", "6", "7"], "Distortion": [] }
+}
