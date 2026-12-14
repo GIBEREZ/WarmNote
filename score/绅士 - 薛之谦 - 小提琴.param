@@ -1,0 +1,598 @@
+name 绅士 - 薛之谦
+duration_ms 291053
+instrument 10004
+1464750897
+1 35 553
+
+# 由 WarmNote 写出。
+meta 456 4 32 80
+layout QWERTYU ASDFGHJ ZXCVBNM
+
+section part1 16
+1 part1_001 : KeyCodeInput 4 - - - -
+1 part1_002 : KeyCodeInput 4 - - - -
+1 part1_003 : Hold 4 - - C@377 -
+1 part1_004 : Hold 4 - - C+N@247 -
+2 part1_005 : Hold 4 C@526 - - -; Hold 4 N@1578 - - -
+1 part1_006 : Hold 4 D@526 - - -
+1 part1_007 : Hold 4 Q@1052 - - -
+1 part1_008 : Hold 4 H@526 - - -
+2 part1_009 : Hold 4 B@526 - - -; Hold 4 M@1052 - - -
+1 part1_010 : Hold 4 S@526 - - -
+2 part1_011 : Hold 4 G@344 - - -; Hold 4 W@1052 - - -
+1 part1_012 : Hold 4 J@526 - - -
+2 part1_013 : Hold 4 V@526 - - -; Hold 4 B@1052 - - -
+1 part1_014 : Hold 4 A@526 - - -
+2 part1_015 : Hold 4 F@526 - - -; Hold 4 H@1052 - - -
+1 part1_016 : Hold 4 A@526 - - -
+section part2 16
+2 part2_001 : Hold 4 Q@526 - - -; Hold 4 R@1315 - - -
+1 part2_002 : Hold 4 F@526 - - -
+1 part2_003 : Hold 4 H@526 - Q@263 -
+2 part2_004 : Hold 4 C@263 - N@247 -; Hold 4 W@511 - - -
+2 part2_005 : Hold 4 C@526 - - -; Hold 4 N@1052 - - -
+1 part2_006 : Hold 4 D@526 - - -
+2 part2_007 : Hold 4 Q@526 - - -; Hold 4 E@1052 - - -
+1 part2_008 : Hold 4 H@526 - - -
+2 part2_009 : Hold 4 S@510 - - -; Hold 4 B@1052 - - -
+1 part2_010 : Hold 4 S@526 - - -
+2 part2_011 : KeyCodeInput 4 G - - -; Hold 4 W@526 - - -
+1 part2_012 : Hold 4 M+G@526 - - -
+2 part2_013 : Hold 4 A@510 - - -; Hold 4 V@1052 - - -
+1 part2_014 : Hold 4 A@1052 - - -
+1 part2_015 : Hold 4 F@1052 - - -
+1 part2_016 : Hold 4 H@526 - - -
+section part3 16
+2 part3_001 : Hold 4 R@2035 - - -; Hold 4 Q@2224 - - -
+1 part3_002 : KeyCodeInput 4 - - - -
+1 part3_003 : KeyCodeInput 4 - - - -
+1 part3_004 : KeyCodeInput 4 - - - -
+1 part3_005 : Hold 4 Z@526 - - -
+2 part3_006 : Hold 4 D@123 - D@123 -; Hold 4 B@526 - - -
+2 part3_007 : Hold 4 D@156 - F@182 -; Hold 4 E@1143 - - -
+1 part3_008 : Hold 4 G@274 - - -
+1 part3_009 : Hold 4 M@526 - - -
+2 part3_010 : Hold 4 S@116 - S@125 -; Hold 4 D@526 - - -
+2 part3_011 : Hold 4 S@129 - D@160 -; Hold 4 T@526 - - -
+2 part3_012 : Hold 4 F@257 - - -; Hold 4 J@623 - - -
+1 part3_013 : Hold 4 N@526 - - -
+2 part3_014 : Hold 4 A@107 - A@114 -; Hold 4 D@526 - - -
+2 part3_015 : Hold 4 A@151 - S@129 -; Hold 4 E@526 - - -
+2 part3_016 : Hold 4 D@289 - - -; Hold 4 Q@586 - - -
+section part4 16
+1 part4_001 : Hold 4 B@526 - - -
+2 part4_002 : Hold 4 D@325 - - -; Hold 4 S@510 - - -
+2 part4_003 : Hold 4 S@228 - A@248 -; Hold 4 W@789 - - -
+2 part4_004 : Hold 4 J@263 - N@246 -; Hold 4 - - G@346 -
+1 part4_005 : Hold 4 V@1052 - - -
+1 part4_006 : Hold 4 A@526 - - -
+2 part4_007 : Hold 4 F@465 - - -; Hold 4 Q@526 - - -
+2 part4_008 : Hold 4 N@239 - B@272 -; Hold 4 H@616 - - -
+1 part4_009 : KeyCodeInput 4 - - - -
+2 part4_010 : Hold 4 N@178 - A@349 -; Hold 4 S@526 - - -
+2 part4_011 : Hold 4 W@263 - J@263 -; Hold 4 - - S@721 -
+1 part4_012 : Hold 4 G@263 - A@594 -
+1 part4_013 : Hold 4 Z@526 - - -
+2 part4_014 : Hold 4 D@92 - D@92 -; Hold 4 B@526 - - -
+2 part4_015 : Hold 4 D@103 - F@154 -; Hold 4 E@263 - Q@888 -
+1 part4_016 : Hold 4 G@221 - - -
+section part5 16
+1 part5_001 : Hold 4 M@526 - - -
+2 part5_002 : Hold 4 S@101 - S@101 -; Hold 4 D@526 - - -
+2 part5_003 : Hold 4 S@136 - D@138 -; Hold 4 T@526 - - -
+2 part5_004 : Hold 4 F@226 - - -; Hold 4 J@645 - - -
+1 part5_005 : Hold 4 N@526 - - -
+2 part5_006 : Hold 4 A@110 - A@101 -; Hold 4 D@526 - - -
+2 part5_007 : Hold 4 A@123 - S@136 -; Hold 4 E@526 - - -
+2 part5_008 : Hold 4 D@241 - H@263 -; Hold 4 Q@526 - - -
+2 part5_009 : Hold 4 C@263 - M@789 -; Hold 4 S@458 - - -
+1 part5_010 : Hold 4 D@417 - - -
+2 part5_011 : Hold 4 S@353 - - -; Hold 4 J@526 - - -
+2 part5_012 : Hold 4 D@186 - N@704 -; Hold 4 G@526 - - -
+1 part5_013 : Hold 4 V@1578 - - -
+1 part5_014 : Hold 4 A@526 - - -
+1 part5_015 : Hold 4 Q@1114 - - -
+1 part5_016 : Hold 4 H@263 - B@112 -
+section part6 16
+1 part6_001 : Hold 4 B@340 - - -
+2 part6_002 : Hold 4 N@123 - A@307 -; Hold 4 S@526 - - -
+1 part6_003 : Hold 4 W@526 - S@634 -
+1 part6_004 : Hold 4 J@263 - A@533 -
+1 part6_005 : Hold 4 N@526 - - -
+2 part6_006 : Hold 4 M@114 - A@272 -; Hold 4 D@526 - - -
+1 part6_007 : Hold 4 E@526 - - -
+2 part6_008 : Hold 4 M@140 - A@268 -; Hold 4 Q@526 - - -
+1 part6_009 : Hold 4 B@526 - - -
+2 part6_010 : Hold 4 M@121 - A@281 -; Hold 4 G@526 - - -
+1 part6_011 : Hold 4 W@526 - - -
+2 part6_012 : Hold 4 B@112 - B@360 -; Hold 4 G@526 - - -
+1 part6_013 : Hold 4 V@526 - S@116 -
+2 part6_014 : Hold 4 S@154 - A@112 -; Hold 4 A@247 - - -
+2 part6_015 : Hold 4 S@158 - D@136 -; Hold 4 Q@945 - - -
+1 part6_016 : Hold 4 H@263 - S@546 -
+section part7 16
+1 part7_001 : Hold 4 N@263 - D@588 -
+1 part7_002 : Hold 4 H@522 - - -
+1 part7_003 : Hold 4 B@526 - - -
+2 part7_004 : Hold 4 G@526 - - -; Hold 4 A@557 - - -
+1 part7_005 : Hold 4 N@526 - - -
+2 part7_006 : Hold 4 M@116 - A@463 -; Hold 4 H@526 - - -
+1 part7_007 : Hold 4 Q@526 - - -
+2 part7_008 : Hold 4 M@125 - A@364 -; Hold 4 H@526 - - -
+1 part7_009 : Hold 4 B@526 - - -
+2 part7_010 : Hold 4 M@110 - A@419 -; Hold 4 G@526 - - -
+1 part7_011 : Hold 4 W@526 - S@425 -
+2 part7_012 : Hold 4 J@263 - M@92 -; Hold 4 - - S@2024 -
+1 part7_013 : Hold 4 A@116 - A@123 -
+1 part7_014 : Hold 4 A@247 - A@118 -
+1 part7_015 : Hold 4 Q@263 - A@110 -
+1 part7_016 : Hold 4 H@526 - A@121 -
+section part8 16
+2 part8_001 : Hold 4 B@1052 - - -; Hold 4 W@2066 - - -
+1 part8_002 : KeyCodeInput 4 - - - -
+1 part8_003 : Hold 4 S@1096 - - -
+1 part8_004 : KeyCodeInput 4 - - - -
+1 part8_005 : Hold 4 A@526 - - -
+2 part8_006 : Hold 4 D@140 - S@118 -; Hold 4 G@263 - Q@263 -
+2 part8_007 : Hold 4 S@206 - A@147 -; Hold 4 T@263 - G@175 -
+2 part8_008 : Hold 4 S@118 - Q@263 -; Hold 4 E@263 - D@364 -
+1 part8_009 : Hold 4 C@526 - M@110 -
+2 part8_010 : Hold 4 M@107 - M@88 -; Hold 4 D@263 - J@263 -
+2 part8_011 : Hold 4 M@105 - S@186 -; Hold 4 T@263 - D@263 -
+2 part8_012 : Hold 4 A@94 - J@263 -; Hold 4 E@263 - A@664 -
+1 part8_013 : Hold 4 N@263 - M@355 -
+2 part8_014 : Hold 4 H@263 - Q@263 -; Hold 4 - - N@1007 -
+1 part8_015 : Hold 4 E@263 - D@263 -
+1 part8_016 : Hold 4 Q@533 - H@259 -
+section part9 16
+1 part9_001 : Hold 4 B@526 - S@263 -
+2 part9_002 : Hold 4 C+G@263 - M@263 -; Hold 4 - - J@329 -
+2 part9_003 : Hold 4 W@263 - X@145 -; Hold 4 - - S@195 -
+2 part9_004 : Hold 4 X@263 - G@263 -; Hold 4 J@454 - - -
+2 part9_005 : Hold 4 Z@263 - B@263 -; Hold 4 C@526 - - -
+2 part9_006 : Hold 4 D@160 - S@116 -; Hold 4 A@263 - G@263 -
+2 part9_007 : Hold 4 S@149 - A@136 -; Hold 4 E@526 - - -
+2 part9_008 : Hold 4 S@129 - G@241 -; Hold 4 Q@263 - D@388 -
+2 part9_009 : Hold 4 C@263 - S@88 -; Hold 4 - - M@263 -
+2 part9_010 : Hold 4 S@96 - A@158 -; Hold 4 D@263 - J@263 -
+2 part9_011 : Hold 4 S@107 - A@127 -; Hold 4 T@263 - D@263 -
+2 part9_012 : Hold 4 S@107 - J@263 -; Hold 4 E@263 - G@485 -
+2 part9_013 : Hold 4 N@263 - S@171 -; Hold 4 - - D@247 -
+2 part9_014 : Hold 4 H@263 - Q@263 -; Hold 4 D@803 - - -
+1 part9_015 : Hold 4 E@789 - - -
+1 part9_016 : Hold 4 Q@263 - M+H@263 -
+section part10 16
+2 part10_001 : Hold 4 Z@263 - S@263 -; Hold 4 B@526 - - -
+2 part10_002 : Hold 4 C@263 - J@263 -; Hold 4 G@384 - - -
+2 part10_003 : Hold 4 N@263 - S@263 -; Hold 4 W@526 - - -
+2 part10_004 : Hold 4 C+J@263 - B@94 -; Hold 4 - - G@263 -
+2 part10_005 : Hold 4 N@123 - B@110 -; Hold 4 V@263 - A@263 -
+2 part10_006 : Hold 4 N@121 - B@110 -; Hold 4 F@263 - H@263 -
+2 part10_007 : Hold 4 N@191 - V@202 -; Hold 4 E@263 - F@263 -
+2 part10_008 : Hold 4 N@186 - H@263 -; Hold 4 Q@263 - D@423 -
+1 part10_009 : Hold 4 B@526 - S@101 -
+2 part10_010 : Hold 4 G@263 - J@331 -; Hold 4 S@340 - - -
+1 part10_011 : Hold 4 W@553 - G@164 -
+2 part10_012 : Hold 4 J@263 - M@105 -; Hold 4 - - W@263 -
+2 part10_013 : Hold 4 M@138 - N@118 -; Hold 4 C@263 - M@247 -
+2 part10_014 : Hold 4 M@99 - N@125 -; Hold 4 D@263 - G@263 -
+2 part10_015 : Hold 4 M@151 - B@134 -; Hold 4 E@263 - D@263 -
+2 part10_016 : Hold 4 M@105 - G@263 -; Hold 4 J@263 - S@419 -
+section part11 16
+2 part11_001 : Hold 4 N@263 - A@110 -; Hold 4 - - D@263 -
+2 part11_002 : Hold 4 H@263 - Q@268 -; Hold 4 A@471 - - -
+1 part11_003 : Hold 4 E@789 - D@206 -
+2 part11_004 : Hold 4 Q@263 - B@112 -; Hold 4 - - H@263 -
+2 part11_005 : Hold 4 N@107 - M@112 -; Hold 4 X@263 - N@263 -
+2 part11_006 : Hold 4 A@121 - N@147 -; Hold 4 S@263 - H@263 -
+2 part11_007 : Hold 4 A@140 - S@263 -; Hold 4 R@263 - D@296 -
+2 part11_008 : Hold 4 W@263 - H@263 -; Hold 4 - - S@958 -
+1 part11_009 : Hold 4 B@526 - - -
+2 part11_010 : Hold 4 G@263 - M@92 -; Hold 4 - - J@263 -
+2 part11_011 : Hold 4 M@99 - M@129 -; Hold 4 W@263 - S@156 -
+2 part11_012 : Hold 4 A@121 - G@263 -; Hold 4 J@263 - S@557 -
+1 part11_013 : Hold 4 Z@263 - B@526 -
+2 part11_014 : Hold 4 A@114 - G@263 -; Hold 4 - - A@601 -
+1 part11_015 : Hold 4 E@1052 - - -
+1 part11_016 : Hold 4 Q@263 - G@263 -
+section part12 16
+2 part12_001 : Hold 4 W@397 - - -; Hold 4 X@526 - - -
+2 part12_002 : Hold 4 W@399 - - -; Hold 4 S@526 - - -
+2 part12_003 : Hold 4 G@263 - S@263 -; Hold 4 W@386 - - -
+2 part12_004 : Hold 4 W@504 - - -; Hold 4 B@526 - - -
+1 part12_005 : Hold 4 Z+C@526 - - -
+3 part12_006 : KeyCodeInput 4 - - S -; Hold 4 D@132 - A@263 -; Hold 4 B@263 - - -
+2 part12_007 : Hold 4 S@107 - A@112 -; Hold 4 E@526 - - -
+2 part12_008 : Hold 4 S@112 - G@259 -; Hold 4 Q@263 - D@287 -
+2 part12_009 : KeyCodeInput 4 - - M -; Hold 4 B@263 - S@263 -
+3 part12_010 : KeyCodeInput 4 M - - -; Hold 4 G@263 - M@86 -; Hold 4 - - J@263 -
+2 part12_011 : Hold 4 M@92 - S@202 -; Hold 4 W@526 - - -
+2 part12_012 : Hold 4 A@94 - G@263 -; Hold 4 J@263 - A@535 -
+1 part12_013 : Hold 4 N@263 - C@232 -
+2 part12_014 : Hold 4 H@263 - Q@243 -; Hold 4 N@993 - - -
+1 part12_015 : Hold 4 E@263 - D@524 -
+1 part12_016 : Hold 4 Q@555 - H@263 -
+section part13 16
+1 part13_001 : Hold 4 B@789 - S@263 -
+1 part13_002 : Hold 4 G@789 - J@263 -
+1 part13_003 : Hold 4 T@1081 - W@263 -
+1 part13_004 : Hold 4 J@263 - W@263 -
+1 part13_005 : Hold 4 Z@526 - B@263 -
+2 part13_006 : Hold 4 D@175 - S@94 -; Hold 4 A@263 - G@263 -
+2 part13_007 : Hold 4 S@143 - A@147 -; Hold 4 E@526 - - -
+2 part13_008 : Hold 4 S@114 - G@263 -; Hold 4 Q@263 - D@285 -
+1 part13_009 : Hold 4 B@526 - S@83 -
+2 part13_010 : Hold 4 S@151 - A@121 -; Hold 4 G@263 - J@263 -
+2 part13_011 : Hold 4 S@116 - A@140 -; Hold 4 W@263 - S@247 -
+2 part13_012 : Hold 4 S@101 - G@496 -; Hold 4 J@513 - - -
+2 part13_013 : Hold 4 N@263 - S@208 -; Hold 4 - - D@247 -
+2 part13_014 : Hold 4 H@263 - Q@217 -; Hold 4 D@1121 - - -
+1 part13_015 : Hold 4 E@526 - - -
+2 part13_016 : Hold 4 Y@160 - U@110 -; Hold 4 - - H@263 -
+section part14 16
+2 part14_001 : Hold 4 B@263 - S@263 -; Hold 4 U@434 - - -
+2 part14_002 : Hold 4 G@263 - J@250 -; Hold 4 Q@452 - - -
+1 part14_003 : Hold 4 W@526 - S@169 -
+2 part14_004 : Hold 4 J+E@263 - B@138 -; Hold 4 - - G@263 -
+2 part14_005 : Hold 4 N@112 - B@116 -; Hold 4 Y@263 - A@263 -
+2 part14_006 : Hold 4 N@101 - B@112 -; Hold 4 F@263 - H@263 -
+2 part14_007 : Hold 4 N@90 - V@167 -; Hold 4 R@263 - F@180 -
+2 part14_008 : Hold 4 N@147 - H@259 -; Hold 4 Q@263 - D@395 -
+2 part14_009 : Hold 4 B@263 - F@175 -; Hold 4 - - S@247 -
+2 part14_010 : Hold 4 G@263 - J@248 -; Hold 4 S@557 - - -
+1 part14_011 : Hold 4 W@789 - S@259 -
+2 part14_012 : Hold 4 J@263 - M@121 -; Hold 4 - - G@263 -
+2 part14_013 : Hold 4 M@154 - N@114 -; Hold 4 C@263 - M@247 -
+2 part14_014 : Hold 4 M@121 - N@136 -; Hold 4 D@263 - G@263 -
+2 part14_015 : Hold 4 M@143 - B@193 -; Hold 4 J@263 - D@263 -
+2 part14_016 : Hold 4 M@127 - J@257 -; Hold 4 G@263 - S@421 -
+section part15 16
+2 part15_001 : Hold 4 N@263 - A@132 -; Hold 4 - - D@263 -
+2 part15_002 : Hold 4 H@263 - Q@263 -; Hold 4 A@1061 - - -
+1 part15_003 : Hold 4 E@263 - D@226 -
+2 part15_004 : Hold 4 B@110 - B@107 -; Hold 4 - - H@263 -
+2 part15_005 : Hold 4 N@112 - B@140 -; Hold 4 V@263 - A@263 -
+2 part15_006 : Hold 4 N@134 - V@208 -; Hold 4 F@263 - H@263 -
+2 part15_007 : Hold 4 N@149 - F@213 -; Hold 4 R@263 - D@300 -
+2 part15_008 : Hold 4 H@263 - Q@263 -; Hold 4 - - S@706 -
+1 part15_009 : Hold 4 M@1036 - - -
+1 part15_010 : Hold 4 G@263 - J@263 -
+2 part15_011 : Hold 4 M@101 - M@127 -; Hold 4 W@526 - - -
+2 part15_012 : Hold 4 A@125 - G@257 -; Hold 4 J@263 - S@397 -
+2 part15_013 : Hold 4 Z@263 - A@182 -; Hold 4 - - B@526 -
+1 part15_014 : Hold 4 A@901 - G@263 -
+1 part15_015 : Hold 4 Q@586 - - -
+1 part15_016 : Hold 4 G@526 - E@263 -
+section part16 16
+2 part16_001 : Hold 4 Z@1827 - - -; Hold 4 Q@2035 - - -
+1 part16_002 : KeyCodeInput 4 - - - -
+1 part16_003 : KeyCodeInput 4 - - - -
+1 part16_004 : KeyCodeInput 4 - - - -
+2 part16_005 : Hold 4 V@526 - - -; Hold 4 N@1052 - - -
+1 part16_006 : Hold 4 A@526 - - -
+2 part16_007 : Hold 4 F@526 - - -; Hold 4 Q@1052 - - -
+1 part16_008 : Hold 4 H@526 - - -
+2 part16_009 : Hold 4 M@526 - - -; Hold 4 R@1578 - - -
+1 part16_010 : Hold 4 F@526 - - -
+1 part16_011 : Hold 4 Q@526 - - -
+2 part16_012 : Hold 4 H@471 - - -; Hold 4 N@510 - - -
+2 part16_013 : Hold 4 C@526 - - -; Hold 4 N@1052 - - -
+1 part16_014 : Hold 4 D@526 - - -
+2 part16_015 : Hold 4 Q@526 - - -; Hold 4 E@1035 - - -
+1 part16_016 : Hold 4 H@487 - - -
+section part17 16
+2 part17_001 : Hold 4 B@526 - - -; Hold 4 M@1052 - - -
+1 part17_002 : Hold 4 S@526 - - -
+2 part17_003 : Hold 4 J@263 - S@208 -; Hold 4 W@526 - - -
+2 part17_004 : Hold 4 G@476 - - -; Hold 4 N@526 - - -
+2 part17_005 : Hold 4 V@526 - - -; Hold 4 D@1052 - - -
+1 part17_006 : Hold 4 A@526 - - -
+2 part17_007 : Hold 4 Q@510 - - -; Hold 4 F@526 - - -
+2 part17_008 : KeyCodeInput 4 Q - - -; Hold 4 A@526 - - -
+2 part17_009 : Hold 4 H@526 - - -; Hold 4 R@895 - - -
+1 part17_010 : Hold 4 F@526 - - -
+2 part17_011 : Hold 4 Q@526 - - -; Hold 4 R@1029 - - -
+1 part17_012 : Hold 4 H@478 - - -
+1 part17_013 : Hold 4 Z@526 - - -
+2 part17_014 : Hold 4 D@92 - D@92 -; Hold 4 B@526 - - -
+2 part17_015 : Hold 4 D@103 - F@154 -; Hold 4 E@263 - Q@888 -
+1 part17_016 : Hold 4 G@221 - - -
+section part18 16
+1 part18_001 : Hold 4 M@526 - - -
+2 part18_002 : Hold 4 S@101 - S@101 -; Hold 4 D@526 - - -
+2 part18_003 : Hold 4 S@136 - D@138 -; Hold 4 T@526 - - -
+2 part18_004 : Hold 4 F@226 - - -; Hold 4 J@645 - - -
+1 part18_005 : Hold 4 N@526 - - -
+2 part18_006 : Hold 4 A@110 - A@101 -; Hold 4 D@526 - - -
+2 part18_007 : Hold 4 A@123 - S@136 -; Hold 4 E@526 - - -
+2 part18_008 : Hold 4 D@241 - H@263 -; Hold 4 Q@526 - - -
+2 part18_009 : Hold 4 C@263 - M@789 -; Hold 4 S@458 - - -
+1 part18_010 : Hold 4 D@417 - - -
+2 part18_011 : Hold 4 S@353 - - -; Hold 4 J@526 - - -
+2 part18_012 : Hold 4 D@186 - N@704 -; Hold 4 G@526 - - -
+1 part18_013 : Hold 4 V@1578 - - -
+1 part18_014 : Hold 4 A@526 - - -
+1 part18_015 : Hold 4 Q@1114 - - -
+1 part18_016 : Hold 4 H@263 - B@112 -
+section part19 16
+1 part19_001 : Hold 4 B@340 - - -
+2 part19_002 : Hold 4 N@123 - A@307 -; Hold 4 S@526 - - -
+1 part19_003 : Hold 4 W@526 - S@634 -
+1 part19_004 : Hold 4 J@263 - A@533 -
+1 part19_005 : Hold 4 E@263 - Q@235 -
+2 part19_006 : Hold 4 M@114 - Q@252 -; Hold 4 E@263 - A@272 -
+1 part19_007 : Hold 4 E@311 - Q@259 -
+2 part19_008 : Hold 4 M@140 - Q@263 -; Hold 4 E@263 - A@268 -
+1 part19_009 : Hold 4 W@300 - Q@263 -
+2 part19_010 : Hold 4 M@121 - Q@263 -; Hold 4 W@263 - A@281 -
+1 part19_011 : Hold 4 W@320 - Q@263 -
+2 part19_012 : Hold 4 B@112 - Q@263 -; Hold 4 W@263 - B@360 -
+2 part19_013 : Hold 4 E@263 - S@116 -; Hold 4 - - Q@263 -
+2 part19_014 : Hold 4 S@154 - A@112 -; Hold 4 E@263 - Q@263 -
+2 part19_015 : Hold 4 S@158 - D@136 -; Hold 4 E@263 - Q@263 -
+2 part19_016 : Hold 4 H+E@263 - Q@156 -; Hold 4 - - S@546 -
+section part20 16
+1 part20_001 : Hold 4 W@263 - D@588 -
+1 part20_002 : Hold 4 W@254 - Q@263 -
+2 part20_003 : Hold 4 B@263 - Q@263 -; Hold 4 W@320 - - -
+2 part20_004 : Hold 4 W@263 - Q@254 -; Hold 4 A@557 - - -
+1 part20_005 : Hold 4 E@329 - Q@263 -
+2 part20_006 : Hold 4 M@116 - Q@263 -; Hold 4 E@263 - A@463 -
+1 part20_007 : Hold 4 E@371 - Q@263 -
+2 part20_008 : Hold 4 M@125 - Q@189 -; Hold 4 E@263 - A@364 -
+1 part20_009 : Hold 4 W@289 - Q@263 -
+2 part20_010 : Hold 4 M@110 - Q@263 -; Hold 4 W@263 - A@419 -
+2 part20_011 : Hold 4 W@263 - Q@263 -; Hold 4 - - S@425 -
+2 part20_012 : Hold 4 W@263 - Q@263 -; Hold 4 - - S@2024 -
+1 part20_013 : Hold 4 D@526 - - -
+1 part20_014 : Hold 4 A@526 - - -
+1 part20_015 : Hold 4 Q@526 - - -
+1 part20_016 : Hold 4 H@526 - - -
+section part21 16
+2 part21_001 : Hold 4 B@526 - - -; Hold 4 W@2066 - - -
+1 part21_002 : Hold 4 M@526 - - -
+1 part21_003 : Hold 4 A@493 - - -
+1 part21_004 : Hold 4 S@526 - - -
+2 part21_005 : Hold 4 D@510 - - -; Hold 4 A@526 - - -
+2 part21_006 : Hold 4 D@140 - S@118 -; Hold 4 G@263 - Q@263 -
+2 part21_007 : Hold 4 S@206 - A@147 -; Hold 4 T@263 - G@175 -
+2 part21_008 : Hold 4 S@118 - Q@263 -; Hold 4 E@263 - D@364 -
+1 part21_009 : Hold 4 M@247 - M@110 -
+2 part21_010 : Hold 4 M@107 - M@88 -; Hold 4 D@263 - J@263 -
+2 part21_011 : Hold 4 M@105 - S@186 -; Hold 4 T@263 - D@263 -
+2 part21_012 : Hold 4 A@94 - J@263 -; Hold 4 E@263 - A@664 -
+1 part21_013 : Hold 4 N@263 - M@355 -
+2 part21_014 : Hold 4 H@263 - Q@263 -; Hold 4 - - N@1007 -
+1 part21_015 : Hold 4 E@263 - D@263 -
+1 part21_016 : Hold 4 Q@533 - H@259 -
+section part22 16
+1 part22_001 : Hold 4 B@526 - S@263 -
+2 part22_002 : Hold 4 C@263 - J@263 -; Hold 4 G@364 - - -
+2 part22_003 : Hold 4 Z@263 - S@195 -; Hold 4 W@526 - - -
+2 part22_004 : Hold 4 X@263 - G@263 -; Hold 4 J@454 - - -
+2 part22_005 : Hold 4 Z@263 - B@263 -; Hold 4 C@526 - - -
+2 part22_006 : Hold 4 D@160 - S@116 -; Hold 4 A@263 - G@263 -
+2 part22_007 : Hold 4 S@149 - A@136 -; Hold 4 E@526 - - -
+2 part22_008 : Hold 4 S@129 - G@241 -; Hold 4 Q@263 - D@388 -
+2 part22_009 : Hold 4 C@263 - S@88 -; Hold 4 - - M@263 -
+2 part22_010 : Hold 4 S@96 - A@158 -; Hold 4 D@263 - J@263 -
+2 part22_011 : Hold 4 S@107 - A@127 -; Hold 4 T@263 - D@263 -
+2 part22_012 : Hold 4 S@107 - J@263 -; Hold 4 E@263 - G@485 -
+2 part22_013 : Hold 4 N@263 - S@171 -; Hold 4 - - D@247 -
+2 part22_014 : Hold 4 H@263 - Q@263 -; Hold 4 D@803 - - -
+1 part22_015 : Hold 4 E@1037 - - -
+1 part22_016 : Hold 4 Q@263 - H@283 -
+section part23 16
+1 part23_001 : Hold 4 B@1315 - S@263 -
+1 part23_002 : Hold 4 G@263 - J@263 -
+1 part23_003 : Hold 4 W@789 - S@263 -
+2 part23_004 : Hold 4 J@263 - B@94 -; Hold 4 - - G@263 -
+2 part23_005 : Hold 4 N@123 - B@110 -; Hold 4 V@263 - A@263 -
+2 part23_006 : Hold 4 N@121 - B@110 -; Hold 4 F@263 - H@263 -
+2 part23_007 : Hold 4 N@191 - V@202 -; Hold 4 E@263 - F@263 -
+2 part23_008 : Hold 4 N@186 - H@263 -; Hold 4 Q@263 - D@423 -
+1 part23_009 : Hold 4 B@526 - S@101 -
+2 part23_010 : Hold 4 G@263 - J@331 -; Hold 4 S@340 - - -
+1 part23_011 : Hold 4 W@553 - G@164 -
+2 part23_012 : Hold 4 J@263 - M@105 -; Hold 4 - - W@263 -
+2 part23_013 : Hold 4 M@138 - N@118 -; Hold 4 C@263 - M@247 -
+2 part23_014 : Hold 4 M@99 - N@125 -; Hold 4 D@263 - G@263 -
+2 part23_015 : Hold 4 M@151 - B@134 -; Hold 4 E@263 - D@263 -
+2 part23_016 : Hold 4 M@105 - G@263 -; Hold 4 J@263 - S@419 -
+section part24 16
+2 part24_001 : Hold 4 N@263 - A@110 -; Hold 4 - - D@263 -
+2 part24_002 : Hold 4 H@263 - Q@268 -; Hold 4 A@471 - - -
+1 part24_003 : Hold 4 E@789 - D@206 -
+2 part24_004 : Hold 4 Q@263 - B@112 -; Hold 4 - - H@263 -
+2 part24_005 : Hold 4 N@107 - M@112 -; Hold 4 X@263 - N@263 -
+2 part24_006 : Hold 4 A@121 - N@147 -; Hold 4 S@263 - H@263 -
+2 part24_007 : Hold 4 A@140 - S@263 -; Hold 4 R@263 - D@296 -
+2 part24_008 : Hold 4 W@263 - H@263 -; Hold 4 - - S@958 -
+1 part24_009 : Hold 4 B@526 - - -
+2 part24_010 : Hold 4 G@263 - M@92 -; Hold 4 - - J@263 -
+2 part24_011 : Hold 4 M@99 - M@129 -; Hold 4 W@263 - S@156 -
+2 part24_012 : Hold 4 A@121 - G@263 -; Hold 4 J@263 - S@557 -
+1 part24_013 : Hold 4 Z@263 - B@526 -
+2 part24_014 : Hold 4 A@114 - G@263 -; Hold 4 - - A@601 -
+1 part24_015 : Hold 4 E@1052 - - -
+1 part24_016 : Hold 4 Q@263 - G@263 -
+section part25 16
+2 part25_001 : Hold 4 W@397 - - -; Hold 4 X@526 - - -
+2 part25_002 : Hold 4 W@399 - - -; Hold 4 B@419 - - -
+2 part25_003 : Hold 4 B@263 - S@263 -; Hold 4 W@386 - - -
+2 part25_004 : Hold 4 B@434 - - -; Hold 4 W@504 - - -
+1 part25_005 : Hold 4 Z+A@526 - - -
+3 part25_006 : KeyCodeInput 4 - - S -; Hold 4 D@132 - A@263 -; Hold 4 B@263 - - -
+2 part25_007 : Hold 4 S@107 - A@112 -; Hold 4 E@526 - - -
+2 part25_008 : Hold 4 S@112 - G@259 -; Hold 4 Q@263 - D@287 -
+2 part25_009 : KeyCodeInput 4 - - M -; Hold 4 B@263 - S@263 -
+3 part25_010 : KeyCodeInput 4 M - - -; Hold 4 G@263 - M@86 -; Hold 4 - - J@263 -
+2 part25_011 : Hold 4 M@92 - S@202 -; Hold 4 W@526 - - -
+2 part25_012 : Hold 4 A@94 - G@263 -; Hold 4 J@263 - A@535 -
+1 part25_013 : Hold 4 N@263 - C@232 -
+2 part25_014 : Hold 4 H@263 - Q@243 -; Hold 4 N@993 - - -
+1 part25_015 : Hold 4 E@263 - D@263 -
+2 part25_016 : Hold 4 M@94 - C@263 -; Hold 4 Q@263 - H@270 -
+section part26 16
+1 part26_001 : Hold 4 B@789 - S@263 -
+1 part26_002 : Hold 4 G@526 - J@263 -
+2 part26_003 : Hold 4 S@263 - W@263 -; Hold 4 T@1052 - - -
+1 part26_004 : Hold 4 J@263 - W@263 -
+2 part26_005 : Hold 4 Z@263 - B@263 -; Hold 4 D@510 - - -
+2 part26_006 : Hold 4 D@175 - S@94 -; Hold 4 A@263 - G@263 -
+2 part26_007 : Hold 4 S@143 - A@147 -; Hold 4 E@526 - - -
+2 part26_008 : Hold 4 S@114 - G@263 -; Hold 4 Q@263 - D@285 -
+1 part26_009 : Hold 4 B@526 - S@83 -
+2 part26_010 : Hold 4 S@151 - A@121 -; Hold 4 G@263 - J@263 -
+2 part26_011 : Hold 4 S@116 - A@140 -; Hold 4 W@263 - S@247 -
+2 part26_012 : Hold 4 S@101 - G@496 -; Hold 4 J@513 - - -
+2 part26_013 : Hold 4 N@263 - S@208 -; Hold 4 - - D@247 -
+2 part26_014 : Hold 4 H@263 - Q@217 -; Hold 4 D@1121 - - -
+1 part26_015 : Hold 4 E@526 - - -
+1 part26_016 : Hold 4 Q@507 - H@263 -
+section part27 16
+2 part27_001 : Hold 4 B@263 - S@263 -; Hold 4 U@393 - - -
+2 part27_002 : Hold 4 G@263 - J@250 -; Hold 4 Q@434 - - -
+1 part27_003 : Hold 4 W@375 - S@169 -
+2 part27_004 : Hold 4 J+E@263 - B@138 -; Hold 4 - - G@263 -
+2 part27_005 : Hold 4 N@112 - B@116 -; Hold 4 E@263 - A@263 -
+2 part27_006 : Hold 4 N@101 - B@112 -; Hold 4 F@263 - H@263 -
+2 part27_007 : Hold 4 N@90 - V@167 -; Hold 4 R@263 - F@180 -
+2 part27_008 : Hold 4 N@147 - H@259 -; Hold 4 Q@263 - D@395 -
+2 part27_009 : Hold 4 B@263 - F@175 -; Hold 4 - - S@247 -
+2 part27_010 : Hold 4 G@263 - J@248 -; Hold 4 S@557 - - -
+1 part27_011 : Hold 4 W@789 - S@259 -
+2 part27_012 : Hold 4 J@263 - M@121 -; Hold 4 - - G@263 -
+2 part27_013 : Hold 4 M@154 - N@114 -; Hold 4 C@263 - M@247 -
+2 part27_014 : Hold 4 M@121 - N@136 -; Hold 4 D@263 - G@263 -
+2 part27_015 : Hold 4 M@143 - B@193 -; Hold 4 J@263 - D@263 -
+2 part27_016 : Hold 4 M@127 - J@257 -; Hold 4 G@263 - S@421 -
+section part28 16
+2 part28_001 : Hold 4 N@263 - A@132 -; Hold 4 - - D@263 -
+2 part28_002 : Hold 4 H@263 - Q@263 -; Hold 4 A@1061 - - -
+1 part28_003 : Hold 4 E@263 - D@226 -
+2 part28_004 : Hold 4 B@110 - B@107 -; Hold 4 - - H@263 -
+2 part28_005 : Hold 4 N@112 - B@140 -; Hold 4 V@263 - A@263 -
+2 part28_006 : Hold 4 N@134 - V@208 -; Hold 4 F@263 - H@263 -
+2 part28_007 : Hold 4 N@149 - F@213 -; Hold 4 R@263 - D@300 -
+2 part28_008 : Hold 4 H@263 - Q@263 -; Hold 4 - - S@706 -
+1 part28_009 : Hold 4 B@1052 - - -
+1 part28_010 : Hold 4 G@263 - J@263 -
+2 part28_011 : Hold 4 M@101 - M@127 -; Hold 4 W@526 - - -
+2 part28_012 : Hold 4 A@125 - G@257 -; Hold 4 J@263 - S@397 -
+1 part28_013 : Hold 4 Z@526 - A@182 -
+2 part28_014 : Hold 4 B@526 - - -; Hold 4 A@901 - - -
+1 part28_015 : Hold 4 Q@871 - - -
+1 part28_016 : Hold 4 B@520 - - -
+section part29 16
+2 part29_001 : Hold 4 E@336 - - -; Hold 4 S@526 - - -
+2 part29_002 : Hold 4 E@423 - - -; Hold 4 N@456 - - -
+2 part29_003 : Hold 4 N@129 - N@123 -; Hold 4 E@136 - E@132 -
+2 part29_004 : Hold 4 N@127 - E@243 -; Hold 4 E@136 - N@250 -
+2 part29_005 : Hold 4 X@263 - N@263 -; Hold 4 F@510 - - -
+2 part29_006 : Hold 4 F@257 - D@116 -; Hold 4 S@263 - H@263 -
+2 part29_007 : Hold 4 D@145 - S@156 -; Hold 4 R@526 - - -
+2 part29_008 : Hold 4 D@112 - H@263 -; Hold 4 W@263 - F@318 -
+2 part29_009 : Hold 4 X@263 - D@86 -; Hold 4 - - A@263 -
+2 part29_010 : Hold 4 D@103 - S@118 -; Hold 4 H@263 - Q@263 -
+2 part29_011 : Hold 4 D@92 - S@110 -; Hold 4 R@526 - - -
+3 part29_012 : KeyCodeInput 4 D - - -; Hold 4 Q@263 - H@263 -; Hold 4 - - F@318 -
+2 part29_013 : Hold 4 M@247 - M@114 -; Hold 4 - - F@263 -
+2 part29_014 : Hold 4 J@263 - W@263 -; Hold 4 S@1123 - - -
+1 part29_015 : Hold 4 R@263 - G@263 -
+1 part29_016 : Hold 4 W@452 - J@336 -
+section part30 16
+1 part30_001 : Hold 4 N@1315 - H@263 -
+1 part30_002 : Hold 4 Q@263 - H@263 -
+1 part30_003 : Hold 4 E@980 - D@263 -
+1 part30_004 : Hold 4 Q@263 - H@298 -
+1 part30_005 : Hold 4 X@526 - N@263 -
+2 part30_006 : Hold 4 F@182 - D@107 -; Hold 4 S@263 - H@263 -
+2 part30_007 : Hold 4 D@162 - S@169 -; Hold 4 R@526 - - -
+2 part30_008 : Hold 4 D@96 - H@338 -; Hold 4 W@393 - - -
+2 part30_009 : Hold 4 X@263 - G@105 -; Hold 4 - - A@263 -
+2 part30_010 : Hold 4 G@162 - D@164 -; Hold 4 H@263 - Q@263 -
+2 part30_011 : Hold 4 D@127 - S@125 -; Hold 4 R@526 - - -
+2 part30_012 : Hold 4 D@127 - H@263 -; Hold 4 Q@263 - F@618 -
+1 part30_013 : Hold 4 M@510 - - -
+2 part30_014 : Hold 4 J@263 - D@287 -; Hold 4 M@270 - - -
+1 part30_015 : Hold 4 S@1246 - G@239 -
+1 part30_016 : Hold 4 W@263 - J@263 -
+section part31 16
+1 part31_001 : Hold 4 Q@404 - D@263 -
+2 part31_002 : Hold 4 H@263 - Q@228 -; Hold 4 W@373 - - -
+1 part31_003 : Hold 4 E@395 - D@175 -
+2 part31_004 : Hold 4 Q+R@263 - H@232 -; Hold 4 - - N@270 -
+2 part31_005 : Hold 4 M@224 - F@132 -; Hold 4 - - S@263 -
+2 part31_006 : Hold 4 F@118 - F@125 -; Hold 4 G@263 - W@263 -
+2 part31_007 : Hold 4 F@167 - F@151 -; Hold 4 U@263 - G@247 -
+2 part31_008 : Hold 4 G@143 - W@263 -; Hold 4 T@263 - F@603 -
+1 part31_009 : Hold 4 N@263 - D@112 -
+2 part31_010 : Hold 4 H@263 - E@263 -; Hold 4 D@711 - - -
+1 part31_011 : Hold 4 Y@526 - D@178 -
+3 part31_012 : KeyCodeInput 4 E - - -; Hold 4 Q@263 - S@105 -; Hold 4 - - Y@263 -
+2 part31_013 : Hold 4 S@213 - M@121 -; Hold 4 B@263 - F@263 -
+2 part31_014 : Hold 4 A@193 - M@127 -; Hold 4 H@263 - Q@263 -
+2 part31_015 : Hold 4 A@143 - D@90 -; Hold 4 R@263 - G@263 -
+3 part31_016 : KeyCodeInput 4 D - - -; Hold 4 Q@263 - H@252 -; Hold 4 - - D@401 -
+section part32 16
+2 part32_001 : Hold 4 M@263 - S@103 -; Hold 4 - - F@263 -
+2 part32_002 : Hold 4 J@263 - W@254 -; Hold 4 S@614 - - -
+1 part32_003 : Hold 4 R@789 - G@263 -
+2 part32_004 : Hold 4 W@263 - N@110 -; Hold 4 - - J@221 -
+2 part32_005 : Hold 4 M@132 - N@156 -; Hold 4 B@263 - S@263 -
+2 part32_006 : Hold 4 M@149 - B@140 -; Hold 4 G@263 - J@263 -
+2 part32_007 : Hold 4 M@175 - G@263 -; Hold 4 W@263 - F@298 -
+2 part32_008 : Hold 4 J@263 - W@263 -; Hold 4 - - D@846 -
+1 part32_009 : Hold 4 N@526 - - -
+1 part32_010 : Hold 4 H@320 - Q@228 -
+2 part32_011 : Hold 4 S@90 - S@114 -; Hold 4 E@263 - D@200 -
+2 part32_012 : Hold 4 S@132 - H@263 -; Hold 4 Q@263 - D@550 -
+1 part32_013 : Hold 4 X@263 - S@94 -
+1 part32_014 : Hold 4 S@857 - H@263 -
+1 part32_015 : Hold 4 R@1052 - - -
+1 part32_016 : Hold 4 E@263 - H@263 -
+section part33 16
+2 part33_001 : Hold 4 X@1052 - - -; Hold 4 W@1805 - - -
+1 part33_002 : KeyCodeInput 4 - - - -
+1 part33_003 : Hold 4 S@263 - A@263 -
+1 part33_004 : Hold 4 N@526 - - -
+2 part33_005 : Hold 4 M@247 - M@320 -; Hold 4 B@526 - - -
+1 part33_006 : Hold 4 S@526 - M@248 -
+2 part33_007 : Hold 4 F@524 - - -; Hold 4 W@526 - - -
+2 part33_008 : KeyCodeInput 4 M - - -; Hold 4 J@526 - D@773 -
+1 part33_009 : Hold 4 N@263 - F@513 -
+1 part33_010 : Hold 4 D@510 - M@261 -
+2 part33_011 : Hold 4 D@217 - D@243 -; Hold 4 E@526 - - -
+2 part33_012 : Hold 4 M@510 - - -; Hold 4 H@526 - - -
+2 part33_013 : Hold 4 F@247 - D@263 -; Hold 4 M@263 - F@510 -
+2 part33_014 : Hold 4 J@263 - F@263 -; Hold 4 - - W@364 -
+1 part33_015 : Hold 4 R@526 - D@171 -
+2 part33_016 : Hold 4 W@247 - W@263 -; Hold 4 D@526 - - -
+section part34 16
+2 part34_001 : Hold 4 M@263 - D@178 -; Hold 4 F@344 - - -
+2 part34_002 : Hold 4 D@248 - S@247 -; Hold 4 F@263 - N@263 -
+2 part34_003 : KeyCodeInput 4 S - - -; Hold 4 R@526 - A@263 -
+1 part34_004 : Hold 4 N+J@526 - - -
+2 part34_005 : Hold 4 B@263 - S@247 -; Hold 4 M@526 - - -
+2 part34_006 : Hold 4 S@235 - D@263 -; Hold 4 G@263 - T@526 -
+2 part34_007 : Hold 4 J@263 - S@147 -; Hold 4 - - G@263 -
+2 part34_008 : Hold 4 S+W@263 - F@263 -; Hold 4 - - J@336 -
+1 part34_009 : Hold 4 N@1052 - S@263 -
+1 part34_010 : Hold 4 D@247 - D@263 -
+2 part34_011 : Hold 4 Q@263 - S@263 -; Hold 4 E@671 - - -
+1 part34_012 : Hold 4 H@417 - F@263 -
+2 part34_013 : Hold 4 M@131 W@131 V@1578 -; Hold 4 J@263 - R@5000 -
+1 part34_014 : KeyCodeInput 4 - - - -
+1 part34_015 : KeyCodeInput 4 - - - -
+1 part34_016 : Hold 4 - - S@511 -
+section part35 9
+1 part35_001 : Hold 4 - - M@2667 -
+1 part35_002 : KeyCodeInput 4 - - - -
+1 part35_003 : KeyCodeInput 4 - - - -
+1 part35_004 : KeyCodeInput 4 - - - -
+1 part35_005 : KeyCodeInput 4 - - - -
+1 part35_006 : KeyCodeInput 4 - - - -
+1 part35_007 : KeyCodeInput 4 - - - -
+1 part35_008 : KeyCodeInput 4 - - - -
+1 part35_009 : KeyCodeInput 4 - - - -

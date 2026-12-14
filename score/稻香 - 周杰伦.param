@@ -1,0 +1,100 @@
+name 稻香 - 周杰伦
+duration_ms 235128
+instrument 10001
+1464750897
+1 5 80
+
+# 由WarmNote MIDI解释器自动生成。
+# MIDI音符已按绝对时间量化，并根据调号映射到游戏的三组自然音键位。
+meta 81 4 4 80
+layout QWERTYU ASDFGHJ ZXCVBNM
+
+section part1 16
+1 part1_001 : KeyCodeInput 4 - - Z+B+A Z+B+A+D
+1 part1_002 : KeyCodeInput 4 Z+B B+M+A N+M+A B+N+A+D
+1 part1_003 : KeyCodeInput 4 Z+C B+M+A V+M+A Z+B
+1 part1_004 : KeyCodeInput 4 B+A Z+B Z+S+D Z+X
+1 part1_005 : KeyCodeInput 4 C Z+B Z+B+G+Q Z+B+Q+E
+1 part1_006 : KeyCodeInput 4 Z+B B+M+G+J+Q N+M+J+Q B+N+Q+E
+1 part1_007 : KeyCodeInput 4 Z+C B+M+G+J+Q V+M+J+Q Z+B
+1 part1_008 : KeyCodeInput 4 B+G+Q Z+B Z+G+Q Z+V+B
+1 part1_009 : KeyCodeInput 4 Z+C+B+R A Z+C+B+N+A C+B+N+A
+1 part1_010 : KeyCodeInput 4 X+B+M+A+S X+B+M+S+D C+B+N+A C+N+A
+1 part1_011 : KeyCodeInput 4 C+B+M+A+S C+B+M+S+D C+V+N+A V+N+A
+1 part1_012 : KeyCodeInput 4 X+V+B+A+S B+M+A+S Z+B+A+D C+B+A
+1 part1_013 : KeyCodeInput 4 Z+C+B+N+A V+B+N+A Z+C+B+N+A C+B+N+A
+1 part1_014 : KeyCodeInput 4 X+B+M+A+S X+B+M+S+D C+B+N+A C+N+A
+1 part1_015 : KeyCodeInput 4 C+B+M+A+S C+B+M+S+D C+V+N+A V+N+A+F
+1 part1_016 : KeyCodeInput 4 X+V+B+M+S+D X+B+M+A+S Z+C+B+A+D C+B+A
+
+section part2 16
+1 part2_001 : KeyCodeInput 4 Z+C+V+B+A D Z+C+B+A+G C+B+A+G
+1 part2_002 : KeyCodeInput 4 X+B+M+G X+B+M+D+G C+B+N+A+S C+N+A+D
+1 part2_003 : KeyCodeInput 4 C+B+M+D C+B+M+D Z+C+V+N+A V+N+A
+1 part2_004 : KeyCodeInput 4 X+V+B+A+S B+M+A+S Z+B+A+D C+B+A
+1 part2_005 : KeyCodeInput 4 Z+C+B+A C+B+A+D Z+C+B+A+G C+B+A+G
+1 part2_006 : KeyCodeInput 4 X+B+M+G X+B+M+D+F+G+J C+B+N+A+S+D+H+Q C+N+A+D
+1 part2_007 : KeyCodeInput 4 C+B+M+D+G+J C+B+M+D Z+C+V+N+A+F V+N+A
+1 part2_008 : KeyCodeInput 4 X+V+B+M+A+S+D+F X+B+M+S+D Z+C+B+A Z+V+B+A
+1 part2_009 : KeyCodeInput 4 Z+C+V+B+M+A Z+X+V+N+M Z+X+V+B+M+A+D+G+Q Z+B+N+M+A+S+D+G+Q+E
+1 part2_010 : KeyCodeInput 4 Z+X+V+B+M+A+S+G B+N+M+S+G+J+Q X+C+V+B+N+M+A+S+G+J+Q Z+N+M+A+S+D+G+Q+E
+1 part2_011 : KeyCodeInput 4 C+V+B+N+M+A+S+G C+N+M+S+G+J+Q Z+X+C+V+B+N+M+A+S+F+G+J+Q V+N+M+A+S+D
+1 part2_012 : KeyCodeInput 4 X+V+B+N+M+A+D+F+G+Q B+N+M+S+D+G Z+X+C+V+B+M+A+S+D+W+E C+B+N+M+A+S+D
+1 part2_013 : KeyCodeInput 4 Z+V+B+N+M+A+S C+V+B+N+M+D+F Z+V+B+N+M+A+D+G+Q Z+B+N+M+A+S+D+G+Q+E
+1 part2_014 : KeyCodeInput 4 Z+X+V+B+M+A+S+G B+N+M+S+G+J+Q X+C+V+B+N+M+A+S+G+J+Q Z+N+M+A+S+D+G+Q+E
+1 part2_015 : KeyCodeInput 4 C+V+B+N+M+A+S+G B+N+M+S+G+J+Q Z+X+C+V+B+N+M+A+S+F+G+J+Q Z+V+N+M+A
+1 part2_016 : KeyCodeInput 4 X+V+B+M+D+F+G+Q X+B+N+M+A+S+D Z+C+V+B+M+A+G+Q Z+V+B+N+M
+
+section part3 16
+1 part3_001 : KeyCodeInput 4 Z+X+V+B+M+A+R X+V+B+M+A Z+X+C+V+B+N+M+A C+B+N+M+A
+1 part3_002 : KeyCodeInput 4 Z+X+V+B+M+A X+V+B+N+M+A X+C+V+B+N+M+A C+N+M+A
+1 part3_003 : KeyCodeInput 4 C+V+B+N+M+A C+V+B+N+M+A Z+X+C+V+N+M+A V+N+M+A
+1 part3_004 : KeyCodeInput 4 X+V+B+N+M+A V+B+N+M+A+S Z+X+C+V+B+N+M+A+D C+B+N+M+A
+1 part3_005 : KeyCodeInput 4 Z+C+V+B+M+A+D+G V+B+N+M+A+D+G Z+X+C+V+B+N+M+A+S C+B+N+M+A
+1 part3_006 : KeyCodeInput 4 Z+X+V+B+M+A+D X+V+B+N+M+S X+C+V+B+N+M+A C+N+M+A
+1 part3_007 : KeyCodeInput 4 C+V+B+N+M+A+D C+V+B+N+M+A+S Z+X+C+V+N+M+A V+N+M+A
+1 part3_008 : KeyCodeInput 4 X+V+B+N+M+A+D X+V+B+N+M+A+D Z+X+C+V+B+M+A+S+D+F C+B+N+M+A
+1 part3_009 : KeyCodeInput 4 Z+C+V+B+M+A+D+G V+B+N+M+A+D+G Z+X+C+V+B+M+A+S+D+G+Q C+B+N+M+A+D
+1 part3_010 : KeyCodeInput 4 Z+X+V+B+M+D X+V+B+N+M+D+W Z+X+C+V+B+N+M+A+D+G+Q C+N+M+A+D
+1 part3_011 : KeyCodeInput 4 C+V+B+N+M+D C+V+B+N+M+D+W Z+X+C+V+N+M+A+D+G+Q V+N+M+A+D
+1 part3_012 : KeyCodeInput 4 X+V+B+M+A+S+D V+B+N+M+A+S+W Z+X+C+V+B+M+A+D+G+Q C+B+N+M+A+S+D
+1 part3_013 : KeyCodeInput 4 Z+C+V+B+M+A+S C+V+B+N+M+A+S Z+X+C+V+B+N+M+A+S+D+Q C+B+N+M+A+Q+T
+1 part3_014 : KeyCodeInput 4 Z+X+V+B+M+A+Q+T+U X+V+B+N+M+A+S+Q+W+T+U Z+X+C+V+B+N+M+A+S+D+G+Q+T+U C+B+N+M+A+Q+T+U
+1 part3_015 : KeyCodeInput 4 C+V+B+N+M+A+Q+T+U C+V+B+N+M+A+S+Q+W+T+U Z+X+C+V+N+M+A+G+Q+T+U V+N+M+A+F+H+Q+T+U
+1 part3_016 : KeyCodeInput 4 X+V+B+M+S+D+F+G+Q+T+U X+V+B+N+M+A+S+D+F+Q+W+T+U Z+X+C+V+B+M+A+D+G+Q+T+U Z+V+B+N+M+A+T
+
+section part4 16
+1 part4_001 : KeyCodeInput 4 Z+C+V+B+N+M+A+Q+E+R V+N+M+D+G Z+X+C+V+B+N+M+A+D+G+Q C+B+N+M+A+D+G+Q
+1 part4_002 : KeyCodeInput 4 Z+X+V+B+M+S+G+J+Q X+B+N+M+S+D+F+G+Q+W Z+X+C+V+B+N+M+A+S+D+F+H+Q C+N+M+A+D+G
+1 part4_003 : KeyCodeInput 4 C+V+B+N+M+S+D+G+J C+B+N+M+S+D+G Z+X+C+V+B+N+M+A+F V+N+M+A+D
+1 part4_004 : KeyCodeInput 4 X+V+B+M+A+S+D+F B+N+M+A+S+D+F Z+X+C+V+B+M+A+D+G C+B+N+M+A+D
+1 part4_005 : KeyCodeInput 4 Z+C+V+B+N+M+A+D C+V+B+N+M+A+D+F+G Z+X+C+V+B+N+M+A+D+G+Q C+B+N+M+A+D+G+Q
+1 part4_006 : KeyCodeInput 4 Z+X+V+B+M+S+G+J+Q X+B+N+M+S+D+F+G+Q+W Z+X+C+V+B+N+M+A+S+D+F+H+Q C+N+M+A+D+G
+1 part4_007 : KeyCodeInput 4 C+V+B+N+M+D+G+J C+B+N+M+S+D+G Z+X+C+V+B+N+M+A+F V+N+M+A+D+F
+1 part4_008 : KeyCodeInput 4 X+V+B+N+M+A+S+D+F X+B+N+M+S+D+F Z+X+C+V+B+M+A+D X+C+V+B+N+M+A+D
+1 part4_009 : KeyCodeInput 4 Z+X+C+V+B+M+A+D+F D Z+C+B+A+G+R C+B+A+G
+1 part4_010 : KeyCodeInput 4 X+B+M+G X+B+M+D+G C+B+N+A+S C+N+A+D
+1 part4_011 : KeyCodeInput 4 C+B+M+D C+B+M+D C+V+N+A V+N+A
+1 part4_012 : KeyCodeInput 4 X+V+B+A+S+D+F B+M+A+S+D+F Z+B+A+D+G C+B+A
+1 part4_013 : KeyCodeInput 4 Z+C+V+B+N+M+A C+V+B+N+M+A+D+G Z+X+C+V+B+N+M+A+D+G+Q+E C+B+N+M+A+D+G+Q+T
+1 part4_014 : KeyCodeInput 4 Z+X+V+B+M+S+G+J+Q+W+T+U X+B+N+M+S+D+G+Q+T+U Z+X+C+V+B+N+M+A+S+D+F+H+Q+E+T+U C+N+M+A+D+G+Q+T+U
+1 part4_015 : KeyCodeInput 4 C+V+B+N+M+D+G+J+Q+W+T+U C+B+N+M+S+D+G+H+J+Q+W+E+T+U Z+X+C+V+B+N+M+A+F+G+H+J+Q+W+T+U V+N+M+A+D+F+Q+T+U
+1 part4_016 : KeyCodeInput 4 X+V+B+N+M+A+S+D+F+G+J+Q+E+R+T+U X+B+N+M+S+F+Q+W+E+T+U Z+X+C+V+B+M+A+D+G+Q+T+U X+C+V+B+N+M+A+D+T
+
+section part5 16
+1 part5_001 : KeyCodeInput 4 Z+C+V+B+M+A+D+F+Q+E+R - Z+B+A+G+Q Z+B+A+D+Q+E
+1 part5_002 : KeyCodeInput 4 Z+B B+M+A+G+J+Q N+M+A+J+Q B+N+A+D+Q+E
+1 part5_003 : KeyCodeInput 4 Z+C B+M+A+G+J+Q V+M+A+J+Q Z+B
+1 part5_004 : KeyCodeInput 4 B+A+G+Q Z+B Z+B+A+G+Q Z+V
+1 part5_005 : KeyCodeInput 4 X+B Z+C - -
+1 part5_006 : KeyCodeInput 4 - - - -
+1 part5_007 : KeyCodeInput 4 - - - -
+1 part5_008 : KeyCodeInput 4 - - - -
+1 part5_009 : KeyCodeInput 4 - - - -
+1 part5_010 : KeyCodeInput 4 - - - -
+1 part5_011 : KeyCodeInput 4 - - - -
+1 part5_012 : KeyCodeInput 4 - - - -
+1 part5_013 : KeyCodeInput 4 - - - -
+1 part5_014 : KeyCodeInput 4 - - - -
+1 part5_015 : KeyCodeInput 4 - - - -
+1 part5_016 : KeyCodeInput 4 - - - -

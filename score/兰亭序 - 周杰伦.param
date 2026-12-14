@@ -1,0 +1,83 @@
+name 兰亭序 - 周杰伦
+duration_ms 170526
+instrument 10001
+1464750897
+1 6 54
+# WarmNote Score Param
+# 严格根据兰亭序（键盘）.txt转换
+# /分拍，圆括号表示组合键，括号外音符按原顺序写为拍内连续动作
+# 开头为两拍弱起，首条记录前两拍使用休止符补齐
+meta 76 4 4 80
+layout QWERTYU ASDFGHJ ZXCVBNM
+
+# part1：前奏
+section part1 9
+1 part1_001 : KeyCodeInput 4 - - G H,Q
+1 part1_002 : KeyCodeInput 4 V+W,A F+H,A+Q C+W,M D+G+E,M+W
+1 part1_003 : KeyCodeInput 4 N+Q,C A+D,C B,S+Q S+G+W,E
+1 part1_004 : KeyCodeInput 4 X+T,N F+H,N+E B+W,X+Q S+H,B+G
+1 part1_005 : KeyCodeInput 4 Z+E,B S,B D,E X+B+T,Y
+1 part1_006 : KeyCodeInput 4 M+E,C N,A+W C+W,M+Q D+G+W,M+E
+1 part1_007 : KeyCodeInput 4 N+W,C+Q A+D,C B,S+Q X+B+W,E
+1 part1_008 : KeyCodeInput 4 X+W,N D,N+Q B+H,S+G G+W,S+E
+1 part1_009 : KeyCodeInput 4 Z+Q,B+T,Y S+T,B+W,E D+W,G B+D,G
+
+# part2：主歌
+section part2 16
+1 part2_001 : KeyCodeInput 4 Z+H,B A+D,B+G M+H,B+G A+D,B+S
+1 part2_002 : KeyCodeInput 4 N+D,C A,C B,X+D M+S,X+D
+1 part2_003 : KeyCodeInput 4 V+Q,A F+H,A+Q C+H,B+G M+D,B+A
+1 part2_004 : KeyCodeInput 4 X+S,D,N+S S,D B,X M+G,X+G
+1 part2_005 : KeyCodeInput 4 V+H,A F+H,A+Q B+W,X+Q S+H,X+G
+1 part2_006 : KeyCodeInput 4 C+H,M+G B+D,M+S N+D,G,C+D A,D
+1 part2_007 : KeyCodeInput 4 V+S,Z+A N+S,Z+D B+S,X+A M+D,X,A
+1 part2_008 : KeyCodeInput 4 Z,A,B+T,Y S+T,B+W,E B+D+W,G B+D,G
+1 part2_009 : KeyCodeInput 4 Z+H,B A+D,B+G M+H,B+G A+D,B+S
+1 part2_010 : KeyCodeInput 4 N+D,G,C+D A,C B,X+D M+S,X+D
+1 part2_011 : KeyCodeInput 4 V+Q,A F+H,A+Q C+H,B+G M+D,B,A
+1 part2_012 : KeyCodeInput 4 X+S,D,N+S S,D B,X+G M+G,X+G
+1 part2_013 : KeyCodeInput 4 V+H,A F+H,A+Q B+W,X+Q S+H,X+G
+1 part2_014 : KeyCodeInput 4 C+D,M+G S+E,M,W N,Q,C A,D
+1 part2_015 : KeyCodeInput 4 X+W,N+Q S+H,N+G D+H,N+Q G+Q,N+W
+1 part2_016 : KeyCodeInput 4 B+W,X S,B S+G,G X+B+H,Q
+
+# part3：副歌
+section part3 8
+1 part3_001 : KeyCodeInput 4 V+W,A F+H,A+Q C+W,M+Q D+G+E,M,W
+1 part3_002 : KeyCodeInput 4 N,C+Q A+D,C B,X+Q S+G+W,B+E
+1 part3_003 : KeyCodeInput 4 X+T,N F+H,N+E B+W,X+Q S+H,B+G
+1 part3_004 : KeyCodeInput 4 Z+E,B S,B B+D,E X+B+T,Y
+1 part3_005 : KeyCodeInput 4 M+E,C N,A+W C+W,M+Q D+G+E,M,W
+1 part3_006 : KeyCodeInput 4 N,C+Q A+D,C B,S+H S+G+Q,B+E
+1 part3_007 : KeyCodeInput 4 X+W,N D,N+Q B+H,S+G G+E,S+W
+1 part3_008 : KeyCodeInput 4 Z+Q,B N,A B+S,A B+S,D
+
+# part4：戏腔段落
+section part4 8
+1 part4_001 : KeyCodeInput 4 V,A+Y,E F+H+E,T,A+T,E C+E,W,M+E,W D+G+E,T,M+T,E
+1 part4_002 : KeyCodeInput 4 N,C+Y,E A+D+E,T,C+E,E B+E,W,S+E,W S+G+E,Q,B+W,Q
+1 part4_003 : KeyCodeInput 4 X,N+Q,W F+H+E,W,N+E,W B+E,W,S+E,W G+E,T,S+T,E
+1 part4_004 : KeyCodeInput 4 Z,B+Q,W S+E,W,B+E,W D+E,T,T,E X+B+T,Y,T,Y
+1 part4_005 : KeyCodeInput 4 M,C+Y,E N+E,T,A+T,E C+E,W,M+E,W D+G+E,T,M+T,E
+1 part4_006 : KeyCodeInput 4 N,C+Y,T A+D+E,T,C+E,E B+E,W,S+E,Q S+G+Q,W,B+W,Q
+1 part4_007 : KeyCodeInput 4 X,N+Q,W D+E,W,N+E,W B+E,W,S+E,W G+E,T,S+T,E
+1 part4_008 : KeyCodeInput 4 Z,B+Q,W N+E,W,A+E,T S+E,W,A+E S,D
+
+# part5：副歌
+section part5 9
+1 part5_001 : KeyCodeInput 4 X+B X+B+G,X+B X+B+H,X+B X+B+Q,X+B
+1 part5_002 : KeyCodeInput 4 V+W,A F+H,A+Q C+W,M+Q D+G+E,M,W
+1 part5_003 : KeyCodeInput 4 N,C+Q A+D,C B,X+Q S+G+W,B+E
+1 part5_004 : KeyCodeInput 4 X+T,N F+H,N+E B+W,X+Q S+H,B+G
+1 part5_005 : KeyCodeInput 4 Z+E,B S,B B+D,E X+B+T,Y
+1 part5_006 : KeyCodeInput 4 M+E,C N,A+W C+W,M+Q D+G+E,M,W
+1 part5_007 : KeyCodeInput 4 N,C+Q A+D,C B,X+H S+G+Q,B+E
+1 part5_008 : KeyCodeInput 4 X+W,N D,N+Q B+H,S+G G+E,S+W
+1 part5_009 : KeyCodeInput 4 Z+Q,B N,A B+S,A B+S,D
+
+# part6：结束
+section part6 4
+1 part6_001 : KeyCodeInput 4 V+H,A+G F+H,A+E G,A D+W,A+E
+1 part6_002 : KeyCodeInput 4 C+W,M+Q S+G,M D,M A+D,M+G
+1 part6_003 : KeyCodeInput 4 X+H,N+G S+H,D+E B+W,X S,D+H
+1 part6_004 : KeyCodeInput 4 Z+Q,W,B+Q S,D Z+B+D+G+Q -
