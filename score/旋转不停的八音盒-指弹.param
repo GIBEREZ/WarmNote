@@ -1,0 +1,155 @@
+name 旋转不停的八音盒-指弹
+duration_ms 112286
+instrument 10001
+1464750897
+1 4 131
+
+# 源文件为《旋转不停的八音盒-指弹》MIDI，原曲 A 大调，4/4 拍，每分钟 70 个四分音符。
+# 每条记录对应一个四分音符，分为 4 个十六分音符格。每分钟 280 格，保持原速。
+# 使用竖琴三排自然音键位，低音 Z 对应原曲 A2。超出音域的音按八度折回，变化音取邻近自然音。
+# 末尾保留原曲最后一个和弦之后的时间。每次按键使用统一的 80 毫秒时长。
+meta 280 4 16 80
+layout QWERTYU ASDFGHJ ZXCVBNM
+
+# MIDI 标记 A
+section part1 32
+1 part1_001 : KeyCodeInput 4 Z+G - B -
+1 part1_002 : KeyCodeInput 4 A+D+Q - - -
+1 part1_003 : KeyCodeInput 4 Z+F+H+W - N -
+1 part1_004 : KeyCodeInput 4 S - G+E H+R
+1 part1_005 : KeyCodeInput 4 Z+G+E - B+W -
+1 part1_006 : KeyCodeInput 4 A+Q - G -
+1 part1_007 : KeyCodeInput 4 V+F+H - A -
+1 part1_008 : KeyCodeInput 4 F - - -
+1 part1_009 : KeyCodeInput 4 Z+D+G - B -
+1 part1_010 : KeyCodeInput 4 A+Q - B -
+1 part1_011 : KeyCodeInput 4 Z+F+H+W - V E
+1 part1_012 : KeyCodeInput 4 S - G+R -
+1 part1_013 : KeyCodeInput 4 S+H+T - N+R -
+1 part1_014 : KeyCodeInput 4 F+E - Q -
+1 part1_015 : KeyCodeInput 4 B+G+Q - A -
+1 part1_016 : KeyCodeInput 4 M+S+J - - -
+1 part1_017 : KeyCodeInput 4 Z+D+G - B -
+1 part1_018 : KeyCodeInput 4 A+D+Q - B -
+1 part1_019 : KeyCodeInput 4 Z+F+H+W - V -
+1 part1_020 : KeyCodeInput 4 S+F - G+E R
+1 part1_021 : KeyCodeInput 4 C+G+E - B+W -
+1 part1_022 : KeyCodeInput 4 A+D+Q - G+T -
+1 part1_023 : KeyCodeInput 4 V+H+T - N Y
+1 part1_024 : KeyCodeInput 4 F - - -
+1 part1_025 : KeyCodeInput 4 X - N+Y U
+1 part1_026 : KeyCodeInput 4 F+Q+E - W+U Y
+1 part1_027 : KeyCodeInput 4 C+T - B+Q+E -
+1 part1_028 : KeyCodeInput 4 D+Q - S+G -
+1 part1_029 : KeyCodeInput 4 V+D+H - A+J -
+1 part1_030 : KeyCodeInput 4 H+Q - E -
+1 part1_031 : KeyCodeInput 4 B+S+G+H+W - - -
+1 part1_032 : KeyCodeInput 4 J - - -
+
+# MIDI 标记 B
+section part2 32
+1 part2_001 : KeyCodeInput 4 N - A+Q+E W+R
+1 part2_002 : KeyCodeInput 4 D+Q+E - Q+E W+R
+1 part2_003 : KeyCodeInput 4 B+Q+E - A+Q+E W+R
+1 part2_004 : KeyCodeInput 4 G+E - Y -
+1 part2_005 : KeyCodeInput 4 B+Q+T - A+E -
+1 part2_006 : KeyCodeInput 4 G+Q - A+J -
+1 part2_007 : KeyCodeInput 4 V+G+H - N -
+1 part2_008 : KeyCodeInput 4 A+F - - -
+1 part2_009 : KeyCodeInput 4 X - N+W+R E+T
+1 part2_010 : KeyCodeInput 4 F+W+R - S+W+R E+T
+1 part2_011 : KeyCodeInput 4 B+W+R - M+J+W -
+1 part2_012 : KeyCodeInput 4 S+G+J - W+T -
+1 part2_013 : KeyCodeInput 4 A+R - G+E -
+1 part2_014 : KeyCodeInput 4 D+W - A+Q -
+1 part2_015 : KeyCodeInput 4 B+D+G+W - A -
+1 part2_016 : KeyCodeInput 4 N+A+D+E - - -
+1 part2_017 : KeyCodeInput 4 X - N+R T
+1 part2_018 : KeyCodeInput 4 F+R - R T
+1 part2_019 : KeyCodeInput 4 B+J+Y - M+U -
+1 part2_020 : KeyCodeInput 4 G+Q - S+W -
+1 part2_021 : KeyCodeInput 4 C+Q+T - A -
+1 part2_022 : KeyCodeInput 4 D+E - G+T -
+1 part2_023 : KeyCodeInput 4 V+T - A+Y -
+1 part2_024 : KeyCodeInput 4 F+H+R - J+E -
+1 part2_025 : KeyCodeInput 4 X+H+R - N -
+1 part2_026 : KeyCodeInput 4 S+H - Q -
+1 part2_027 : KeyCodeInput 4 B+G+Q - W -
+1 part2_028 : KeyCodeInput 4 F+J - - Q
+1 part2_029 : KeyCodeInput 4 Z+D+Q - B -
+1 part2_030 : KeyCodeInput 4 S - F -
+1 part2_031 : KeyCodeInput 4 A+D+G - - -
+1 part2_032 : KeyCodeInput 4 - - - -
+
+# MIDI 标记 C
+section part3 32
+1 part3_001 : KeyCodeInput 4 V+A+D+G - - -
+1 part3_002 : KeyCodeInput 4 - - - -
+1 part3_003 : KeyCodeInput 4 Q - - -
+1 part3_004 : KeyCodeInput 4 - - - -
+1 part3_005 : KeyCodeInput 4 V+F+G+W - - -
+1 part3_006 : KeyCodeInput 4 - - - -
+1 part3_007 : KeyCodeInput 4 - - - -
+1 part3_008 : KeyCodeInput 4 E - - -
+1 part3_009 : KeyCodeInput 4 C+A+D+G - - -
+1 part3_010 : KeyCodeInput 4 - - - -
+1 part3_011 : KeyCodeInput 4 Q - - -
+1 part3_012 : KeyCodeInput 4 - - - -
+1 part3_013 : KeyCodeInput 4 C+A+G+Q+T - - -
+1 part3_014 : KeyCodeInput 4 - - - -
+1 part3_015 : KeyCodeInput 4 - - - -
+1 part3_016 : KeyCodeInput 4 - - - -
+1 part3_017 : KeyCodeInput 4 X+N+A+G - - -
+1 part3_018 : KeyCodeInput 4 - - - -
+1 part3_019 : KeyCodeInput 4 Q - - -
+1 part3_020 : KeyCodeInput 4 W - - -
+1 part3_021 : KeyCodeInput 4 X+F+J+W - - -
+1 part3_022 : KeyCodeInput 4 - - - -
+1 part3_023 : KeyCodeInput 4 - - E -
+1 part3_024 : KeyCodeInput 4 Q - W -
+1 part3_025 : KeyCodeInput 4 Z+D+G+J+E - - -
+1 part3_026 : KeyCodeInput 4 - - - -
+1 part3_027 : KeyCodeInput 4 - - - -
+1 part3_028 : KeyCodeInput 4 - - - -
+1 part3_029 : KeyCodeInput 4 Z+A+F+Q+R - - -
+1 part3_030 : KeyCodeInput 4 - - - -
+1 part3_031 : KeyCodeInput 4 B+A+G+Q+E+T - - -
+1 part3_032 : KeyCodeInput 4 - - - -
+
+# MIDI 标记 D
+section part4 35
+1 part4_001 : KeyCodeInput 4 V+A+D+G - N -
+1 part4_002 : KeyCodeInput 4 F - G+Q -
+1 part4_003 : KeyCodeInput 4 A - D -
+1 part4_004 : KeyCodeInput 4 G+E - A -
+1 part4_005 : KeyCodeInput 4 F+G+W - M -
+1 part4_006 : KeyCodeInput 4 S - G -
+1 part4_007 : KeyCodeInput 4 S - W -
+1 part4_008 : KeyCodeInput 4 F+E - R -
+1 part4_009 : KeyCodeInput 4 C+Q+T - A -
+1 part4_010 : KeyCodeInput 4 D - G+Q -
+1 part4_011 : KeyCodeInput 4 - - A -
+1 part4_012 : KeyCodeInput 4 G+T - D -
+1 part4_013 : KeyCodeInput 4 S+H+Q+T - N -
+1 part4_014 : KeyCodeInput 4 A - G -
+1 part4_015 : KeyCodeInput 4 F+H+Q+R - - -
+1 part4_016 : KeyCodeInput 4 - - - -
+1 part4_017 : KeyCodeInput 4 B+G+J+R - V -
+1 part4_018 : KeyCodeInput 4 S - M+J+R -
+1 part4_019 : KeyCodeInput 4 C+G+J+E - B+W -
+1 part4_020 : KeyCodeInput 4 D+G+Q - J -
+1 part4_021 : KeyCodeInput 4 N+D+G+Q - A -
+1 part4_022 : KeyCodeInput 4 D+T - G -
+1 part4_023 : KeyCodeInput 4 B+Q+T - A+Y -
+1 part4_024 : KeyCodeInput 4 G+R - D+E -
+1 part4_025 : KeyCodeInput 4 V+H+R - N -
+1 part4_026 : KeyCodeInput 4 S+H - N+Q -
+1 part4_027 : KeyCodeInput 4 B+G+Q - X -
+1 part4_028 : KeyCodeInput 4 M+G+J - B -
+1 part4_029 : KeyCodeInput 4 Z+G+W - B -
+1 part4_030 : KeyCodeInput 4 A - F -
+1 part4_031 : KeyCodeInput 4 Z+B+A+D+G+Q - - -
+1 part4_032 : KeyCodeInput 4 - - - -
+1 part4_033 : KeyCodeInput 4 - - - -
+1 part4_034 : KeyCodeInput 4 - - - -
+1 part4_035 : KeyCodeInput 4 - - - -

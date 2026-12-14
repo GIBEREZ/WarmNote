@@ -9,7 +9,7 @@ instrument 10005
 # 前五行是固定顺序的文件头：
 # 1. name：歌曲名称，可以包含空格。
 # 2. duration_ms：预计演奏时长，单位为毫秒。
-# 3. instrument：游戏内乐器编号；10005目前表示横笛。
+# 3. instrument：WarmNote 乐器编号；10005目前表示横笛。
 # 4. 1464750897：格式魔数，必须保持不变。
 # 5. 版本 段落数量 记录总数；本模板为版本1、2个段落、共4条记录。
 #
@@ -17,7 +17,7 @@ instrument 10005
 # 每条记录的拍数必须与meta中的第二个数字一致。
 meta 80 4 4 80
 
-# layout描述游戏键位。目前由Score检查声明是否存在，具体含义由动作层解释。
+# layout 必须完整匹配所选乐器的一个已确认布局。
 # 横笛只有Q-U和A-J两排共14个音符键。
 layout QWERTYU ASDFGHJ
 
@@ -44,4 +44,5 @@ section part2 2
 1 part2_001 : KeyCodeInput 4 Q+W+E - A,S,D,F G
 
 # 记录名必须在整份谱面中唯一，并建议使用“段落_序号”的形式，方便指定演奏起止位置。
-1 part2_002 : KeyCodeInput 4 - - - Q
+# Hold 用 @ 指定毫秒数。长音会跨拍，休止符不会提前释放它。
+2 part2_002 : Hold 4 A@1200 - - -; KeyCodeInput 4 - S - Q
