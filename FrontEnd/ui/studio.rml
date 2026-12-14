@@ -1,0 +1,113 @@
+<rml>
+<head>
+    <title>WarmNote · 制谱工坊</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <link type="text/rcss" href="studio.rcss"/>
+</head>
+<body id="workshop">
+    <div class="topbar">
+        <img class="app-icon" src="warmnote.png"/>
+        <div class="brand">WarmNote</div>
+        <button class="icon small" id="minimize-studio">&#xE921;</button>
+        <button class="icon small" id="close-studio">&#xE8BB;</button>
+    </div>
+    <div id="heading">
+        <div id="headline">制谱工坊</div>
+        <div id="hint">支持拖入 MIDI / WAV / MP3</div>
+        <button id="import"><span class="icon">&#xE8E5;</span>  <span id="import-label">导入音乐</span></button>
+    </div>
+    <div class="panel" id="file">
+        <div id="cover"><img src="musicbox.png"/></div>
+        <div id="filename" class="truncate">尚未选择音乐文件</div>
+        <div id="stats">导入 MIDI 或在本机分析 WAV、MP3 伴奏，按声部编曲</div>
+        <div id="import-state">等待导入</div>
+    </div>
+    <div class="panel" id="part-panel">
+        <div class="section-title">声部 <span id="part-count"></span></div>
+        <div class="tools">
+            <button id="studio-all">全选</button>
+            <button id="studio-none">清空</button>
+        </div>
+        <div id="parts"><div id="empty-parts">这里将列出有音符的声部</div></div>
+    </div>
+    <div class="panel" id="preview">
+        <div class="section-title">钢琴卷帘 <span id="note-count"></span></div>
+        <div id="views" class="tools">
+            <button id="studio-view-0">原曲</button>
+            <button id="studio-view-1">量化</button>
+            <button id="studio-view-2">成谱</button>
+        </div>
+        <div class="tools">
+            <button class="icon" id="studio-left">&#xE76B;</button>
+            <button class="icon" id="studio-zoom-out">&#xE738;</button>
+            <button id="studio-fit">全曲</button>
+            <button class="icon" id="studio-zoom-in">&#xE710;</button>
+            <button class="icon" id="studio-right">&#xE76C;</button>
+        </div>
+        <piano-roll id="roll"></piano-roll>
+        <div id="empty-roll"></div>
+        <div id="axis">
+            <span id="time-0"></span><span id="time-1"></span><span id="time-2"></span>
+            <span id="time-3"></span><span id="time-4"></span>
+        </div>
+    </div>
+    <div class="panel" id="settings">
+        <div class="section-title">演奏乐器</div>
+        <div id="layout">
+            <span id="range"></span>
+            <button id="studio-layout-14">14 键</button>
+            <button id="studio-layout-21">21 键</button>
+        </div>
+        <div class="options" id="instruments-a"></div>
+        <div class="options" id="instruments-b"></div>
+        <div class="options" id="grids">
+            <div class="label">量化精度</div>
+            <button id="studio-grid-1">1/4</button>
+            <button id="studio-grid-2">1/8</button>
+            <button id="studio-grid-4">1/16</button>
+            <button id="studio-grid-8">1/32</button>
+            <button id="studio-grid-16">1/64</button>
+        </div>
+    </div>
+    <div class="panel" id="arrange">
+        <div class="section-title">编曲设置 <span id="analysis"></span></div>
+        <div class="tools"><button id="studio-reset">恢复默认</button></div>
+        <div id="controls">
+            <div class="setting"><span>移调</span><div class="stepper">
+                <button class="icon" id="studio-shift-less">&#xE738;</button>
+                <button class="value" id="studio-shift">自动</button>
+                <button class="icon" id="studio-shift-more">&#xE710;</button>
+            </div></div>
+            <div class="setting"><span>八度</span><div class="stepper">
+                <button class="icon" id="studio-octave-less">&#xE738;</button>
+                <button class="value" id="studio-octave">自动</button>
+                <button class="icon" id="studio-octave-more">&#xE710;</button>
+            </div></div>
+            <div class="setting"><span>复音</span><div class="stepper">
+                <button class="icon" id="studio-limit-less">&#xE738;</button>
+                <button class="value" id="studio-limit">默认</button>
+                <button class="icon" id="studio-limit-more">&#xE710;</button>
+            </div></div>
+            <div class="setting"><span>半音</span><button id="studio-semitone">智能</button></div>
+            <div class="setting"><span>越界</span><button id="studio-fold">折回</button></div>
+            <div class="setting"><span>长音</span><button id="studio-hold">自动</button></div>
+        </div>
+        <div id="drum-controls" class="hidden">
+            <div class="setting"><span>鼓位</span><button id="studio-pads">启用手动八键</button></div>
+            <div class="setting"><span>速度</span>
+                <button id="studio-tempo-0">原速</button>
+                <div class="setting" id="drum-presets"></div>
+                <div class="stepper">
+                    <button class="icon" id="studio-bpm-less">&#xE738;</button>
+                    <button class="value" id="studio-bpm">BPM</button>
+                    <button class="icon" id="studio-bpm-more">&#xE710;</button>
+                </div>
+            </div>
+            <div class="setting"><span>叠击</span><button id="studio-pads-limit">2 键</button></div>
+        </div>
+    </div>
+    <div id="message" class="truncate"></div>
+    <div id="export-info"></div>
+    <button id="export" disabled="disabled"><span class="icon">&#xE74E;</span>  生成琴谱</button>
+</body>
+</rml>

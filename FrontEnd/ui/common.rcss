@@ -1,0 +1,29 @@
+body {
+    width: 100%; height: 100%; margin: 0; overflow: hidden;
+    font-family: yahei; font-size: 14dp; line-height: 1.4;
+    color: white; background-color: #403779;
+}
+div { display: block; }
+span { display: inline; }
+button {
+    display: block; text-align: center; vertical-align: middle;
+    cursor: pointer; border-width: 0; padding: 0;
+    color: white; border-radius: 20dp;
+    transition: background-color 0.12s, opacity 0.12s;
+}
+button:hover { background-color: #ffffff33; }
+button:active { background-color: #ffffff55; }
+button:disabled { opacity: 0.45; cursor: arrow; }
+.icon { font-family: icons; font-weight: normal; }
+/* 圆形按钮的半径比边长的一半少 1dp，避免缩放取整时半透明圆角重叠。 */
+.small { width: 34dp; height: 34dp; border-radius: 16dp; font-size: 15dp; line-height: 34dp; }
+.topbar {
+    display: flex; align-items: center;
+    position: absolute; top: 7dp; left: 18dp; right: 10dp; height: 34dp;
+}
+.brand { font-family: segoe; font-weight: bold; font-size: 16dp; flex: 1; }
+.app-icon { width: 32dp; height: 32dp; margin-left: -5dp; margin-right: 5dp; }
+.truncate { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hidden { display: none; }
+scrollbarvertical { width: 4dp; }
+scrollbarvertical sliderbar { background-color: #ffffff6b; border-radius: 2dp; min-height: 25dp; }

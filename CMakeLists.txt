@@ -24,3 +24,8 @@ add_executable(WarmNote
 target_include_directories(WarmNote PRIVATE resources)
 target_compile_options(WarmNote PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:/W4;/permissive-;/utf-8>")
 target_link_libraries(WarmNote PRIVATE warmnote_backend)
+
+option(WARMNOTE_BUILD_FRONTEND "构建悬浮播放器和制谱工坊" ON)
+if(WARMNOTE_BUILD_FRONTEND)
+    add_subdirectory(FrontEnd)
+endif()

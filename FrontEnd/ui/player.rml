@@ -1,0 +1,51 @@
+<rml>
+<head>
+    <title>WarmNote</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <link type="text/rcss" href="player.rcss"/>
+    <link type="text/rcss" href="compact.rcss"/>
+</head>
+<body id="player">
+    <img id="scene" src="vinyl.png"/>
+    <div id="label"><div id="portrait"><img id="portrait-image" src="label.jpg"/></div></div>
+    <div id="sky"></div>
+    <div id="dusk"></div>
+    <div id="compact-cover"><img src="label.jpg"/></div>
+    <div class="topbar" id="window-tools">
+        <img class="app-icon" src="warmnote.png"/>
+        <div class="brand">WarmNote</div>
+        <button class="icon small" id="compact">&#xE73F;</button>
+        <button class="icon small" id="minimize">&#xE921;</button>
+        <button class="small" id="pin"><span id="pin-icon"></span></button>
+        <button class="icon small" id="exit">&#xE8BB;</button>
+    </div>
+
+    <div id="now">
+        <div id="song" class="truncate"></div>
+        <div id="detail" class="truncate"></div>
+        <button id="studio"><span class="icon">&#xE70F;</span> 制谱</button>
+    </div>
+    <div id="seek">
+        <div class="rail"><div id="filled"><div id="thumb"></div></div></div>
+    </div>
+    <div id="times">
+        <span id="elapsed">00:00</span>
+        <span id="length">00:00</span>
+    </div>
+    <div id="transport">
+        <button class="icon tool" id="repeat">&#xE8EE;</button>
+        <button class="icon skip" id="previous">&#xE892;</button>
+        <button class="icon" id="play">&#xF5B0;</button>
+        <button class="icon skip" id="next">&#xE893;</button>
+        <button class="icon tool" id="library">&#xE90B;</button>
+    </div>
+    <div id="queue" class="hidden">
+        <div class="topbar">
+            <div id="count"></div>
+            <button class="icon small" id="dismiss">&#xE70D;</button>
+        </div>
+        <div id="tracks"></div>
+    </div>
+    <div id="notice" class="hidden"><span class="icon">&#xE946;</span><span id="notice-text"></span></div>
+</body>
+</rml>

@@ -1,0 +1,71 @@
+#scene { position: absolute; top: 0; left: 0; width: 100%; height: 95%; }
+/* 盘心相对于整张插画定位。遮罩让裙摆和鞋子始终位于照片前面。 */
+#label {
+    position: absolute; left: 26.36%; top: 27.05%; width: 46.33%; height: 24.77%;
+    mask-image: image("label-mask.png"); background-color: #1c171c; pointer-events: none;
+}
+/* 941 × 1672 插画的黑胶中心在 (470.5, 690)，遮罩中心偏左下，照片圆框单独对齐。 */
+#portrait {
+    position: absolute; left: 8%; top: 6.1%; width: 86%; height: 86%;
+    overflow: hidden; border-radius: 100dp;
+}
+#portrait-image { width: 100%; height: 100%; }
+#sky, #dusk { position: absolute; left: 0; width: 100%; pointer-events: none; }
+#sky {
+    top: 0; height: 82dp;
+    decorator: linear-gradient(180deg, #2558797a, #33658a00);
+}
+#dusk {
+    bottom: 0; height: 253dp;
+    decorator: linear-gradient(180deg, #5460bc00, #565dbbbf 27%, #6169be 49%, #3e347c 100%);
+}
+#pin-icon {
+    display: block; width: 19dp; height: 19dp; margin: 7dp auto;
+    decorator: image("pin-solid.png"); pointer-events: none;
+}
+#pin.unpinned #pin-icon { decorator: image("pin-outline.png"); }
+#now { position: absolute; left: 22dp; right: 20dp; bottom: 128dp; height: 51dp; }
+#song { font-size: 19dp; font-weight: bold; width: 199dp; line-height: 29dp; }
+#detail { font-size: 13dp; width: 199dp; line-height: 22dp; color: #e8e8ff; }
+#studio {
+    position: absolute; right: 0; top: 9dp;
+    width: 70dp; height: 31dp; line-height: 31dp; font-size: 13dp;
+    border: 1dp #ffffff75; background-color: #ffffff1e;
+}
+#studio:hover { background-color: #ffffff52; }
+#studio .icon { font-size: 12dp; }
+#seek { position: absolute; bottom: 96dp; height: 25dp; left: 23dp; right: 23dp; cursor: pointer; }
+.rail, #filled, #thumb { pointer-events: none; border-radius: 8dp; }
+.rail { margin-top: 11dp; height: 3dp; background-color: #ffffff4d; }
+#filled { width: 0%; height: 100%; position: relative; background-color: white; }
+#thumb { position: absolute; top: -3dp; right: -4dp; width: 9dp; height: 9dp; background-color: white; }
+#seek:hover #thumb { width: 12dp; height: 12dp; top: -4dp; right: -6dp; }
+#times {
+    display: flex; align-items: center; justify-content: space-between;
+    position: absolute; bottom: 80dp; left: 22dp; right: 22dp; height: 18dp;
+    font-family: segoe; color: #e2e3ff; font-size: 12dp;
+}
+#transport {
+    position: absolute; left: 10dp; right: 10dp; bottom: 14dp; height: 54dp;
+    display: flex; align-items: center; justify-content: space-between;
+}
+#transport button { width: 46dp; height: 46dp; line-height: 46dp; border-radius: 22dp; }
+#transport .tool { font-size: 21dp; color: #e0e1ff; }
+#transport .skip { font-size: 24dp; }
+#transport #play { height: 54dp; width: 54dp; font-size: 35dp; line-height: 54dp; border-radius: 26dp; }
+#queue {
+    position: absolute; left: 7dp; right: 7dp; bottom: 9dp; height: 401dp;
+    background-color: #30285afb; border-radius: 17dp;
+}
+#count { flex: 1; font-weight: bold; font-size: 16dp; }
+#tracks { position: absolute; left: 8dp; right: 8dp; top: 51dp; height: 339dp; overflow-y: auto; }
+.item { text-align: left; padding: 0 10dp; height: 38dp; line-height: 38dp; border-radius: 9dp; transition: none; }
+.item.chosen { color: #ffcee2; background-color: #ffffff1c; }
+#notice {
+    position: absolute; top: 52dp; left: 29dp; right: 29dp;
+    line-height: 32dp; font-size: 13dp; text-align: center; color: #283557;
+    border: 1px #ffffffda; border-radius: 12dp; overflow: hidden;
+    backdrop-filter: blur(7dp); background-color: #f6fcffad;
+    box-shadow: 0 3dp 12dp #2b476329; pointer-events: none;
+}
+#notice .icon { font-size: 15dp; margin-right: 6dp; color: #394b77; }
