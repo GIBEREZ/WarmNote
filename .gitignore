@@ -1,3 +1,20 @@
-.idea/
+# 编辑器与本机工作文件
+/.idea/
+/.vs/
+/.local/
+__pycache__/
+
+# 仅用于本机的工具、训练实验和测试工程
+/tools/
+/NikkeMidiBERT/
+/test/
+
+# CMake 构建目录
+/build/
+/out/build/
 cmake-build-*/
-score/midi/*.mid
+
+# 曲谱参与版本管理，原始 MIDI 与游戏采样保留在本机
+/score/midi/*.mid
+/score/midi/*.midi
+/instruments/samples/
