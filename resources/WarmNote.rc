@@ -1,0 +1,3 @@
+#include "WarmNoteResource.h"
+
+IDI_WARMNOTE ICON "WarmNote.ico"

@@ -7,7 +7,15 @@
 #include <Windows.h>
 #include <opencv2/core/mat.hpp>
 
-struct DisplayContext;
+struct DisplayContext
+{
+    int Monitor_Width;
+    int Monitor_Height;
+    int NIKKI_Width;
+    int NIKKI_Height;
+    double scale;
+    unsigned int dpi;
+};
 
 namespace Screenshot
 {

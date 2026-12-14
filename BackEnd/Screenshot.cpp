@@ -1,4 +1,5 @@
-#include "../include/Screenshot.h"
+#include "Screenshot.h"
+#include "Log.h"
 
 #include <cstring>
 #include <exception>
@@ -10,7 +11,6 @@
 #include <utility>
 #include <vector>
 
-#include "Core.h"
 
 namespace Screenshot
 {

@@ -1,9 +1,6 @@
-//
-// Created by 30388 on 2026/8/31.
-//
-
 #include "Score.h"
-#include "Core.h"
+#include "Instrument/InstrumentRegistry.h"
+#include "Log.h"
 
 #include <algorithm>
 #include <charconv>
@@ -14,10 +11,6 @@
 
 namespace
 {
-    // WarmNote谱面格式魔数和当前支持的格式版本。
-    constexpr std::uint32_t SCORE_MAGIC = 1464750897;
-    constexpr int SCORE_VERSION = 1;
-
     // 删除字符串首尾的空格、制表符和换行符。
     std::string Trim(const std::string& value)
     {
@@ -53,7 +46,7 @@ namespace
         while (begin <= value.size())
         {
             const std::size_t end = value.find(delimiter, begin);
-            result.push_back(Trim(value.substr(begin, end == std::string::npos ? std::string::npos : end - begin)));
+            result.push_back(Trim(value.substr(begin, end - begin)));
             if (end == std::string::npos)
             {
                 break;
@@ -110,12 +103,6 @@ namespace
     }
 }
 
-Score::Score() : MI_Type(0), DurationMs(0), Version(0), Phrase(0), Segment(0), Bpm(0), SmallBeat(0), TimeSignatureDenominator(0), BeatDurationMs(0), TicksPerBeat(480), LoadStatus(false)
-{
-}
-
-Score::~Score() = default;
-
 int Score::Load(const std::filesystem::path& path)
 {
     // 二进制模式可以避免运行库自动改写换行符。
@@ -150,7 +137,7 @@ int Score::Load(const std::filesystem::path& path)
     }
 
     // 兼容带UTF-8 BOM的文本文件。
-    if (lines[0].size() >= 3 && static_cast<unsigned char>(lines[0][0]) == 0xEF && static_cast<unsigned char>(lines[0][1]) == 0xBB && static_cast<unsigned char>(lines[0][2]) == 0xBF)
+    if (lines[0].starts_with("\xEF\xBB\xBF"))
     {
         lines[0].erase(0, 3);
     }
@@ -176,6 +163,9 @@ int Score::Load(const std::filesystem::path& path)
     {
         return ReportFormatError(3, "不是有效的乐器编号声明");
     }
+    const auto* profile = Instrument::Find(loaded_mi_type);
+    if (!profile)
+        return ReportFormatError(3, "包含未注册的乐器编号");
     if (!ParseInteger(Trim(lines[3]), loaded_magic) || loaded_magic != SCORE_MAGIC)
     {
         return ReportFormatError(4, "包含不支持的格式魔数");
@@ -205,7 +195,8 @@ int Score::Load(const std::filesystem::path& path)
     std::unordered_set<std::string> section_names;
     std::unordered_set<std::string> record_names;
     bool has_meta = false;
-    bool has_layout = false;
+    std::string loaded_layout;
+    Control::ActionDispatcher dispatcher;
 
     // 第六行之后允许出现注释、meta、layout、section和小节动作记录。
     for (std::size_t line_index = 5; line_index < lines.size(); ++line_index)
@@ -240,15 +231,19 @@ int Score::Load(const std::filesystem::path& path)
             continue;
         }
 
-        // layout属于动作模块的配置，Score只检查声明是否完整，不解释具体按键。
+        // 布局必须和乐器配置整行匹配，不能通过手写 layout 扩大合法键范围。
         if (tokens[0] == "layout")
         {
-            if (has_layout || tokens.size() < 2)
+            if (!loaded_layout.empty() || tokens.size() < 2)
             {
                 return ReportFormatError(line_index + 1, "不是有效的动作布局声明");
             }
 
-            has_layout = true;
+            loaded_layout = tokens[1];
+            for (std::size_t i = 2; i < tokens.size(); ++i)
+                loaded_layout += " " + tokens[i];
+            if (!profile->HasLayout(loaded_layout))
+                return ReportFormatError(line_index + 1, "的 layout 与乐器配置不匹配");
             continue;
         }
 
@@ -280,6 +275,8 @@ int Score::Load(const std::filesystem::path& path)
         {
             return ReportFormatError(line_index + 1, "在节拍声明之前出现了动作记录");
         }
+        if (loaded_layout.empty())
+            return ReportFormatError(line_index + 1, "在 layout 声明之前出现了动作记录");
         if (current_section_expected_segment < 0)
         {
             return ReportFormatError(line_index + 1, "在段落声明之前出现了动作记录");
@@ -321,12 +318,19 @@ int Score::Load(const std::filesystem::path& path)
             {
                 return ReportFormatError(line_index + 1, "包含无效的动作块");
             }
-            if (action_beat_count != loaded_small_beat || action_tokens.size() != static_cast<std::size_t>(action_beat_count + 2))
+            if (action_beat_count != loaded_small_beat || action_tokens.size() != static_cast<std::size_t>(action_beat_count) + 2)
             {
                 return ReportFormatError(line_index + 1, "动作块拍数与参数数量不一致");
             }
 
             const std::string& action_type = action_tokens[0];
+            if (!dispatcher.Supports(*profile, action_type))
+            {
+                WARM_LOGE("琴谱第 %zu 行：%s 不支持动作 %s。", line_index + 1,
+                          Instrument::Name(loaded_mi_type), action_type.c_str());
+                return -1;
+            }
+            const Control::ActionContext context{*profile, loaded_layout, action_type};
             for (int beat_index = 0; beat_index < action_beat_count; ++beat_index)
             {
                 const std::string& beat_payload = action_tokens[static_cast<std::size_t>(beat_index + 2)];
@@ -337,6 +341,8 @@ int Score::Load(const std::filesystem::path& path)
 
                 // 逗号只负责拆分拍内先后动作，Payload本身交给其他模块解释。
                 const std::vector<std::string> payloads = Split(beat_payload, ',');
+                if (payloads.size() > static_cast<std::size_t>(TicksPerBeat))
+                    return ReportFormatError(line_index + 1, "的拍内动作数超过每拍 tick 数");
                 for (std::size_t payload_index = 0; payload_index < payloads.size(); ++payload_index)
                 {
                     if (payloads[payload_index].empty() || payloads[payload_index] == "-")
@@ -349,6 +355,13 @@ int Score::Load(const std::filesystem::path& path)
                     action.RecordName = record_name;
                     action.ActionType = action_type;
                     action.Payload = payloads[payload_index];
+                    if (!dispatcher.Prepare(context, action.Payload, loaded_beat_duration_ms, action.Stroke))
+                    {
+                        WARM_LOGE("琴谱第 %zu 行 %s 第 %d 拍：%s 的 %s 载荷 %s 无效。", line_index + 1,
+                                  record_name.c_str(), beat_index + 1, Instrument::Name(loaded_mi_type),
+                                  action_type.c_str(), action.Payload.c_str());
+                        return -1;
+                    }
                     record_beats[static_cast<std::size_t>(beat_index)].push_back(std::move(action));
                 }
             }
@@ -361,6 +374,12 @@ int Score::Load(const std::filesystem::path& path)
             {
                 return left.OffsetTick < right.OffsetTick;
             });
+            for (std::size_t i = 1; i < beat.size(); ++i)
+            {
+                for (std::size_t j = i; j > 0 && beat[j - 1].OffsetTick == beat[i].OffsetTick; --j)
+                    if (!Control::CanOverlap(beat[j - 1].Stroke.Keys, beat[i].Stroke.Keys))
+                        return ReportFormatError(line_index + 1, "同一时刻存在重复按键或互斥动作");
+            }
             loaded_beats.push_back(std::move(beat));
         }
         loaded_record_names.push_back(record_name);
@@ -405,6 +424,7 @@ int Score::Load(const std::filesystem::path& path)
     Name = std::move(loaded_name);
     Path = path;
     MI_Type = loaded_mi_type;
+    Layout = std::move(loaded_layout);
     DurationMs = loaded_duration_ms;
     Version = loaded_version;
     Phrase = loaded_phrase;
@@ -424,6 +444,7 @@ int Score::unLoad()
     Name.clear();
     Path.clear();
     MI_Type = 0;
+    Layout.clear();
     DurationMs = 0;
     Version = 0;
     Phrase = 0;
@@ -438,71 +459,57 @@ int Score::unLoad()
     return 0;
 }
 
-std::string Score::GetName()
+std::string Score::GetName() const
 {
     return Name;
 }
 
-std::string Score::GetMI_Type()
+std::string Score::GetMI_Type() const
 {
-    switch (MI_Type)
-    {
-    case MI_HARP:
-        return "竖琴";
-    case MI_ELECTRIC_GUITAR:
-        return "电吉他";
-    case MI_PIPA:
-        return "琵琶";
-    case MI_VIOLIN:
-        return "小提琴";
-    case MI_FLUTE:
-        return "横笛";
-    default:
-        return "未知乐器";
-    }
+    return Instrument::Name(MI_Type);
 }
 
-bool Score::GetLoadStatus()
+bool Score::GetLoadStatus() const
 {
     return LoadStatus;
 }
 
-std::uint32_t Score::GetDurationMs()
+std::uint32_t Score::GetDurationMs() const
 {
     return DurationMs;
 }
 
-int Score::GetVersion()
+int Score::GetVersion() const
 {
     return Version;
 }
 
-int Score::GetPhrase()
+int Score::GetPhrase() const
 {
     return Phrase;
 }
 
-int Score::GetSegment()
+int Score::GetSegment() const
 {
     return Segment;
 }
 
-int Score::GetBpm()
+int Score::GetBpm() const
 {
     return Bpm;
 }
 
-int Score::GetSmallBeat()
+int Score::GetSmallBeat() const
 {
     return SmallBeat;
 }
 
-int Score::GetTimeSignatureDenominator()
+int Score::GetTimeSignatureDenominator() const
 {
     return TimeSignatureDenominator;
 }
 
-int Score::GetBeatDurationMs()
+int Score::GetBeatDurationMs() const
 {
     return BeatDurationMs;
 }
@@ -525,7 +532,7 @@ int Score::SetTicksPerBeat(int ticks_per_beat)
     return 0;
 }
 
-int Score::GetTicksPerBeat()
+int Score::GetTicksPerBeat() const
 {
     return TicksPerBeat;
 }

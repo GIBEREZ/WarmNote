@@ -15,16 +15,18 @@ function(warmnote_add_action_layer action_type class_name)
         message(FATAL_ERROR "WarmNote action type is registered more than once: ${action_type}")
     endif()
 
-    set(action_layer_header "${CMAKE_CURRENT_SOURCE_DIR}/include/ActionLayer/${class_name}.h")
-    set(action_layer_source "${CMAKE_CURRENT_SOURCE_DIR}/include/ActionLayer/${class_name}.cpp")
+    set(action_layer_header "${CMAKE_CURRENT_SOURCE_DIR}/ActionLayer/${class_name}.h")
+    set(action_layer_source "${CMAKE_CURRENT_SOURCE_DIR}/ActionLayer/${class_name}.cpp")
     if(NOT EXISTS "${action_layer_header}" OR NOT EXISTS "${action_layer_source}")
         message(FATAL_ERROR "WarmNote action layer files do not exist for class: ${class_name}")
     endif()
 
     list(APPEND WARMNOTE_ACTION_LAYER_TYPES "${action_type}")
-    list(APPEND WARMNOTE_ACTION_LAYER_SOURCES "${action_layer_header}" "${action_layer_source}")
-    string(APPEND WARMNOTE_ACTION_LAYER_DECLARATIONS "#include \"ActionLayer/${class_name}.h\"\nDEFINE_ACTION_LAYER_CREATOR(${class_name})\n")
-    string(APPEND WARMNOTE_ACTION_LAYER_REGISTRY "    {\"${action_type}\", &${class_name}_action_layer_creator},\n")
+    if(NOT action_layer_header IN_LIST WARMNOTE_ACTION_LAYER_SOURCES)
+        list(APPEND WARMNOTE_ACTION_LAYER_SOURCES "${action_layer_header}" "${action_layer_source}")
+        string(APPEND WARMNOTE_ACTION_LAYER_DECLARATIONS "#include \"ActionLayer/${class_name}.h\"\n")
+    endif()
+    string(APPEND WARMNOTE_ACTION_LAYER_REGISTRY "    {\"${action_type}\", &CreateLayer<${class_name}>},\n")
 
     message(STATUS "Loaded ActionLayer: ${action_type} -> ${class_name} (${action_layer_source})")
 
