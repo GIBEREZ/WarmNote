@@ -20,7 +20,7 @@
     <div class="panel" id="file">
         <div id="cover"><img src="musicbox.png"/></div>
         <div id="filename" class="truncate">尚未选择音乐文件</div>
-        <div id="stats">导入 MIDI 后，可选择声部、比较乐器并试听成谱</div>
+        <div id="stats">导入 MIDI 后，可选择声部、比较乐器并生成琴谱</div>
         <div id="import-state">等待导入</div>
     </div>
     <div class="panel" id="part-panel">
@@ -126,7 +126,7 @@
             <div id="fit-rows"></div>
             <div id="fit-detail" class="truncate"></div>
             <div id="fit-status" class="truncate"></div>
-            <button id="fit-listen">全曲试听</button>
+            <button id="fit-listen" class="unavailable" disabled="disabled">全曲试听</button>
             <button id="fit-apply">应用方案</button>
         </div>
     </div>
