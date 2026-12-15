@@ -9,7 +9,8 @@ __pycache__/
 /NikkeMidiBERT/
 /test/
 
-# CMake 构建目录
+# 本地程序和 CMake 构建目录
+/WarmNoteOverlay.exe
 /build/
 /out/build/
 cmake-build-*/

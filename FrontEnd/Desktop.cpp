@@ -168,8 +168,10 @@ namespace FrontEnd
         Context = Rml::CreateContext(name, Design, Renderer.get(), &Ime);
         if (!Context) throw std::runtime_error("无法创建 RmlUi 上下文");
         Resize();
-        Document = Context->LoadDocument(std::string("ui/") + name + ".rml");
-        if (!Document) throw std::runtime_error("找不到界面文件，请保留程序旁的 ui 文件夹");
+        // 发行包保留项目目录结构，独立构建时 ui 位于程序旁。
+        const std::string ui = fs::is_directory(desktop.Base / "FrontEnd" / "ui") ? "FrontEnd/ui/" : "ui/";
+        Document = Context->LoadDocument(ui + name + ".rml");
+        if (!Document) throw std::runtime_error("找不到界面文件，请完整解压程序包并保留 FrontEnd/ui 文件夹");
         Document->AddEventListener("click", &listener);
         Document->Show();
     }
