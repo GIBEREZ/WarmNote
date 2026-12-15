@@ -13,17 +13,15 @@ include(cmake/WarmNoteModules.cmake)
 # 只有根工程的截图功能依赖 OpenCV，前端可单独构建。
 add_library(warmnote_backend STATIC BackEnd/Screenshot.cpp)
 target_include_directories(warmnote_backend PUBLIC ${OpenCV_INCLUDE_DIRS})
-target_compile_options(warmnote_backend PRIVATE /W4 /permissive- /utf-8)
+warmnote_configure_target(warmnote_backend BackEnd/Screenshot.h)
 target_link_libraries(warmnote_backend PUBLIC warmnote_playback warmnote_music Gdi32 ${OpenCV_LIBS})
 
-add_executable(WarmNote
-        Cli/main.cpp
-        resources/WarmNote.rc
-)
-
-target_include_directories(WarmNote PRIVATE resources)
-target_compile_options(WarmNote PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:/W4;/permissive-;/utf-8>")
-target_link_libraries(WarmNote PRIVATE warmnote_backend)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Cli/main.cpp")
+    add_executable(WarmNote Cli/main.cpp resources/WarmNote.rc)
+    target_include_directories(WarmNote PRIVATE resources)
+    warmnote_configure_target(WarmNote)
+    target_link_libraries(WarmNote PRIVATE warmnote_backend)
+endif()
 
 option(WARMNOTE_BUILD_FRONTEND "构建悬浮播放器和制谱工坊" ON)
 if(WARMNOTE_BUILD_FRONTEND)
