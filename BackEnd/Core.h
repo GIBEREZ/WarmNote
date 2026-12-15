@@ -10,7 +10,13 @@
 
 namespace Core
 {
-    enum class PlaybackResult { Completed, Stopped, FocusLost, Failed };
+    enum class PlaybackResult
+    {
+        Completed,
+        Stopped,
+        FocusLost,
+        Failed
+    };
 
     struct PlaybackOptions
     {
@@ -23,7 +29,7 @@ namespace Core
 
     class MusicExtractor
     {
-    public:
+      public:
         // 绑定琴谱，并将指定记录名作为运行起点。
         int input(const std::string& record_name, const Score& score);
         // 从input指定的记录开始运行；传入结束记录名时，执行完该记录后停止。
@@ -32,10 +38,10 @@ namespace Core
         PlaybackResult extract(const PlaybackOptions& options, const std::string& end_record_name);
         std::chrono::nanoseconds Duration() const;
 
-    private:
-        Score InputScore;                       // 保存独立的谱面快照，避免外部卸载影响当前运行。
-        std::string InputRecordName;            // 当前作为起点的记录名。
-        std::size_t StartBeatIndex = 0;             // 起始记录第一拍在Beats中的下标。
-        bool InputReady = false;                        // input是否已经成功绑定。
+      private:
+        Score InputScore;               // 保存独立的谱面快照，避免外部卸载影响当前运行。
+        std::string InputRecordName;    // 当前作为起点的记录名。
+        std::size_t StartBeatIndex = 0; // 起始记录第一拍在Beats中的下标。
+        bool InputReady = false;        // input是否已经成功绑定。
     };
 }

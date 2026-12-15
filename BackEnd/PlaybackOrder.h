@@ -8,23 +8,42 @@
 
 namespace BackEnd
 {
-    enum class PlayMode { Loop, RepeatOne, StopAfterOne, Shuffle };
-    enum class TrackChange { Finished, Previous, Next };
+    enum class PlayMode
+    {
+        Loop,
+        RepeatOne,
+        StopAfterOne,
+        Shuffle
+    };
+    enum class TrackChange
+    {
+        Finished,
+        Previous,
+        Next
+    };
 
     // 只决定目标曲目。暂停、失焦和加载失败都不触发自动切歌。
     class PlaybackOrder
     {
-    public:
+      public:
         PlayMode Mode() const { return CurrentMode; }
 
         PlayMode Cycle()
         {
             switch (CurrentMode)
             {
-            case PlayMode::Loop:         CurrentMode = PlayMode::RepeatOne; break;
-            case PlayMode::RepeatOne:    CurrentMode = PlayMode::StopAfterOne; break;
-            case PlayMode::StopAfterOne: CurrentMode = PlayMode::Shuffle; break;
-            case PlayMode::Shuffle:      CurrentMode = PlayMode::Loop; break;
+            case PlayMode::Loop:
+                CurrentMode = PlayMode::RepeatOne;
+                break;
+            case PlayMode::RepeatOne:
+                CurrentMode = PlayMode::StopAfterOne;
+                break;
+            case PlayMode::StopAfterOne:
+                CurrentMode = PlayMode::Shuffle;
+                break;
+            case PlayMode::Shuffle:
+                CurrentMode = PlayMode::Loop;
+                break;
             }
             Order.clear();
             return CurrentMode;
@@ -32,14 +51,11 @@ namespace BackEnd
 
         std::optional<size_t> Target(size_t current, size_t count, TrackChange change)
         {
-            if (current >= count)
-                return {};
+            if (current >= count) return {};
             if (change == TrackChange::Finished)
             {
-                if (CurrentMode == PlayMode::StopAfterOne)
-                    return {};
-                if (CurrentMode == PlayMode::RepeatOne)
-                    return current;
+                if (CurrentMode == PlayMode::StopAfterOne) return {};
+                if (CurrentMode == PlayMode::RepeatOne) return current;
             }
             const bool previous = change == TrackChange::Previous;
             if (CurrentMode != PlayMode::Shuffle || count == 1)
@@ -84,7 +100,7 @@ namespace BackEnd
             return Order[Position];
         }
 
-    private:
+      private:
         PlayMode CurrentMode = PlayMode::Loop;
         std::mt19937 Random{std::random_device{}()};
         std::vector<size_t> Order;

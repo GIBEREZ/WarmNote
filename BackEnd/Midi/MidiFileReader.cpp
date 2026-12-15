@@ -114,17 +114,21 @@ namespace
         if (text.size() <= static_cast<std::size_t>(std::numeric_limits<int>::max()))
         {
             const int source_size = static_cast<int>(text.size());
-            const int wide_size = MultiByteToWideChar(936, 0, reinterpret_cast<const char*>(text.data()), source_size, nullptr, 0);
+            const int wide_size =
+                MultiByteToWideChar(936, 0, reinterpret_cast<const char*>(text.data()), source_size, nullptr, 0);
             if (wide_size > 0)
             {
                 std::wstring wide_text(static_cast<std::size_t>(wide_size), L'\0');
-                if (MultiByteToWideChar(936, 0, reinterpret_cast<const char*>(text.data()), source_size, wide_text.data(), wide_size) == wide_size)
+                if (MultiByteToWideChar(936, 0, reinterpret_cast<const char*>(text.data()), source_size,
+                                        wide_text.data(), wide_size) == wide_size)
                 {
-                    const int utf8_size = WideCharToMultiByte(CP_UTF8, 0, wide_text.data(), wide_size, nullptr, 0, nullptr, nullptr);
+                    const int utf8_size =
+                        WideCharToMultiByte(CP_UTF8, 0, wide_text.data(), wide_size, nullptr, 0, nullptr, nullptr);
                     if (utf8_size > 0)
                     {
                         std::string utf8_text(static_cast<std::size_t>(utf8_size), '\0');
-                        if (WideCharToMultiByte(CP_UTF8, 0, wide_text.data(), wide_size, utf8_text.data(), utf8_size, nullptr, nullptr) == utf8_size)
+                        if (WideCharToMultiByte(CP_UTF8, 0, wide_text.data(), wide_size, utf8_text.data(), utf8_size,
+                                                nullptr, nullptr) == utf8_size)
                         {
                             return utf8_text;
                         }
@@ -181,7 +185,8 @@ namespace Interpreter
         }
         if (!file || static_cast<std::size_t>(file.gcount()) != data.size())
         {
-            SetError(MidiErrorCode::FileReadFailed, static_cast<std::size_t>(file.gcount()), std::nullopt, "读取MIDI文件失败。");
+            SetError(MidiErrorCode::FileReadFailed, static_cast<std::size_t>(file.gcount()), std::nullopt,
+                     "读取MIDI文件失败。");
             return -1;
         }
 
@@ -223,7 +228,8 @@ namespace Interpreter
 
         if (Options.Strict && !reader.IsEnd())
         {
-            SetError(MidiErrorCode::InvalidTrackLength, reader.GetAbsolutePosition(), std::nullopt, "声明的轨道读取完毕后仍存在额外数据。");
+            SetError(MidiErrorCode::InvalidTrackLength, reader.GetAbsolutePosition(), std::nullopt,
+                     "声明的轨道读取完毕后仍存在额外数据。");
             return -1;
         }
 
@@ -263,14 +269,17 @@ namespace Interpreter
         std::uint16_t format = 0;
         std::uint16_t track_count = 0;
         std::uint16_t division = 0;
-        if (header_reader.ReadBigEndianUInt16(format) != 0 || header_reader.ReadBigEndianUInt16(track_count) != 0 || header_reader.ReadBigEndianUInt16(division) != 0)
+        if (header_reader.ReadBigEndianUInt16(format) != 0 || header_reader.ReadBigEndianUInt16(track_count) != 0 ||
+            header_reader.ReadBigEndianUInt16(division) != 0)
         {
             SetError(MidiErrorCode::InvalidHeaderLength, header_data_offset, std::nullopt, "MThd区块缺少固定字段。");
             return -1;
         }
-        if (format > static_cast<std::uint16_t>(MidiFormat::IndependentTracks) || track_count == 0 || (format == 0 && track_count != 1))
+        if (format > static_cast<std::uint16_t>(MidiFormat::IndependentTracks) || track_count == 0 ||
+            (format == 0 && track_count != 1))
         {
-            SetError(MidiErrorCode::UnsupportedFormat, header_data_offset, std::nullopt, "MIDI格式编号或轨道数量无效。");
+            SetError(MidiErrorCode::UnsupportedFormat, header_data_offset, std::nullopt,
+                     "MIDI格式编号或轨道数量无效。");
             return -1;
         }
 
@@ -295,7 +304,9 @@ namespace Interpreter
         const std::int8_t smpte_code = static_cast<std::int8_t>((division >> 8) & 0xFF);
         const int frames_per_second = -static_cast<int>(smpte_code);
         const std::uint8_t ticks_per_frame = static_cast<std::uint8_t>(division & 0xFF);
-        if ((frames_per_second != 24 && frames_per_second != 25 && frames_per_second != 29 && frames_per_second != 30) || ticks_per_frame == 0)
+        if ((frames_per_second != 24 && frames_per_second != 25 && frames_per_second != 29 &&
+             frames_per_second != 30) ||
+            ticks_per_frame == 0)
         {
             SetError(MidiErrorCode::InvalidTimeDivision, header_data_offset + 4, std::nullopt, "SMPTE时间基准无效。");
             return -1;
@@ -336,7 +347,8 @@ namespace Interpreter
         std::span<const std::uint8_t> track_data;
         if (reader.ReadView(track_data_size, track_data) != 0)
         {
-            SetError(MidiErrorCode::InvalidTrackLength, track_data_offset, track_index, "MTrk声明长度超过文件剩余数据。");
+            SetError(MidiErrorCode::InvalidTrackLength, track_data_offset, track_index,
+                     "MTrk声明长度超过文件剩余数据。");
             return -1;
         }
         if (recover && track_data.size() - chunk_length >= 4)
@@ -372,13 +384,16 @@ namespace Interpreter
                 {
                     if (Options.Strict && !meta->Data.empty())
                     {
-                        SetError(MidiErrorCode::InvalidEventData, track_reader.GetAbsolutePosition(), track_index, "End Of Track事件长度必须为0。");
+                        SetError(MidiErrorCode::InvalidEventData, track_reader.GetAbsolutePosition(), track_index,
+                                 "End Of Track事件长度必须为0。");
                         return -1;
                     }
                     track.HasEndOfTrack = true;
-                    if (Options.Strict && !track_reader.IsEnd() && !(recover && track_reader.GetPosition() == chunk_length))
+                    if (Options.Strict && !track_reader.IsEnd() &&
+                        !(recover && track_reader.GetPosition() == chunk_length))
                     {
-                        SetError(MidiErrorCode::InvalidTrackLength, track_reader.GetAbsolutePosition(), track_index, "End Of Track之后仍存在轨道数据。");
+                        SetError(MidiErrorCode::InvalidTrackLength, track_reader.GetAbsolutePosition(), track_index,
+                                 "End Of Track之后仍存在轨道数据。");
                         return -1;
                     }
                 }
@@ -395,20 +410,24 @@ namespace Interpreter
 
         if (Options.Strict && !track.HasEndOfTrack)
         {
-            SetError(MidiErrorCode::MissingEndOfTrack, track_data_offset + track_data_size, track_index, "轨道缺少End Of Track事件。");
+            SetError(MidiErrorCode::MissingEndOfTrack, track_data_offset + track_data_size, track_index,
+                     "轨道缺少End Of Track事件。");
             return -1;
         }
         Recovered = recover;
         return 0;
     }
 
-    int MidiFileReader::ParseEvent(MidiByteReader& reader, const std::size_t track_index, const std::size_t sequence_index, std::uint64_t& absolute_tick, std::uint8_t& running_status, MidiEvent& event)
+    int MidiFileReader::ParseEvent(MidiByteReader& reader, const std::size_t track_index,
+                                   const std::size_t sequence_index, std::uint64_t& absolute_tick,
+                                   std::uint8_t& running_status, MidiEvent& event)
     {
         const std::size_t event_offset = reader.GetAbsolutePosition();
         std::uint32_t delta_tick = 0;
         if (reader.ReadVariableLengthQuantity(delta_tick) != 0)
         {
-            SetError(MidiErrorCode::InvalidVariableLengthQuantity, event_offset, track_index, "事件Delta Tick不是有效的VLQ。");
+            SetError(MidiErrorCode::InvalidVariableLengthQuantity, event_offset, track_index,
+                     "事件Delta Tick不是有效的VLQ。");
             return -1;
         }
         if (delta_tick > std::numeric_limits<std::uint64_t>::max() - absolute_tick)
@@ -421,7 +440,8 @@ namespace Interpreter
         std::uint8_t first_byte = 0;
         if (reader.ReadUInt8(first_byte) != 0)
         {
-            SetError(MidiErrorCode::UnexpectedEndOfFile, reader.GetAbsolutePosition(), track_index, "事件缺少状态字节。");
+            SetError(MidiErrorCode::UnexpectedEndOfFile, reader.GetAbsolutePosition(), track_index,
+                     "事件缺少状态字节。");
             return -1;
         }
 
@@ -432,7 +452,8 @@ namespace Interpreter
         {
             if (running_status < 0x80 || running_status >= 0xF0)
             {
-                SetError(MidiErrorCode::InvalidRunningStatus, event_offset, track_index, "数据字节之前没有可复用的通道状态。");
+                SetError(MidiErrorCode::InvalidRunningStatus, event_offset, track_index,
+                         "数据字节之前没有可复用的通道状态。");
                 return -1;
             }
             status = running_status;
@@ -470,7 +491,8 @@ namespace Interpreter
             {
                 if (reader.ReadUInt8(channel_event.Data[data_index]) != 0)
                 {
-                    SetError(MidiErrorCode::UnexpectedEndOfFile, reader.GetAbsolutePosition(), track_index, "通道事件数据不完整。");
+                    SetError(MidiErrorCode::UnexpectedEndOfFile, reader.GetAbsolutePosition(), track_index,
+                             "通道事件数据不完整。");
                     return -1;
                 }
                 ++data_index;
@@ -479,7 +501,8 @@ namespace Interpreter
             {
                 if (channel_event.Data[index] >= 0x80)
                 {
-                    SetError(MidiErrorCode::InvalidEventData, event_offset, track_index, "MIDI通道事件数据字节超出0至127。");
+                    SetError(MidiErrorCode::InvalidEventData, event_offset, track_index,
+                             "MIDI通道事件数据字节超出0至127。");
                     return -1;
                 }
             }
@@ -494,12 +517,14 @@ namespace Interpreter
             std::uint32_t data_size = 0;
             if (reader.ReadUInt8(meta_event.Type) != 0 || reader.ReadVariableLengthQuantity(data_size) != 0)
             {
-                SetError(MidiErrorCode::UnexpectedEndOfFile, reader.GetAbsolutePosition(), track_index, "Meta事件头不完整。");
+                SetError(MidiErrorCode::UnexpectedEndOfFile, reader.GetAbsolutePosition(), track_index,
+                         "Meta事件头不完整。");
                 return -1;
             }
             if (reader.ReadBytes(data_size, meta_event.Data) != 0)
             {
-                SetError(MidiErrorCode::UnexpectedEndOfFile, reader.GetAbsolutePosition(), track_index, "Meta事件载荷不完整。");
+                SetError(MidiErrorCode::UnexpectedEndOfFile, reader.GetAbsolutePosition(), track_index,
+                         "Meta事件载荷不完整。");
                 return -1;
             }
             if (!Options.PreserveUnknownEvents && !IsKnownMetaType(meta_event.Type))
@@ -515,9 +540,11 @@ namespace Interpreter
             MidiSysExEvent system_event;
             system_event.Type = status == 0xF0 ? MidiSysExType::Start : MidiSysExType::Escape;
             std::uint32_t data_size = 0;
-            if (reader.ReadVariableLengthQuantity(data_size) != 0 || reader.ReadBytes(data_size, system_event.Data) != 0)
+            if (reader.ReadVariableLengthQuantity(data_size) != 0 ||
+                reader.ReadBytes(data_size, system_event.Data) != 0)
             {
-                SetError(MidiErrorCode::UnexpectedEndOfFile, reader.GetAbsolutePosition(), track_index, "SysEx事件载荷不完整。");
+                SetError(MidiErrorCode::UnexpectedEndOfFile, reader.GetAbsolutePosition(), track_index,
+                         "SysEx事件载荷不完整。");
                 return -1;
             }
             if (!Options.PreserveUnknownEvents)
@@ -532,7 +559,8 @@ namespace Interpreter
         return -1;
     }
 
-    void MidiFileReader::SetError(const MidiErrorCode code, const std::size_t byte_offset, const std::optional<std::size_t> track_index, const std::string& message)
+    void MidiFileReader::SetError(const MidiErrorCode code, const std::size_t byte_offset,
+                                  const std::optional<std::size_t> track_index, const std::string& message)
     {
         LastError.Code = code;
         LastError.Path = CurrentPath;

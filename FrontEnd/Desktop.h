@@ -18,7 +18,7 @@ namespace FrontEnd
     class Desktop;
     class Panel final
     {
-    public:
+      public:
         HWND Handle = nullptr;
         Rml::Context* Context = nullptr;
         Rml::ElementDocument* Document = nullptr;
@@ -29,8 +29,8 @@ namespace FrontEnd
         std::function<void(const std::filesystem::path&)> OnDrop;
         std::function<void(int, bool)> OnSeek;
 
-        void Create(Desktop& desktop, const wchar_t* title, const char* name,
-                    int width, int height, bool floating, Rml::EventListener& listener);
+        void Create(Desktop& desktop, const wchar_t* title, const char* name, int width, int height, bool floating,
+                    Rml::EventListener& listener);
         void Draw();
         void Show();
         static void WaitAndDraw(Panel& player, Panel& editor, DWORD timeout);
@@ -39,7 +39,8 @@ namespace FrontEnd
         void Text(const std::string& id, const std::string& value);
         bool Pin(bool enabled) const;
         ~Panel();
-    private:
+
+      private:
         static LRESULT CALLBACK Proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp);
         void Resize();
         void Place(HMONITOR monitor, const RECT* suggested);
@@ -61,7 +62,7 @@ namespace FrontEnd
 
     class Desktop final
     {
-    public:
+      public:
         void Init(HINSTANCE instance);
         ~Desktop();
         HINSTANCE Instance = nullptr;

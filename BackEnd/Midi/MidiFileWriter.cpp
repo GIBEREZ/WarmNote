@@ -6,12 +6,14 @@
 
 namespace Interpreter
 {
-    int MidiFileWriter::Save(const std::filesystem::path& path, const MidiFile& midi_file, const MidiWriteOptions& options)
+    int MidiFileWriter::Save(const std::filesystem::path& path, const MidiFile& midi_file,
+                             const MidiWriteOptions& options)
     {
         LastError = {};
         CurrentPath = path;
         Options = options;
-        if (path.empty() || midi_file.Tracks.empty() || midi_file.Tracks.size() > std::numeric_limits<std::uint16_t>::max())
+        if (path.empty() || midi_file.Tracks.empty() ||
+            midi_file.Tracks.size() > std::numeric_limits<std::uint16_t>::max())
         {
             SetError(MidiErrorCode::InvalidArgument, "MIDI输出路径或轨道数量无效。");
             return -1;
@@ -65,7 +67,9 @@ namespace Interpreter
     int MidiFileWriter::WriteHeader(MidiByteWriter& writer, const MidiFile& midi_file)
     {
         const std::uint16_t format = static_cast<std::uint16_t>(midi_file.Format);
-        if (format > 2 || midi_file.Tracks.empty() || midi_file.Tracks.size() > std::numeric_limits<std::uint16_t>::max() || (format == 0 && midi_file.Tracks.size() != 1))
+        if (format > 2 || midi_file.Tracks.empty() ||
+            midi_file.Tracks.size() > std::numeric_limits<std::uint16_t>::max() ||
+            (format == 0 && midi_file.Tracks.size() != 1))
         {
             SetError(MidiErrorCode::UnsupportedFormat, "无法写出当前MIDI格式与轨道组合。");
             return -1;
@@ -84,13 +88,17 @@ namespace Interpreter
         else
         {
             const int frames_per_second = midi_file.TimeDivision.FramesPerSecond;
-            if ((frames_per_second != 24 && frames_per_second != 25 && frames_per_second != 29 && frames_per_second != 30) || midi_file.TimeDivision.TicksPerFrame == 0)
+            if ((frames_per_second != 24 && frames_per_second != 25 && frames_per_second != 29 &&
+                 frames_per_second != 30) ||
+                midi_file.TimeDivision.TicksPerFrame == 0)
             {
                 SetError(MidiErrorCode::InvalidTimeDivision, "无法写出当前SMPTE时间基准。");
                 return -1;
             }
             const std::int8_t smpte_code = static_cast<std::int8_t>(-frames_per_second);
-            division = static_cast<std::uint16_t>((static_cast<std::uint16_t>(static_cast<std::uint8_t>(smpte_code)) << 8) | midi_file.TimeDivision.TicksPerFrame);
+            division =
+                static_cast<std::uint16_t>((static_cast<std::uint16_t>(static_cast<std::uint8_t>(smpte_code)) << 8) |
+                                           midi_file.TimeDivision.TicksPerFrame);
         }
 
         writer.WriteBytes(MIDI_HEADER_ID);
@@ -147,7 +155,8 @@ namespace Interpreter
         {
             const std::uint8_t message_type = static_cast<std::uint8_t>(channel_event->MessageType);
             const std::uint8_t expected_size = message_type == 0xC0 || message_type == 0xD0 ? 1 : 2;
-            if (message_type < 0x80 || message_type > 0xE0 || channel_event->Channel > 15 || channel_event->DataSize != expected_size)
+            if (message_type < 0x80 || message_type > 0xE0 || channel_event->Channel > 15 ||
+                channel_event->DataSize != expected_size)
             {
                 SetError(MidiErrorCode::InvalidEventData, "通道事件类型、通道或数据长度无效。");
                 return -1;

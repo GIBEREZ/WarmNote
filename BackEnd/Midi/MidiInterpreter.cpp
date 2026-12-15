@@ -6,7 +6,8 @@
 
 namespace Interpreter
 {
-    int MidiFileInterpreter::Interpret(const MidiFile& midi_file, MidiSong& midi_song, const MidiInterpretOptions& options)
+    int MidiFileInterpreter::Interpret(const MidiFile& midi_file, MidiSong& midi_song,
+                                       const MidiInterpretOptions& options)
     {
         LastError = {};
         Options = options;
@@ -29,7 +30,8 @@ namespace Interpreter
             }
         }
 
-        if (BuildTempoMap(midi_file, interpreted_song) != 0 || BuildTimeSignatures(midi_file, interpreted_song) != 0 || BuildKeySignatures(midi_file, interpreted_song) != 0 || BuildNotes(midi_file, interpreted_song) != 0)
+        if (BuildTempoMap(midi_file, interpreted_song) != 0 || BuildTimeSignatures(midi_file, interpreted_song) != 0 ||
+            BuildKeySignatures(midi_file, interpreted_song) != 0 || BuildNotes(midi_file, interpreted_song) != 0)
         {
             return -1;
         }
@@ -38,8 +40,9 @@ namespace Interpreter
         {
             const auto& events = midi_file.Tracks[i].Events;
             if (!events.empty())
-                interpreted_song.DurationMicroseconds = std::max(interpreted_song.DurationMicroseconds,
-                    interpreted_song.TempoFor(i).TickToMicroseconds(events.back().AbsoluteTick));
+                interpreted_song.DurationMicroseconds =
+                    std::max(interpreted_song.DurationMicroseconds,
+                             interpreted_song.TempoFor(i).TickToMicroseconds(events.back().AbsoluteTick));
         }
         midi_song = std::move(interpreted_song);
         return 0;
@@ -91,18 +94,19 @@ namespace Interpreter
             }
         }
 
-        std::stable_sort(ordered_events.begin(), ordered_events.end(), [](const OrderedTempoEvent& left, const OrderedTempoEvent& right)
-        {
-            if (left.Event.AbsoluteTick != right.Event.AbsoluteTick)
-            {
-                return left.Event.AbsoluteTick < right.Event.AbsoluteTick;
-            }
-            if (left.TrackIndex != right.TrackIndex)
-            {
-                return left.TrackIndex < right.TrackIndex;
-            }
-            return left.SequenceIndex < right.SequenceIndex;
-        });
+        std::stable_sort(ordered_events.begin(), ordered_events.end(),
+                         [](const OrderedTempoEvent& left, const OrderedTempoEvent& right)
+                         {
+                             if (left.Event.AbsoluteTick != right.Event.AbsoluteTick)
+                             {
+                                 return left.Event.AbsoluteTick < right.Event.AbsoluteTick;
+                             }
+                             if (left.TrackIndex != right.TrackIndex)
+                             {
+                                 return left.TrackIndex < right.TrackIndex;
+                             }
+                             return left.SequenceIndex < right.SequenceIndex;
+                         });
 
         if (midi_file.Format == MidiFormat::IndependentTracks)
         {
@@ -170,23 +174,25 @@ namespace Interpreter
             }
         }
 
-        std::stable_sort(events.begin(), events.end(), [](const OrderedTimeSignature& left, const OrderedTimeSignature& right)
-        {
-            if (left.Event.AbsoluteTick != right.Event.AbsoluteTick)
-            {
-                return left.Event.AbsoluteTick < right.Event.AbsoluteTick;
-            }
-            if (left.TrackIndex != right.TrackIndex)
-            {
-                return left.TrackIndex < right.TrackIndex;
-            }
-            return left.SequenceIndex < right.SequenceIndex;
-        });
+        std::stable_sort(events.begin(), events.end(),
+                         [](const OrderedTimeSignature& left, const OrderedTimeSignature& right)
+                         {
+                             if (left.Event.AbsoluteTick != right.Event.AbsoluteTick)
+                             {
+                                 return left.Event.AbsoluteTick < right.Event.AbsoluteTick;
+                             }
+                             if (left.TrackIndex != right.TrackIndex)
+                             {
+                                 return left.TrackIndex < right.TrackIndex;
+                             }
+                             return left.SequenceIndex < right.SequenceIndex;
+                         });
 
         midi_song.TimeSignatures.clear();
         for (const OrderedTimeSignature& event : events)
         {
-            if (!midi_song.TimeSignatures.empty() && midi_song.TimeSignatures.back().AbsoluteTick == event.Event.AbsoluteTick)
+            if (!midi_song.TimeSignatures.empty() &&
+                midi_song.TimeSignatures.back().AbsoluteTick == event.Event.AbsoluteTick)
             {
                 midi_song.TimeSignatures.back() = event.Event;
             }
@@ -233,27 +239,30 @@ namespace Interpreter
                     SetError(MidiErrorCode::InvalidEventData, track_index, "Key Signature事件数据无效。");
                     return -1;
                 }
-                events.push_back({MidiKeySignatureEvent{event.AbsoluteTick, sharps_or_flats, meta->Data[1] == 1}, track_index, event.SequenceIndex});
+                events.push_back({MidiKeySignatureEvent{event.AbsoluteTick, sharps_or_flats, meta->Data[1] == 1},
+                                  track_index, event.SequenceIndex});
             }
         }
 
-        std::stable_sort(events.begin(), events.end(), [](const OrderedKeySignature& left, const OrderedKeySignature& right)
-        {
-            if (left.Event.AbsoluteTick != right.Event.AbsoluteTick)
-            {
-                return left.Event.AbsoluteTick < right.Event.AbsoluteTick;
-            }
-            if (left.TrackIndex != right.TrackIndex)
-            {
-                return left.TrackIndex < right.TrackIndex;
-            }
-            return left.SequenceIndex < right.SequenceIndex;
-        });
+        std::stable_sort(events.begin(), events.end(),
+                         [](const OrderedKeySignature& left, const OrderedKeySignature& right)
+                         {
+                             if (left.Event.AbsoluteTick != right.Event.AbsoluteTick)
+                             {
+                                 return left.Event.AbsoluteTick < right.Event.AbsoluteTick;
+                             }
+                             if (left.TrackIndex != right.TrackIndex)
+                             {
+                                 return left.TrackIndex < right.TrackIndex;
+                             }
+                             return left.SequenceIndex < right.SequenceIndex;
+                         });
 
         midi_song.KeySignatures.clear();
         for (const OrderedKeySignature& event : events)
         {
-            if (!midi_song.KeySignatures.empty() && midi_song.KeySignatures.back().AbsoluteTick == event.Event.AbsoluteTick)
+            if (!midi_song.KeySignatures.empty() &&
+                midi_song.KeySignatures.back().AbsoluteTick == event.Event.AbsoluteTick)
             {
                 midi_song.KeySignatures.back() = event.Event;
             }
@@ -289,7 +298,8 @@ namespace Interpreter
                 }
 
                 const std::size_t channel = channel_event->Channel;
-                if (channel_event->MessageType == MidiChannelMessageType::ControlChange && channel_event->DataSize == 2 && channel_event->Data[0] == 64 && Options.ApplySustainPedal)
+                if (channel_event->MessageType == MidiChannelMessageType::ControlChange &&
+                    channel_event->DataSize == 2 && channel_event->Data[0] == 64 && Options.ApplySustainPedal)
                 {
                     const bool pedal_down = channel_event->Data[1] >= 64;
                     if (sustain_enabled[channel] && !pedal_down)
@@ -305,9 +315,11 @@ namespace Interpreter
                     continue;
                 }
 
-                const bool is_note_on = channel_event->MessageType == MidiChannelMessageType::NoteOn && channel_event->DataSize == 2 && channel_event->Data[1] != 0;
+                const bool is_note_on = channel_event->MessageType == MidiChannelMessageType::NoteOn &&
+                                        channel_event->DataSize == 2 && channel_event->Data[1] != 0;
                 const bool is_note_off = channel_event->MessageType == MidiChannelMessageType::NoteOff ||
-                                         (channel_event->MessageType == MidiChannelMessageType::NoteOn && channel_event->DataSize == 2 && channel_event->Data[1] == 0);
+                                         (channel_event->MessageType == MidiChannelMessageType::NoteOn &&
+                                          channel_event->DataSize == 2 && channel_event->Data[1] == 0);
                 if (is_note_on)
                 {
                     MidiNote note;
@@ -338,7 +350,8 @@ namespace Interpreter
 
                 MidiNote note = std::move(note_queue.front());
                 note_queue.pop_front();
-                note.ReleaseVelocity = channel_event->MessageType == MidiChannelMessageType::NoteOff ? channel_event->Data[1] : 0;
+                note.ReleaseVelocity =
+                    channel_event->MessageType == MidiChannelMessageType::NoteOff ? channel_event->Data[1] : 0;
                 note.KeyReleaseTick = event.AbsoluteTick;
                 if (Options.ApplySustainPedal && sustain_enabled[channel])
                 {
@@ -377,22 +390,23 @@ namespace Interpreter
             }
         }
 
-        std::stable_sort(midi_song.Notes.begin(), midi_song.Notes.end(), [](const MidiNote& left, const MidiNote& right)
-        {
-            if (left.StartTick != right.StartTick)
-            {
-                return left.StartTick < right.StartTick;
-            }
-            if (left.TrackIndex != right.TrackIndex)
-            {
-                return left.TrackIndex < right.TrackIndex;
-            }
-            if (left.Channel != right.Channel)
-            {
-                return left.Channel < right.Channel;
-            }
-            return left.Pitch < right.Pitch;
-        });
+        std::stable_sort(midi_song.Notes.begin(), midi_song.Notes.end(),
+                         [](const MidiNote& left, const MidiNote& right)
+                         {
+                             if (left.StartTick != right.StartTick)
+                             {
+                                 return left.StartTick < right.StartTick;
+                             }
+                             if (left.TrackIndex != right.TrackIndex)
+                             {
+                                 return left.TrackIndex < right.TrackIndex;
+                             }
+                             if (left.Channel != right.Channel)
+                             {
+                                 return left.Channel < right.Channel;
+                             }
+                             return left.Pitch < right.Pitch;
+                         });
         for (const MidiNote& note : midi_song.Notes)
         {
             midi_song.EndTick = std::max(midi_song.EndTick, note.EndTick);
@@ -400,7 +414,8 @@ namespace Interpreter
         return 0;
     }
 
-    void MidiFileInterpreter::SetError(const MidiErrorCode code, const std::optional<std::size_t> track_index, const std::string& message)
+    void MidiFileInterpreter::SetError(const MidiErrorCode code, const std::optional<std::size_t> track_index,
+                                       const std::string& message)
     {
         LastError.Code = code;
         LastError.ByteOffset = 0;

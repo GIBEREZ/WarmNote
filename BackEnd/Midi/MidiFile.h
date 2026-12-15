@@ -25,8 +25,8 @@ namespace Interpreter
     // MIDI文件头中的时间基准类型。
     enum class MidiTimeDivisionMode
     {
-        PPQN,  // 每个四分音符包含固定数量的Tick。
-        SMPTE  // 使用每秒帧数和每帧Tick数表示绝对时间。
+        PPQN, // 每个四分音符包含固定数量的Tick。
+        SMPTE // 使用每秒帧数和每帧Tick数表示绝对时间。
     };
 
     // MIDI通道消息状态字节的高四位。

@@ -11,7 +11,6 @@
 #include <utility>
 #include <vector>
 
-
 namespace Screenshot
 {
     int GetDisplayData(DisplayContext& display_context)
@@ -160,16 +159,8 @@ namespace Screenshot
                     }
                     else
                     {
-                        captured = BitBlt(
-                            memory_dc,
-                            0,
-                            0,
-                            captured_width,
-                            captured_height,
-                            screen_dc,
-                            client_origin.x,
-                            client_origin.y,
-                            SRCCOPY | CAPTUREBLT);
+                        captured = BitBlt(memory_dc, 0, 0, captured_width, captured_height, screen_dc, client_origin.x,
+                                          client_origin.y, SRCCOPY | CAPTUREBLT);
                         if (!captured)
                         {
                             WARM_LOGE("PrintWindow 与 BitBlt 均调用失败，Win32 错误码：%lu", GetLastError());
@@ -198,18 +189,12 @@ namespace Screenshot
         bitmap_info.bmiHeader.biBitCount = 32;
         bitmap_info.bmiHeader.biCompression = BI_RGB;
 
-        const std::size_t pixel_data_size = static_cast<std::size_t>(captured_width) * static_cast<std::size_t>(
-            captured_height) * 4U;
+        const std::size_t pixel_data_size =
+            static_cast<std::size_t>(captured_width) * static_cast<std::size_t>(captured_height) * 4U;
         std::vector<std::uint8_t> captured_buffer(pixel_data_size);
 
-        const int copied_scan_lines = GetDIBits(
-            window_dc,
-            bitmap,
-            0,
-            static_cast<UINT>(captured_height),
-            captured_buffer.data(),
-            &bitmap_info,
-            DIB_RGB_COLORS);
+        const int copied_scan_lines = GetDIBits(window_dc, bitmap, 0, static_cast<UINT>(captured_height),
+                                                captured_buffer.data(), &bitmap_info, DIB_RGB_COLORS);
         const DWORD get_dibits_error = copied_scan_lines == captured_height ? ERROR_SUCCESS : GetLastError();
 
         DeleteObject(bitmap);
@@ -228,7 +213,8 @@ namespace Screenshot
         return 0;
     }
 
-    int CaptureClientArea(HWND window, std::vector<std::uint8_t>& buffer, int& width, int& height, const std::filesystem::path& output_path)
+    int CaptureClientArea(HWND window, std::vector<std::uint8_t>& buffer, int& width, int& height,
+                          const std::filesystem::path& output_path)
     {
         if (CaptureClientArea(window, buffer, width, height) != 0)
         {
@@ -265,18 +251,10 @@ namespace Screenshot
         GetLocalTime(&local_time);
 
         std::wostringstream filename;
-        filename << L"WarmNote_"
-            << std::setfill(L'0')
-            << std::setw(4) << local_time.wYear
-            << std::setw(2) << local_time.wMonth
-            << std::setw(2) << local_time.wDay
-            << L'_'
-            << std::setw(2) << local_time.wHour
-            << std::setw(2) << local_time.wMinute
-            << std::setw(2) << local_time.wSecond
-            << L'_'
-            << std::setw(3) << local_time.wMilliseconds
-            << L".bmp";
+        filename << L"WarmNote_" << std::setfill(L'0') << std::setw(4) << local_time.wYear << std::setw(2)
+                 << local_time.wMonth << std::setw(2) << local_time.wDay << L'_' << std::setw(2) << local_time.wHour
+                 << std::setw(2) << local_time.wMinute << std::setw(2) << local_time.wSecond << L'_' << std::setw(3)
+                 << local_time.wMilliseconds << L".bmp";
 
         const std::filesystem::path image_path = output_directory / filename.str();
 

@@ -28,7 +28,7 @@ namespace Control
     // 加载时把谱面动作编译为按键，执行时由同一条时间轴管理按下与松开。
     class ActionLayer
     {
-    public:
+      public:
         virtual ~ActionLayer() = default;
         [[nodiscard]] virtual bool Prepare(const ActionContext& context, std::string_view payload,
                                            KeyStroke& stroke) const = 0;
@@ -38,13 +38,14 @@ namespace Control
 
     class ActionDispatcher
     {
-    public:
+      public:
         ActionDispatcher();
         [[nodiscard]] int RegisterLayer(const std::string& type, ActionLayerCreator creator);
         [[nodiscard]] bool Supports(const Instrument::InstrumentProfile& profile, const std::string& type) const;
-        [[nodiscard]] bool Prepare(const ActionContext& context, std::string_view payload,
-                                   int duration_ms, KeyStroke& stroke) const;
-    private:
+        [[nodiscard]] bool Prepare(const ActionContext& context, std::string_view payload, int duration_ms,
+                                   KeyStroke& stroke) const;
+
+      private:
         std::map<std::string, std::unique_ptr<ActionLayer>, std::less<>> Layers;
     };
 
@@ -61,7 +62,7 @@ namespace Control
 
     class Keyboard
     {
-    public:
+      public:
         using Time = std::chrono::steady_clock::time_point;
         explicit Keyboard(KeyOutput* output = nullptr);
         ~Keyboard();
@@ -72,8 +73,13 @@ namespace Control
         [[nodiscard]] bool ReleaseDue(Time now);
         [[nodiscard]] bool ReleaseAll();
         [[nodiscard]] Time NextRelease() const;
-    private:
-        struct HeldKey { int Code; Time Until; };
+
+      private:
+        struct HeldKey
+        {
+            int Code;
+            Time Until;
+        };
         std::vector<HeldKey> Held;
         KeyOutput& Output;
     };

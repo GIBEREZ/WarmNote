@@ -21,11 +21,12 @@ namespace Screenshot
 {
     int GetDisplayData(DisplayContext& display_context);
     int CaptureClientArea(HWND window, std::vector<std::uint8_t>& buffer, int& width, int& height);
-    int CaptureClientArea(HWND window, std::vector<std::uint8_t>& buffer, int& width, int& height, const std::filesystem::path& output_path);
+    int CaptureClientArea(HWND window, std::vector<std::uint8_t>& buffer, int& width, int& height,
+                          const std::filesystem::path& output_path);
 
     class BufferImageManager
     {
-    public:
+      public:
         BufferImageManager(cv::Mat* mat);
 
         int RunScreenshot(HWND window);
@@ -37,7 +38,7 @@ namespace Screenshot
         [[nodiscard]] int Stride() const noexcept;
         [[nodiscard]] bool Empty() const noexcept;
 
-    private:
+      private:
         std::vector<std::uint8_t> buffer;
         cv::Mat* mat;
         int width = 0;

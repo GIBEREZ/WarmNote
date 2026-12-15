@@ -21,12 +21,19 @@ namespace BackEnd
         int LengthMs = 0;
     };
 
-    enum class StartResult { Started, GameMissing, NotForeground, HigherIntegrity, NoScore };
+    enum class StartResult
+    {
+        Started,
+        GameMissing,
+        NotForeground,
+        HigherIntegrity,
+        NoScore
+    };
 
     // 调用方管理选曲和进度，演奏线程独占 MusicExtractor。切换前先停止并等待松键。
     class Player final
     {
-    public:
+      public:
         bool Select(const std::filesystem::path& path);
         StartResult Play(bool bringToFront);
         void Pause();
@@ -35,7 +42,8 @@ namespace BackEnd
         bool Playing() const { return Worker.joinable(); }
         int Position() const;
         const Track& Current() const { return Song; }
-    private:
+
+      private:
         using Clock = std::chrono::steady_clock;
         Track Song;
         std::unique_ptr<Core::MusicExtractor> Extractor;

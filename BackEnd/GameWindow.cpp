@@ -55,17 +55,19 @@ namespace Core
         };
 
         WindowSearchContext context = {process_name, nullptr};
-        EnumWindows([](HWND window, LPARAM parameter) -> BOOL
-        {
-            auto* search_context = reinterpret_cast<WindowSearchContext*>(parameter);
-            if (IsWindowVisible(window) != FALSE && IsProcessWindow(window, search_context->ProcessName))
+        EnumWindows(
+            [](HWND window, LPARAM parameter) -> BOOL
             {
-                search_context->Window = window;
-                return FALSE;
-            }
+                auto* search_context = reinterpret_cast<WindowSearchContext*>(parameter);
+                if (IsWindowVisible(window) != FALSE && IsProcessWindow(window, search_context->ProcessName))
+                {
+                    search_context->Window = window;
+                    return FALSE;
+                }
 
-            return TRUE;
-        }, reinterpret_cast<LPARAM>(&context));
+                return TRUE;
+            },
+            reinterpret_cast<LPARAM>(&context));
         return context.Window;
     }
 
@@ -74,18 +76,15 @@ namespace Core
         bool ReadIntegrity(HANDLE process, DWORD& level)
         {
             HANDLE token = nullptr;
-            if (!OpenProcessToken(process, TOKEN_QUERY, &token))
-                return false;
+            if (!OpenProcessToken(process, TOKEN_QUERY, &token)) return false;
             alignas(TOKEN_MANDATORY_LABEL) BYTE data[sizeof(TOKEN_MANDATORY_LABEL) + SECURITY_MAX_SID_SIZE]{};
             DWORD bytes = 0;
             const BOOL ok = GetTokenInformation(token, TokenIntegrityLevel, data, sizeof(data), &bytes);
             CloseHandle(token);
-            if (!ok)
-                return false;
+            if (!ok) return false;
             const auto sid = reinterpret_cast<TOKEN_MANDATORY_LABEL*>(data)->Label.Sid;
             const auto count = *GetSidSubAuthorityCount(sid);
-            if (!count)
-                return false;
+            if (!count) return false;
             level = *GetSidSubAuthority(sid, count - 1);
             return true;
         }
@@ -94,11 +93,9 @@ namespace Core
     bool HasHigherIntegrity(HWND window)
     {
         DWORD pid = 0;
-        if (!GetWindowThreadProcessId(window, &pid))
-            return false;
+        if (!GetWindowThreadProcessId(window, &pid)) return false;
         HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
-        if (!process)
-            return false;
+        if (!process) return false;
         DWORD target = 0, current = 0;
         const bool known = ReadIntegrity(process, target) && ReadIntegrity(GetCurrentProcess(), current);
         CloseHandle(process);
@@ -119,10 +116,14 @@ namespace Core
 
         const HWND foreground_window = GetForegroundWindow();
         const DWORD current_thread_id = GetCurrentThreadId();
-        const DWORD foreground_thread_id = foreground_window == nullptr ? 0 : GetWindowThreadProcessId(foreground_window, nullptr);
+        const DWORD foreground_thread_id =
+            foreground_window == nullptr ? 0 : GetWindowThreadProcessId(foreground_window, nullptr);
         const DWORD nikki_thread_id = GetWindowThreadProcessId(window, nullptr);
-        const bool attached_foreground = foreground_thread_id != 0 && foreground_thread_id != current_thread_id && AttachThreadInput(current_thread_id, foreground_thread_id, TRUE) != FALSE;
-        const bool attached_nikki = nikki_thread_id != 0 && nikki_thread_id != current_thread_id && nikki_thread_id != foreground_thread_id && AttachThreadInput(current_thread_id, nikki_thread_id, TRUE) != FALSE;
+        const bool attached_foreground = foreground_thread_id != 0 && foreground_thread_id != current_thread_id &&
+                                         AttachThreadInput(current_thread_id, foreground_thread_id, TRUE) != FALSE;
+        const bool attached_nikki = nikki_thread_id != 0 && nikki_thread_id != current_thread_id &&
+                                    nikki_thread_id != foreground_thread_id &&
+                                    AttachThreadInput(current_thread_id, nikki_thread_id, TRUE) != FALSE;
 
         BringWindowToTop(window);
         const bool switch_result = SetForegroundWindow(window) != FALSE;

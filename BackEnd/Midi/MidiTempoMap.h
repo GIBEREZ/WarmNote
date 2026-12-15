@@ -25,13 +25,14 @@ namespace Interpreter
     // 将离散Tempo事件预计算成可快速查询的速度区间。
     class MidiTempoMap
     {
-    public:
+      public:
         [[nodiscard]] int Build(const MidiTimeDivision& time_division, const std::vector<MidiTempoEvent>& tempo_events);
         [[nodiscard]] std::uint64_t TickToMicroseconds(std::uint64_t absolute_tick) const;
         [[nodiscard]] const std::vector<MidiTempoSegment>& GetSegments() const;
         [[nodiscard]] bool IsValid() const;
         void Clear();
-    private:
+
+      private:
         MidiTimeDivision TimeDivision;
         std::vector<MidiTempoSegment> Segments;
         bool Valid = false;

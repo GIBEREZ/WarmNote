@@ -26,7 +26,14 @@ namespace Instrument
     inline constexpr std::string_view SCORE_LAYOUT = "QWERTYU ASDFGHJ ZXCVBNM";
     using KeySlot = std::array<bool, SCORE_KEYS.size()>;
 
-    enum class Family { Plucked, Bowed, ElectricGuitar, Wind, Percussion };
+    enum class Family
+    {
+        Plucked,
+        Bowed,
+        ElectricGuitar,
+        Wind,
+        Percussion
+    };
 
     struct Range
     {
@@ -44,16 +51,14 @@ namespace Instrument
 
         [[nodiscard]] std::optional<Range> NominalRange() const
         {
-            if (RowC.empty())
-                return std::nullopt;
+            if (RowC.empty()) return std::nullopt;
             return Range{RowC.back(), RowC.front() + Scale.back()};
         }
 
         [[nodiscard]] std::optional<int> PitchForKey(char key) const
         {
             const auto pos = Keys.find(key);
-            if (pos == Keys.npos || key == ' ')
-                return std::nullopt;
+            if (pos == Keys.npos || key == ' ') return std::nullopt;
             return RowC[pos / RowStride] + Scale[pos % RowStride];
         }
     };
@@ -69,13 +74,13 @@ namespace Instrument
         int Id;
         std::string_view Name;
         Family Type;
-        bool Sustain; // 持键可持续发出旋律音
+        bool Sustain;                          // 持键可持续发出旋律音
         std::optional<int> SuggestedPolyphony; // 编曲建议，打击乐留空
         std::vector<InstrumentLayout> Layouts;
         std::vector<ActionKey> Actions; // 允许在谱面中使用的特殊键
-        int ReleaseGapMs = 0; // 同键复奏或单音换气的建议间隙，并非游戏硬限制
-        std::vector<int> RhythmBpms{}; // 游戏节奏模式的预设，工坊仅用于设定导出速度
-        int MinHoldMs = 0; // 单音自动长按的起音目标，遇到后续起音仍须提前松键
+        int ReleaseGapMs = 0;           // 同键复奏或单音换气的建议间隙，并非游戏硬限制
+        std::vector<int> RhythmBpms{};  // 游戏节奏模式的预设，工坊仅用于设定导出速度
+        int MinHoldMs = 0;              // 单音自动长按的起音目标，遇到后续起音仍须提前松键
 
         [[nodiscard]] std::string DrumKeys() const
         {
@@ -93,36 +98,30 @@ namespace Instrument
         [[nodiscard]] const InstrumentLayout* FindLayout(std::size_t key_count) const
         {
             for (const auto& layout : Layouts)
-                if (layout.RowC.size() * InstrumentLayout::Scale.size() == key_count)
-                    return &layout;
+                if (layout.RowC.size() * InstrumentLayout::Scale.size() == key_count) return &layout;
             return nullptr;
         }
 
         [[nodiscard]] bool HasLayout(std::string_view keys) const
         {
-            if (Layouts.empty())
-                return keys == "-";
+            if (Layouts.empty()) return keys == "-";
             return std::ranges::find(Layouts, keys, &InstrumentLayout::Keys) != Layouts.end();
         }
 
         [[nodiscard]] bool HasAction(std::string_view action) const
         {
-            if (action == "KeyCodeInput")
-                return !Layouts.empty();
-            if (action == "Hold")
-                return Sustain && !Layouts.empty();
+            if (action == "KeyCodeInput") return !Layouts.empty();
+            if (action == "Hold") return Sustain && !Layouts.empty();
             return std::ranges::find(Actions, action, &ActionKey::Action) != Actions.end();
         }
 
         [[nodiscard]] bool AllowsKey(std::string_view layout, std::string_view action, std::string_view key) const
         {
-            if (!HasLayout(layout) || !HasAction(action))
-                return false;
+            if (!HasLayout(layout) || !HasAction(action)) return false;
             if (action == "KeyCodeInput" || action == "Hold" || action == "Tremolo")
                 return key.size() == 1 && key[0] >= 'A' && key[0] <= 'Z' && layout.find(key[0]) != layout.npos;
-            return std::ranges::any_of(Actions, [&](const ActionKey& binding) {
-                return binding.Action == action && binding.Key == key;
-            });
+            return std::ranges::any_of(Actions, [&](const ActionKey& binding)
+                                       { return binding.Action == action && binding.Key == key; });
         }
     };
 

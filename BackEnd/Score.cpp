@@ -59,8 +59,7 @@ namespace
     }
 
     // 将完整字符串转换为整数，存在多余字符时视为失败。
-    template<typename Integer>
-    bool ParseInteger(const std::string& text, Integer& value)
+    template <typename Integer> bool ParseInteger(const std::string& text, Integer& value)
     {
         const char* begin = text.data();
         const char* end = begin + text.size();
@@ -88,7 +87,7 @@ namespace
     }
 
     // 解析“字段名 整数”格式。
-    template<typename Integer>
+    template <typename Integer>
     bool ParseNamedInteger(const std::string& line, const std::string& expected_name, Integer& value)
     {
         const std::vector<std::string> tokens = Tokenize(line);
@@ -164,8 +163,7 @@ int Score::Load(const std::filesystem::path& path)
         return ReportFormatError(3, "不是有效的乐器编号声明");
     }
     const auto* profile = Instrument::Find(loaded_mi_type);
-    if (!profile)
-        return ReportFormatError(3, "包含未注册的乐器编号");
+    if (!profile) return ReportFormatError(3, "包含未注册的乐器编号");
     if (!ParseInteger(Trim(lines[3]), loaded_magic) || loaded_magic != SCORE_MAGIC)
     {
         return ReportFormatError(4, "包含不支持的格式魔数");
@@ -173,7 +171,8 @@ int Score::Load(const std::filesystem::path& path)
 
     // 第五行依次为格式版本、段落数量和小节数量。
     const std::vector<std::string> version_tokens = Tokenize(lines[4]);
-    if (version_tokens.size() != 3 || !ParseInteger(version_tokens[0], loaded_version) || !ParseInteger(version_tokens[1], loaded_phrase) || !ParseInteger(version_tokens[2], loaded_segment))
+    if (version_tokens.size() != 3 || !ParseInteger(version_tokens[0], loaded_version) ||
+        !ParseInteger(version_tokens[1], loaded_phrase) || !ParseInteger(version_tokens[2], loaded_segment))
     {
         return ReportFormatError(5, "不是有效的版本与数量声明");
     }
@@ -216,16 +215,21 @@ int Score::Load(const std::filesystem::path& path)
         // meta依次为BPM、每小节拍数、拍号分母和默认动作持续时间。
         if (tokens[0] == "meta")
         {
-            if (has_meta || parsed_segment != 0 || tokens.size() != 5 || !ParseInteger(tokens[1], loaded_bpm) || !ParseInteger(tokens[2], loaded_small_beat) || !ParseInteger(tokens[3], loaded_time_signature_denominator) || !ParseInteger(tokens[4], loaded_beat_duration_ms))
+            if (has_meta || parsed_segment != 0 || tokens.size() != 5 || !ParseInteger(tokens[1], loaded_bpm) ||
+                !ParseInteger(tokens[2], loaded_small_beat) ||
+                !ParseInteger(tokens[3], loaded_time_signature_denominator) ||
+                !ParseInteger(tokens[4], loaded_beat_duration_ms))
             {
                 return ReportFormatError(line_index + 1, "不是有效的节拍声明");
             }
-            if (loaded_bpm <= 0 || loaded_small_beat <= 0 || loaded_time_signature_denominator <= 0 || loaded_beat_duration_ms < 0)
+            if (loaded_bpm <= 0 || loaded_small_beat <= 0 || loaded_time_signature_denominator <= 0 ||
+                loaded_beat_duration_ms < 0)
             {
                 return ReportFormatError(line_index + 1, "包含无效的节拍参数");
             }
 
-            loaded_beats.reserve(static_cast<std::size_t>(loaded_segment) * static_cast<std::size_t>(loaded_small_beat));
+            loaded_beats.reserve(static_cast<std::size_t>(loaded_segment) *
+                                 static_cast<std::size_t>(loaded_small_beat));
             loaded_record_names.reserve(static_cast<std::size_t>(loaded_segment));
             has_meta = true;
             continue;
@@ -250,7 +254,8 @@ int Score::Load(const std::filesystem::path& path)
         // 新section出现前，先检查上一个section是否包含声明数量的小节。
         if (tokens[0] == "section")
         {
-            if (current_section_expected_segment >= 0 && current_section_actual_segment != current_section_expected_segment)
+            if (current_section_expected_segment >= 0 &&
+                current_section_actual_segment != current_section_expected_segment)
             {
                 return ReportFormatError(line_index + 1, "前一个段落的实际小节数量与声明不一致");
             }
@@ -275,8 +280,7 @@ int Score::Load(const std::filesystem::path& path)
         {
             return ReportFormatError(line_index + 1, "在节拍声明之前出现了动作记录");
         }
-        if (loaded_layout.empty())
-            return ReportFormatError(line_index + 1, "在 layout 声明之前出现了动作记录");
+        if (loaded_layout.empty()) return ReportFormatError(line_index + 1, "在 layout 声明之前出现了动作记录");
         if (current_section_expected_segment < 0)
         {
             return ReportFormatError(line_index + 1, "在段落声明之前出现了动作记录");
@@ -292,7 +296,8 @@ int Score::Load(const std::filesystem::path& path)
         const std::vector<std::string> record_header = Tokenize(Trim(content.substr(0, colon_position)));
         const std::string action_content = Trim(content.substr(colon_position + 1));
         int declared_action_count = 0;
-        if (record_header.size() != 2 || !ParseInteger(record_header[0], declared_action_count) || declared_action_count <= 0 || action_content.empty())
+        if (record_header.size() != 2 || !ParseInteger(record_header[0], declared_action_count) ||
+            declared_action_count <= 0 || action_content.empty())
         {
             return ReportFormatError(line_index + 1, "不是有效的动作记录头");
         }
@@ -314,11 +319,13 @@ int Score::Load(const std::filesystem::path& path)
         {
             const std::vector<std::string> action_tokens = Tokenize(action_block);
             int action_beat_count = 0;
-            if (action_tokens.size() < 3 || !ParseInteger(action_tokens[1], action_beat_count) || action_beat_count <= 0)
+            if (action_tokens.size() < 3 || !ParseInteger(action_tokens[1], action_beat_count) ||
+                action_beat_count <= 0)
             {
                 return ReportFormatError(line_index + 1, "包含无效的动作块");
             }
-            if (action_beat_count != loaded_small_beat || action_tokens.size() != static_cast<std::size_t>(action_beat_count) + 2)
+            if (action_beat_count != loaded_small_beat ||
+                action_tokens.size() != static_cast<std::size_t>(action_beat_count) + 2)
             {
                 return ReportFormatError(line_index + 1, "动作块拍数与参数数量不一致");
             }
@@ -326,8 +333,8 @@ int Score::Load(const std::filesystem::path& path)
             const std::string& action_type = action_tokens[0];
             if (!dispatcher.Supports(*profile, action_type))
             {
-                WARM_LOGE("琴谱第 %zu 行：%s 不支持动作 %s。", line_index + 1,
-                          Instrument::Name(loaded_mi_type), action_type.c_str());
+                WARM_LOGE("琴谱第 %zu 行：%s 不支持动作 %s。", line_index + 1, Instrument::Name(loaded_mi_type),
+                          action_type.c_str());
                 return -1;
             }
             const Control::ActionContext context{*profile, loaded_layout, action_type};
@@ -351,7 +358,8 @@ int Score::Load(const std::filesystem::path& path)
                     }
 
                     BeatAction action;
-                    action.OffsetTick = static_cast<int>(payload_index * static_cast<std::size_t>(TicksPerBeat) / payloads.size());
+                    action.OffsetTick =
+                        static_cast<int>(payload_index * static_cast<std::size_t>(TicksPerBeat) / payloads.size());
                     action.RecordName = record_name;
                     action.ActionType = action_type;
                     action.Payload = payloads[payload_index];
@@ -371,9 +379,7 @@ int Score::Load(const std::filesystem::path& path)
         for (Beat& beat : record_beats)
         {
             std::stable_sort(beat.begin(), beat.end(), [](const BeatAction& left, const BeatAction& right)
-            {
-                return left.OffsetTick < right.OffsetTick;
-            });
+                             { return left.OffsetTick < right.OffsetTick; });
             for (std::size_t i = 1; i < beat.size(); ++i)
             {
                 for (std::size_t j = i; j > 0 && beat[j - 1].OffsetTick == beat[i].OffsetTick; --j)

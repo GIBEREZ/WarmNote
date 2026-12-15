@@ -16,8 +16,7 @@ bool SpecialKeyLayer::Prepare(const Control::ActionContext& context, std::string
         }
         return true;
     }
-    if (!context.Profile.AllowsKey(context.Layout, context.Type, payload))
-        return false;
+    if (!context.Profile.AllowsKey(context.Layout, context.Type, payload)) return false;
     if (payload == "Tab")
         stroke.Keys = {VK_TAB};
     else if (payload == "F10")

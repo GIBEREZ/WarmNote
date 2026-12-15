@@ -13,8 +13,7 @@ namespace Instrument
     const InstrumentProfile* Find(int id)
     {
         for (const auto& profile : All())
-            if (profile.Id == id)
-                return &profile;
+            if (profile.Id == id) return &profile;
         return nullptr;
     }
 

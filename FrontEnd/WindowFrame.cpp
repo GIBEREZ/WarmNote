@@ -31,15 +31,14 @@ namespace FrontEnd
 
         void Require(HRESULT result)
         {
-            if (FAILED(result))
-                throw std::runtime_error("无法初始化窗口圆角渲染");
+            if (FAILED(result)) throw std::runtime_error("无法初始化窗口圆角渲染");
         }
 
         ComPtr<ID3DBlob> Compile(const char* entry, const char* profile)
         {
             ComPtr<ID3DBlob> blob;
-            Require(D3DCompile(FrameShader, sizeof(FrameShader) - 1, nullptr, nullptr, nullptr,
-                               entry, profile, D3DCOMPILE_OPTIMIZATION_LEVEL3, 0, &blob, nullptr));
+            Require(D3DCompile(FrameShader, sizeof(FrameShader) - 1, nullptr, nullptr, nullptr, entry, profile,
+                               D3DCOMPILE_OPTIMIZATION_LEVEL3, 0, &blob, nullptr));
             return blob;
         }
     }
@@ -68,8 +67,8 @@ namespace FrontEnd
         Require(device->CreateBlendState(&desc, &Blend));
     }
 
-    void WindowFrame::Draw(ID3D11DeviceContext* context, ID3D11RenderTargetView* target,
-                           int width, int height, float scale) const
+    void WindowFrame::Draw(ID3D11DeviceContext* context, ID3D11RenderTargetView* target, int width, int height,
+                           float scale) const
     {
         const float data[]{width * .5f, height * .5f, Radius * scale, 0};
         context->UpdateSubresource(Parameters.Get(), 0, nullptr, data, 0, 0);

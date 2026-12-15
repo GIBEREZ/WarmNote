@@ -6,11 +6,12 @@
 namespace Interpreter
 {
     int MidiToParamConverter::Convert(const MidiSong& song, const std::filesystem::path& path,
-        const MidiToParamOptions& options, MidiToParamReport* report)
+                                      const MidiToParamOptions& options, MidiToParamReport* report)
     {
         if (report) *report = {};
         LastError = {};
-        auto fail = [&](MidiErrorCode code, const std::string& message) {
+        auto fail = [&](MidiErrorCode code, const std::string& message)
+        {
             LastError.Code = code;
             LastError.Path = path;
             LastError.Message = message;

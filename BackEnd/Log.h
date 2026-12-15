@@ -7,11 +7,11 @@
 #endif
 
 #if WARMNOTE_ENABLE_LOGGING
-#define WARM_LOGE(...)                         \
-    do                                         \
-    {                                          \
-        std::fprintf(stderr, __VA_ARGS__);      \
-        std::fprintf(stderr, "\n");            \
+#define WARM_LOGE(...)                                                                                                 \
+    do                                                                                                                 \
+    {                                                                                                                  \
+        std::fprintf(stderr, __VA_ARGS__);                                                                             \
+        std::fprintf(stderr, "\n");                                                                                    \
     } while (0)
 #else
 #define WARM_LOGE(...) ((void)0)

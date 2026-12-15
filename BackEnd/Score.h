@@ -1,6 +1,5 @@
 #pragma once
 
-
 #include "ScoreFormat.h"
 #include "Control.h"
 
@@ -12,7 +11,7 @@
 // Score负责把WarmNote谱面文件加载成内存中的分段、小节和动作模型。
 class Score
 {
-public:
+  public:
     // 保留原始载荷供查看，播放使用加载时已校验的按键。
     struct BeatAction
     {
@@ -50,22 +49,23 @@ public:
     int GetTicksPerBeat() const;
     const std::vector<Beat>& GetBeats() const;
     const std::vector<std::string>& GetRecordNames() const;
-private:
-    std::string Name;               // 乐谱名
-    std::filesystem::path Path;     // 乐谱文件地址
-    int MI_Type = 0;                    // 演奏乐器类型
-    std::string Layout;
-    std::uint32_t DurationMs = 0;       // 乐谱时长
-    int Version = 0;                    // 版本
-    int Phrase = 0;                     // 音谱段落数
-    int Segment = 0;                    // 小节数
-    int Bpm = 0;                        // 每分钟节拍数
-    int SmallBeat = 0;                  // 小节拍
-    int TimeSignatureDenominator = 0;   // 拍号分母
-    int BeatDurationMs = 0;             // 节拍时长
-    int TicksPerBeat = 480;               // 每拍的Tick数，默认为480，可根据MIDI时间基准调整
 
-    std::vector<Beat> Beats;                // 按整首歌的播放顺序连续保存每一拍。
-    std::vector<std::string> RecordNames;   // 按谱面顺序保存每条记录名，包括只有休止拍的记录。
-    bool LoadStatus = false;                        // 谱面加载状态
+  private:
+    std::string Name;           // 乐谱名
+    std::filesystem::path Path; // 乐谱文件地址
+    int MI_Type = 0;            // 演奏乐器类型
+    std::string Layout;
+    std::uint32_t DurationMs = 0;     // 乐谱时长
+    int Version = 0;                  // 版本
+    int Phrase = 0;                   // 音谱段落数
+    int Segment = 0;                  // 小节数
+    int Bpm = 0;                      // 每分钟节拍数
+    int SmallBeat = 0;                // 小节拍
+    int TimeSignatureDenominator = 0; // 拍号分母
+    int BeatDurationMs = 0;           // 节拍时长
+    int TicksPerBeat = 480;           // 每拍的Tick数，默认为480，可根据MIDI时间基准调整
+
+    std::vector<Beat> Beats;              // 按整首歌的播放顺序连续保存每一拍。
+    std::vector<std::string> RecordNames; // 按谱面顺序保存每条记录名，包括只有休止拍的记录。
+    bool LoadStatus = false;              // 谱面加载状态
 };

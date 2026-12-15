@@ -12,7 +12,7 @@ namespace Interpreter
     // 只负责有边界检查的二进制读取，不理解Chunk和MIDI事件语义。
     class MidiByteReader
     {
-    public:
+      public:
         explicit MidiByteReader(std::span<const std::uint8_t> data, std::size_t base_offset = 0);
 
         [[nodiscard]] std::size_t GetPosition() const;
@@ -26,7 +26,8 @@ namespace Interpreter
         [[nodiscard]] int ReadBytes(std::size_t size, std::vector<std::uint8_t>& bytes);
         [[nodiscard]] int ReadView(std::size_t size, std::span<const std::uint8_t>& view);
         [[nodiscard]] int Skip(std::size_t size);
-    private:
+
+      private:
         std::span<const std::uint8_t> Data;
         std::size_t BaseOffset = 0;
         std::size_t Position = 0;
@@ -35,7 +36,7 @@ namespace Interpreter
     // 与MidiByteReader对应，负责大端序、VLQ和原始字节写入。
     class MidiByteWriter
     {
-    public:
+      public:
         void WriteUInt8(std::uint8_t value);
         void WriteBigEndianUInt16(std::uint16_t value);
         void WriteBigEndianUInt32(std::uint32_t value);
@@ -43,7 +44,8 @@ namespace Interpreter
         void WriteBytes(std::span<const std::uint8_t> bytes);
         [[nodiscard]] const std::vector<std::uint8_t>& GetData() const;
         void Clear();
-    private:
+
+      private:
         std::vector<std::uint8_t> Data;
     };
 }

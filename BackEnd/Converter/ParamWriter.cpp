@@ -25,12 +25,14 @@ namespace Interpreter
             if (fs::is_directory(path, ec)) return ParamWriteResult::OpenFailed;
 
             wchar_t temp[MAX_PATH]{};
-            if (!GetTempFileNameW(directory.c_str(), L"wnp", 0, temp))
-                return ParamWriteResult::OpenFailed;
+            if (!GetTempFileNameW(directory.c_str(), L"wnp", 0, temp)) return ParamWriteResult::OpenFailed;
             struct Cleanup
             {
                 const wchar_t* Path;
-                ~Cleanup() { if (Path) DeleteFileW(Path); }
+                ~Cleanup()
+                {
+                    if (Path) DeleteFileW(Path);
+                }
             } cleanup{temp};
             std::ofstream file(temp, std::ios::binary | std::ios::trunc);
             if (!file) return ParamWriteResult::OpenFailed;
@@ -39,8 +41,7 @@ namespace Interpreter
             if (!file) return ParamWriteResult::WriteFailed;
 
             Score score;
-            if (score.Load(temp) != 0 || score.GetBeats().size() != slots)
-                return ParamWriteResult::ValidationFailed;
+            if (score.Load(temp) != 0 || score.GetBeats().size() != slots) return ParamWriteResult::ValidationFailed;
             size_t actual = 0;
             for (const auto& beat : score.GetBeats())
                 for (const auto& action : beat)
@@ -104,9 +105,11 @@ namespace Interpreter
             const bool short_block = has_taps || (holds.empty() && !has_tremolo);
             out << holds.size() + short_block + has_tremolo << " part" << section << '_' << std::setw(3)
                 << std::setfill('0') << index << " : ";
-            auto block = [&](const char* action, const Block& values) {
+            auto block = [&](const char* action, const Block& values)
+            {
                 out << action << ' ' << width;
-                for (const auto& value : values) out << ' ' << value;
+                for (const auto& value : values)
+                    out << ' ' << value;
             };
             if (short_block) block(drumKeys.empty() ? "KeyCodeInput" : "Drum", taps);
             for (size_t i = 0; i < holds.size(); ++i)
@@ -140,8 +143,10 @@ namespace Interpreter
             return ParamWriteResult::ValidationFailed;
         for (const auto& note : plan.Notes)
         {
-            const auto action = note.Tremolo ? "Tremolo" : note.HoldMs ? "Hold" :
-                                drumKeys.empty() ? "KeyCodeInput" : "Drum";
+            const auto action = note.Tremolo       ? "Tremolo"
+                                : note.HoldMs      ? "Hold"
+                                : drumKeys.empty() ? "KeyCodeInput"
+                                                   : "Drum";
             if (note.Slot >= plan.SlotCount || (note.Tremolo && note.HoldMs <= 0) ||
                 !profile->AllowsKey(layoutText, action, {&note.Key, 1}))
                 return ParamWriteResult::InvalidKeys;
@@ -154,11 +159,10 @@ namespace Interpreter
             << SCORE_MAGIC << '\n'
             << SCORE_VERSION << ' ' << report.SectionCount << ' ' << report.RecordCount << "\n\n"
             << "# 由 WarmNote 写出。\n"
-            << "meta " << report.OutputBpm << ' ' << width << ' ' << options.GridDivisionsPerQuarter * 4
-            << ' ' << plan.TapMs << '\n'
+            << "meta " << report.OutputBpm << ' ' << width << ' ' << options.GridDivisionsPerQuarter * 4 << ' '
+            << plan.TapMs << '\n'
             << "layout " << layoutText << "\n\n";
-        if (!drumKeys.empty())
-            out << "# 手动模式 " << drumKeys << "，请先在游戏内切换到左右八键界面。\n";
+        if (!drumKeys.empty()) out << "# 手动模式 " << drumKeys << "，请先在游戏内切换到左右八键界面。\n";
         std::span<const ArrangedNote> remaining(plan.Notes);
         for (size_t record = 0; record < report.RecordCount; ++record)
         {
@@ -168,7 +172,8 @@ namespace Interpreter
                 out << "section part" << section << ' '
                     << std::min<size_t>(options.RecordsPerSection, report.RecordCount - record) << '\n';
             size_t n = 0;
-            while (n < remaining.size() && remaining[n].Slot < (record + 1) * width) ++n;
+            while (n < remaining.size() && remaining[n].Slot < (record + 1) * width)
+                ++n;
             WriteRecord(out, section, local + 1, width, remaining.first(n), drumKeys);
             remaining = remaining.subspan(n);
         }
@@ -176,17 +181,17 @@ namespace Interpreter
     }
 
     ParamWriteResult WriteParam(const fs::path& path, const MidiToParamOptions& options,
-        std::span<const Instrument::KeySlot> slots, MidiToParamReport& report)
+                                std::span<const Instrument::KeySlot> slots, MidiToParamReport& report)
     {
-        if (options.SlotsPerRecord <= 0 || options.RecordsPerSection <= 0)
-            return ParamWriteResult::ValidationFailed;
+        if (options.SlotsPerRecord <= 0 || options.RecordsPerSection <= 0) return ParamWriteResult::ValidationFailed;
         ParamPlan plan;
         plan.Report = report;
         plan.TapMs = options.ActionDurationMs;
         for (size_t i = 0; i < slots.size(); ++i)
             for (size_t k = 0; k < Instrument::SCORE_KEYS.size(); ++k)
                 if (slots[i][k]) plan.Notes.push_back({i, Instrument::SCORE_KEYS[k], 0, 0, 0});
-        const size_t records = std::max<size_t>(1, (slots.size() + options.SlotsPerRecord - 1) / options.SlotsPerRecord);
+        const size_t records =
+            std::max<size_t>(1, (slots.size() + options.SlotsPerRecord - 1) / options.SlotsPerRecord);
         plan.SlotCount = records * options.SlotsPerRecord;
         plan.Report.RecordCount = records;
         plan.Report.SectionCount = (records + options.RecordsPerSection - 1) / options.RecordsPerSection;

@@ -4,7 +4,8 @@
 
 namespace Interpreter
 {
-    MidiByteReader::MidiByteReader(const std::span<const std::uint8_t> data, const std::size_t base_offset) : Data(data), BaseOffset(base_offset)
+    MidiByteReader::MidiByteReader(const std::span<const std::uint8_t> data, const std::size_t base_offset)
+        : Data(data), BaseOffset(base_offset)
     {
     }
 
@@ -60,8 +61,7 @@ namespace Interpreter
 
         value = (static_cast<std::uint32_t>(Data[Position]) << 24) |
                 (static_cast<std::uint32_t>(Data[Position + 1]) << 16) |
-                (static_cast<std::uint32_t>(Data[Position + 2]) << 8) |
-                static_cast<std::uint32_t>(Data[Position + 3]);
+                (static_cast<std::uint32_t>(Data[Position + 2]) << 8) | static_cast<std::uint32_t>(Data[Position + 3]);
         Position += 4;
         return 0;
     }
@@ -94,7 +94,8 @@ namespace Interpreter
             return -1;
         }
 
-        bytes.assign(Data.begin() + static_cast<std::ptrdiff_t>(Position), Data.begin() + static_cast<std::ptrdiff_t>(Position + size));
+        bytes.assign(Data.begin() + static_cast<std::ptrdiff_t>(Position),
+                     Data.begin() + static_cast<std::ptrdiff_t>(Position + size));
         Position += size;
         return 0;
     }

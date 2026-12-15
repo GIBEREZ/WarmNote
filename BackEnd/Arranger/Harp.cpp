@@ -17,39 +17,39 @@ namespace Arranger::Strategies
         for (const int delta : {-1, 1})
         {
             size_t before = 0, after = 0, changed = 0;
-            std::array<size_t,12> headClasses{}, tailClasses{};
+            std::array<size_t, 12> headClasses{}, tailClasses{};
             const auto misses = [&](int pitch, int d) { return !mapper.HasPitchClass(pitch + report.Transpose + d); };
             for (const auto& sample : samples)
             {
-                ++tailClasses[sample.Pitch%12];
-                after += misses(sample.Pitch,0);
-                changed += misses(sample.Pitch,delta);
+                ++tailClasses[sample.Pitch % 12];
+                after += misses(sample.Pitch, 0);
+                changed += misses(sample.Pitch, delta);
             }
-            for (size_t i=0; i+32<=samples.size(); ++i)
+            for (size_t i = 0; i + 32 <= samples.size(); ++i)
             {
                 const auto& s = samples[i];
-                const size_t tail = samples.size()-i;
-                if (i>=48 && s.TimeUs!=samples[i-1].TimeUs && s.TimeUs-samples.front().TimeUs>=12000000 &&
-                    samples.back().TimeUs-s.TimeUs>=8000000 && before*6<=i && changed*6<=tail &&
-                    after*2>=tail && after>changed+best &&
-                    std::ranges::count_if(headClasses, [](size_t n){return n>=2;})>=4 &&
-                    std::ranges::count_if(tailClasses, [](size_t n){return n>=2;})>=4)
+                const size_t tail = samples.size() - i;
+                if (i >= 48 && s.TimeUs != samples[i - 1].TimeUs && s.TimeUs - samples.front().TimeUs >= 12000000 &&
+                    samples.back().TimeUs - s.TimeUs >= 8000000 && before * 6 <= i && changed * 6 <= tail &&
+                    after * 2 >= tail && after > changed + best &&
+                    std::ranges::count_if(headClasses, [](size_t n) { return n >= 2; }) >= 4 &&
+                    std::ranges::count_if(tailClasses, [](size_t n) { return n >= 2; }) >= 4)
                 {
-                    best = after-changed;
-                    report.FinalTranspose = report.Transpose+delta;
-                    report.ChangeMs = s.TimeUs/1000;
+                    best = after - changed;
+                    report.FinalTranspose = report.Transpose + delta;
+                    report.ChangeMs = s.TimeUs / 1000;
                 }
-                before += misses(s.Pitch,0);
-                ++headClasses[s.Pitch%12];
-                --tailClasses[s.Pitch%12];
-                after -= misses(s.Pitch,0);
-                changed -= misses(s.Pitch,delta);
+                before += misses(s.Pitch, 0);
+                ++headClasses[s.Pitch % 12];
+                --tailClasses[s.Pitch % 12];
+                after -= misses(s.Pitch, 0);
+                changed -= misses(s.Pitch, delta);
             }
         }
     }
 
-    void Harp::Prepare(std::vector<Candidate>& notes, const Interpreter::MidiToParamOptions& options,
-                       int bpm, int limit) const
+    void Harp::Prepare(std::vector<Candidate>& notes, const Interpreter::MidiToParamOptions& options, int bpm,
+                       int limit) const
     {
         if (notes.empty() || limit == 1 || options.Polyphony > 2) return;
         const auto* layout = Instrument::Find(Id)->DefaultLayout();
@@ -60,8 +60,7 @@ namespace Arranger::Strategies
         for (const auto& c : notes)
         {
             occupied.insert(c.Note.Slot);
-            if (c.Role == PartRole::Melody)
-                lead[c.Note.Slot] = std::max(lead[c.Note.Slot], c.Note.Pitch);
+            if (c.Role == PartRole::Melody) lead[c.Note.Slot] = std::max(lead[c.Note.Slot], c.Note.Pitch);
         }
 
         if (lead.empty()) return;
@@ -71,11 +70,13 @@ namespace Arranger::Strategies
         // 手动模式下 E5、F5 起音较轻。避开紧邻的低音，留出约一个十六分音符。
         const auto quiet = [](int pitch) { return pitch == 76 || pitch == 77; };
         // 同格优先为低音声部安排错开的起音。
-        std::ranges::stable_sort(notes, [](const Candidate& a, const Candidate& b) {
-            if (a.Note.Slot != b.Note.Slot) return a.Note.Slot < b.Note.Slot;
-            if (a.Rank.first != b.Rank.first) return a.Rank.first < b.Rank.first;
-            return a.Note.Pitch < b.Note.Pitch;
-        });
+        std::ranges::stable_sort(notes,
+                                 [](const Candidate& a, const Candidate& b)
+                                 {
+                                     if (a.Note.Slot != b.Note.Slot) return a.Note.Slot < b.Note.Slot;
+                                     if (a.Rank.first != b.Rank.first) return a.Rank.first < b.Rank.first;
+                                     return a.Note.Pitch < b.Note.Pitch;
+                                 });
         std::vector<Candidate> kept;
         kept.reserve(notes.size());
         for (auto c : notes)
@@ -106,7 +107,8 @@ namespace Arranger::Strategies
             if (ceiling < 128 && n.Pitch > ceiling - 3)
             {
                 if (!options.FoldOctaves || options.Octave) continue;
-                while (n.Pitch > ceiling - 3) n.Pitch -= 12;
+                while (n.Pitch > ceiling - 3)
+                    n.Pitch -= 12;
                 if (n.Pitch < range.Min || !(n.Key = mapper.Key(n.Pitch))) continue;
                 c.OctaveChanged = n.Pitch != c.Original;
             }
@@ -116,7 +118,8 @@ namespace Arranger::Strategies
                 auto after = occupied.upper_bound(slot);
                 if (delay == 0 || divisions % 4 || near(delay, 99) || after == occupied.end() ||
                     *after <= slot + delay || near(*after - slot - delay, 99) ||
-                    (c.Role != PartRole::Bass && n.Pitch >= 60)) continue;
+                    (c.Role != PartRole::Bass && n.Pitch >= 60))
+                    continue;
                 n.Slot += delay;
                 occupied.insert(n.Slot);
             }
@@ -131,17 +134,17 @@ namespace Arranger::Strategies
         int tap = Tap(options.ActionDurationMs);
         const auto& profile = *Instrument::Find(Id);
         const auto limit = size_t(options.Polyphony ? options.Polyphony : profile.SuggestedPolyphony.value_or(1));
-        std::array<std::optional<size_t>,128> previous{};
-        for (size_t i=0; i<plan.Notes.size(); ++i)
+        std::array<std::optional<size_t>, 128> previous{};
+        for (size_t i = 0; i < plan.Notes.size(); ++i)
         {
             const auto& note = plan.Notes[i];
             auto& last = previous[note.Pitch];
             auto bound = last;
-            if (i>=limit) bound = std::max(bound.value_or(0), plan.Notes[i-limit].Slot);
+            if (i >= limit) bound = std::max(bound.value_or(0), plan.Notes[i - limit].Slot);
             if (bound)
             {
-                const int ms = int((note.Slot - *bound)*60000ULL/plan.Report.OutputBpm);
-                tap = std::min(tap, ms - std::min(ms/3, profile.ReleaseGapMs));
+                const int ms = int((note.Slot - *bound) * 60000ULL / plan.Report.OutputBpm);
+                tap = std::min(tap, ms - std::min(ms / 3, profile.ReleaseGapMs));
             }
             last = note.Slot;
         }

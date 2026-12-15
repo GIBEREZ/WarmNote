@@ -14,8 +14,7 @@
 
 namespace Control
 {
-    template <typename Layer>
-    std::unique_ptr<ActionLayer> CreateLayer()
+    template <typename Layer> std::unique_ptr<ActionLayer> CreateLayer()
     {
         return std::make_unique<Layer>();
     }
@@ -27,25 +26,21 @@ namespace Control
     };
 
     // 表项由warmnote_add_action_layer在CMake配置阶段自动生成。
-    constexpr BuiltinActionLayerEntry BuiltinActionLayers[] =
-    {
+    constexpr BuiltinActionLayerEntry BuiltinActionLayers[] = {
 #include "action_layer_registry.h"
     };
 
     ActionDispatcher::ActionDispatcher()
     {
         for (const auto& entry : BuiltinActionLayers)
-            if (RegisterLayer(entry.ActionType, entry.Creator) != 0)
-                WARM_LOGE("动作注册失败：%s。", entry.ActionType);
+            if (RegisterLayer(entry.ActionType, entry.Creator) != 0) WARM_LOGE("动作注册失败：%s。", entry.ActionType);
     }
 
     int ActionDispatcher::RegisterLayer(const std::string& type, ActionLayerCreator creator)
     {
-        if (type.empty() || !creator || Layers.contains(type))
-            return -1;
+        if (type.empty() || !creator || Layers.contains(type)) return -1;
         auto layer = creator();
-        if (!layer)
-            return -1;
+        if (!layer) return -1;
         Layers.emplace(type, std::move(layer));
         return 0;
     }
@@ -55,26 +50,24 @@ namespace Control
         return Layers.contains(type) && profile.HasAction(type);
     }
 
-    bool ActionDispatcher::Prepare(const ActionContext& context, std::string_view payload,
-                                   int duration_ms, KeyStroke& stroke) const
+    bool ActionDispatcher::Prepare(const ActionContext& context, std::string_view payload, int duration_ms,
+                                   KeyStroke& stroke) const
     {
         stroke = {};
         const auto type = context.Type;
         const auto layer = Layers.find(type);
-        if (duration_ms < 0 || layer == Layers.end() || !context.Profile.HasAction(type)
-            || !context.Profile.HasLayout(context.Layout))
+        if (duration_ms < 0 || layer == Layers.end() || !context.Profile.HasAction(type) ||
+            !context.Profile.HasLayout(context.Layout))
             return false;
 
         const auto at = payload.find('@');
         if (at != payload.npos)
         {
-            if (type != "Hold" && type != "Tremolo" && type != "PowerChord" &&
-                type != "PitchBend" && type != "Shake")
+            if (type != "Hold" && type != "Tremolo" && type != "PowerChord" && type != "PitchBend" && type != "Shake")
                 return false;
             const auto end = payload.data() + payload.size();
             const auto parsed = std::from_chars(payload.data() + at + 1, end, duration_ms);
-            if (parsed.ec != std::errc{} || parsed.ptr != end || duration_ms <= 0)
-                return false;
+            if (parsed.ec != std::errc{} || parsed.ptr != end || duration_ms <= 0) return false;
             payload = payload.substr(0, at);
         }
         else if (type == "Hold" || type == "Shake")
@@ -90,17 +83,14 @@ namespace Control
     bool ParseKeyCodePayload(std::string_view payload, std::vector<int>& keycodes)
     {
         keycodes.clear();
-        if (payload.empty() || payload.size() % 2 == 0)
-            return false;
+        if (payload.empty() || payload.size() % 2 == 0) return false;
 
         std::vector<int> result;
         for (std::size_t i = 0; i < payload.size(); i += 2)
         {
-            if (i && payload[i - 1] != '+')
-                return false;
+            if (i && payload[i - 1] != '+') return false;
             char key = payload[i];
-            if (key >= 'a' && key <= 'z')
-                key -= 'a' - 'A';
+            if (key >= 'a' && key <= 'z') key -= 'a' - 'A';
             if (!((key >= 'A' && key <= 'Z') || (key >= '0' && key <= '9')) ||
                 std::ranges::find(result, key) != result.end())
                 return false;
@@ -185,15 +175,14 @@ namespace Control
 
         class Win32Output final : public KeyOutput
         {
-        public:
+          public:
             std::size_t Send(std::span<const int> keys, bool key_up) noexcept override
             {
                 // 避免把谱面中的字母或 Tab 与用户正按住的系统修饰键组成快捷键。
                 if (!key_up)
                 {
                     for (int modifier : {VK_MENU, VK_CONTROL, VK_LWIN, VK_RWIN})
-                        if (GetAsyncKeyState(modifier) & 0x8000)
-                            return 0;
+                        if (GetAsyncKeyState(modifier) & 0x8000) return 0;
                 }
                 std::array<INPUT, MaxKeys> inputs;
                 for (std::size_t i = 0; i < keys.size(); ++i)
@@ -203,8 +192,7 @@ namespace Control
                     event.type = INPUT_KEYBOARD;
                     event.ki.wVk = static_cast<WORD>(keys[i]);
                     event.ki.dwFlags = key_up ? KEYEVENTF_KEYUP : 0;
-                    if (keys[i] == VK_UP || keys[i] == VK_DOWN)
-                        event.ki.dwFlags |= KEYEVENTF_EXTENDEDKEY;
+                    if (keys[i] == VK_UP || keys[i] == VK_DOWN) event.ki.dwFlags |= KEYEVENTF_EXTENDEDKEY;
                 }
                 return SendInput(static_cast<UINT>(keys.size()), inputs.data(), sizeof(INPUT));
             }
@@ -225,12 +213,10 @@ namespace Control
 
     bool CanOverlap(std::span<const int> first, std::span<const int> second)
     {
-        if (std::ranges::any_of(first, Exclusive) || std::ranges::any_of(second, Exclusive))
-            return false;
+        if (std::ranges::any_of(first, Exclusive) || std::ranges::any_of(second, Exclusive)) return false;
         for (int a : first)
             for (int b : second)
-                if (Conflicts(a, b))
-                    return false;
+                if (Conflicts(a, b)) return false;
         return true;
     }
 
@@ -242,8 +228,7 @@ namespace Control
 
     Keyboard::~Keyboard()
     {
-        if (!ReleaseAll())
-            WARM_LOGE("仍有 %zu 个按键未能释放。", Held.size());
+        if (!ReleaseAll()) WARM_LOGE("仍有 %zu 个按键未能释放。", Held.size());
     }
 
     Keyboard::Time Keyboard::NextRelease() const
@@ -259,8 +244,7 @@ namespace Control
         std::array<int, MaxKeys> codes;
         std::size_t count = 0;
         for (auto it = Held.rbegin(); it != Held.rend(); ++it)
-            if (it->Until <= now)
-                codes[count++] = it->Code;
+            if (it->Until <= now) codes[count++] = it->Code;
 
         // 部分松键成功时只重试剩余按键。持续失败则保留状态，供退出时再次清理。
         std::span<const int> pending(codes.data(), count);
@@ -281,32 +265,28 @@ namespace Control
 
     bool Keyboard::Press(std::span<const int> keys, Time until, std::stop_token stop)
     {
-        if (keys.empty() || keys.size() > MaxKeys || stop.stop_requested())
-            return false;
+        if (keys.empty() || keys.size() > MaxKeys || stop.stop_requested()) return false;
         std::array<bool, MaxKeys + 1> requested{};
         for (int key : keys)
         {
-            if (key <= 0 || key > static_cast<int>(MaxKeys) || requested[key])
-                return false;
+            if (key <= 0 || key > static_cast<int>(MaxKeys) || requested[key]) return false;
             requested[key] = true;
         }
 
         // 重复触发同一个音时先松后按。修饰键和切换动作与其他动作互斥。
-        const bool exclusive = std::ranges::any_of(keys, Exclusive) ||
-                               std::ranges::any_of(Held, Exclusive, &HeldKey::Code);
+        const bool exclusive =
+            std::ranges::any_of(keys, Exclusive) || std::ranges::any_of(Held, Exclusive, &HeldKey::Code);
         for (auto& key : Held)
             if (exclusive || std::ranges::any_of(keys, [&](int code) { return Conflicts(key.Code, code); }))
                 key.Until = Time::min();
-        if (!ReleaseDue(std::chrono::steady_clock::now()) || stop.stop_requested())
-            return false;
+        if (!ReleaseDue(std::chrono::steady_clock::now()) || stop.stop_requested()) return false;
 
         const auto sent = Output.Send(keys, false);
         for (int key : keys.first(sent))
             Held.push_back({key, until});
         if (sent != keys.size() || stop.stop_requested())
         {
-            if (!ReleaseAll())
-                WARM_LOGE("中断后的松键未全部成功。");
+            if (!ReleaseAll()) WARM_LOGE("中断后的松键未全部成功。");
             return false;
         }
         return true;
@@ -314,14 +294,11 @@ namespace Control
 
     int KeyCodeTap(const std::vector<int>& keycodes, int ms, std::stop_token stop)
     {
-        if (ms < 0)
-            return -1;
-        if (stop.stop_requested())
-            return 0;
+        if (ms < 0) return -1;
+        if (stop.stop_requested()) return 0;
         Keyboard keyboard;
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(ms);
-        if (!keyboard.Press(keycodes, deadline, stop))
-            return stop.stop_requested() ? 0 : -1;
+        if (!keyboard.Press(keycodes, deadline, stop)) return stop.stop_requested() ? 0 : -1;
         WaitUntil(deadline, stop);
         return keyboard.ReleaseAll() ? 0 : -1;
     }

@@ -34,10 +34,9 @@ namespace Interpreter
             }
 
             std::vector<MidiTempoEvent> sorted_events = tempo_events;
-            std::stable_sort(sorted_events.begin(), sorted_events.end(), [](const MidiTempoEvent& left, const MidiTempoEvent& right)
-            {
-                return left.AbsoluteTick < right.AbsoluteTick;
-            });
+            std::stable_sort(sorted_events.begin(), sorted_events.end(),
+                             [](const MidiTempoEvent& left, const MidiTempoEvent& right)
+                             { return left.AbsoluteTick < right.AbsoluteTick; });
 
             std::vector<MidiTempoEvent> normalized_events;
             normalized_events.reserve(sorted_events.size() + 1);
@@ -67,7 +66,8 @@ namespace Interpreter
             for (const MidiTempoEvent& event : normalized_events)
             {
                 const std::uint64_t elapsed_tick = event.AbsoluteTick - current_tick;
-                const long double elapsed_microseconds = static_cast<long double>(elapsed_tick) * current_tempo / time_division.TicksPerQuarterNote;
+                const long double elapsed_microseconds =
+                    static_cast<long double>(elapsed_tick) * current_tempo / time_division.TicksPerQuarterNote;
                 const std::uint64_t rounded_elapsed = SaturatingRoundToUInt64(elapsed_microseconds);
                 if (rounded_elapsed > std::numeric_limits<std::uint64_t>::max() - current_microseconds)
                 {
@@ -101,18 +101,19 @@ namespace Interpreter
 
         if (TimeDivision.Mode == MidiTimeDivisionMode::SMPTE)
         {
-            const long double frames_per_second = TimeDivision.FramesPerSecond == 29 ? 30000.0L / 1001.0L : TimeDivision.FramesPerSecond;
+            const long double frames_per_second =
+                TimeDivision.FramesPerSecond == 29 ? 30000.0L / 1001.0L : TimeDivision.FramesPerSecond;
             const long double ticks_per_second = frames_per_second * TimeDivision.TicksPerFrame;
             return SaturatingRoundToUInt64(static_cast<long double>(absolute_tick) * 1000000.0L / ticks_per_second);
         }
 
-        const auto position = std::upper_bound(Segments.begin(), Segments.end(), absolute_tick, [](const std::uint64_t tick, const MidiTempoSegment& segment)
-        {
-            return tick < segment.StartTick;
-        });
+        const auto position = std::upper_bound(Segments.begin(), Segments.end(), absolute_tick,
+                                               [](const std::uint64_t tick, const MidiTempoSegment& segment)
+                                               { return tick < segment.StartTick; });
         const MidiTempoSegment& segment = position == Segments.begin() ? Segments.front() : *std::prev(position);
         const std::uint64_t elapsed_tick = absolute_tick - segment.StartTick;
-        const long double elapsed_microseconds = static_cast<long double>(elapsed_tick) * segment.MicrosecondsPerQuarterNote / TimeDivision.TicksPerQuarterNote;
+        const long double elapsed_microseconds = static_cast<long double>(elapsed_tick) *
+                                                 segment.MicrosecondsPerQuarterNote / TimeDivision.TicksPerQuarterNote;
         const std::uint64_t rounded_elapsed = SaturatingRoundToUInt64(elapsed_microseconds);
         if (rounded_elapsed > std::numeric_limits<std::uint64_t>::max() - segment.StartMicroseconds)
         {
