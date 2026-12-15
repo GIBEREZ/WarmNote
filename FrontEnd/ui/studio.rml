@@ -13,13 +13,14 @@
     </div>
     <div id="heading">
         <div id="headline">制谱工坊</div>
-        <div id="hint">支持拖入 MIDI / WAV / MP3</div>
-        <button id="import"><span class="icon">&#xE8E5;</span>  <span id="import-label">导入音乐</span></button>
+        <div id="hint">支持拖入 .mid / .midi 文件</div>
+        <button id="studio-advanced"><span id="advanced-label">高级设置</span>  <span id="advanced-arrow" class="icon">&#xE70D;</span></button>
+        <button id="import-midi"><span class="icon">&#xE8E5;</span>  导入 MIDI</button>
     </div>
     <div class="panel" id="file">
         <div id="cover"><img src="musicbox.png"/></div>
         <div id="filename" class="truncate">尚未选择音乐文件</div>
-        <div id="stats">导入 MIDI 或在本机分析 WAV、MP3 伴奏，按声部编曲</div>
+        <div id="stats">导入 MIDI 后，可选择声部、比较乐器并试听成谱</div>
         <div id="import-state">等待导入</div>
     </div>
     <div class="panel" id="part-panel">
@@ -53,6 +54,7 @@
     </div>
     <div class="panel" id="settings">
         <div class="section-title">演奏乐器</div>
+        <button id="studio-compare">乐器适配</button>
         <div id="layout">
             <span id="range"></span>
             <button id="studio-layout-14">14 键</button>
@@ -70,8 +72,8 @@
         </div>
     </div>
     <div class="panel" id="arrange">
-        <div class="section-title">编曲设置 <span id="analysis"></span></div>
-        <div class="tools"><button id="studio-reset">恢复默认</button></div>
+        <div class="section-title"><span id="arrange-title">自动编曲</span><span id="analysis" class="truncate"></span></div>
+        <div class="tools"><button id="studio-reset">恢复自动</button></div>
         <div id="controls">
             <div class="setting"><span>移调</span><div class="stepper">
                 <button class="icon" id="studio-shift-less">&#xE738;</button>
@@ -109,5 +111,24 @@
     <div id="message" class="truncate"></div>
     <div id="export-info"></div>
     <button id="export" disabled="disabled"><span class="icon">&#xE74E;</span>  生成琴谱</button>
+    <div id="comparison" class="hidden">
+        <div id="fit-card">
+            <div id="fit-title">乐器适配</div>
+            <div id="fit-result" class="truncate"></div>
+            <button id="fit-toggle">音色特征</button>
+            <button class="icon small" id="fit-close">&#xE8BB;</button>
+            <div id="fit-context" class="truncate"></div>
+            <div id="fit-grids">
+                <div id="fit-grid-title">量化精度</div>
+                <div id="fit-grid-options"></div>
+            </div>
+            <div id="fit-head" class="fit-row"></div>
+            <div id="fit-rows"></div>
+            <div id="fit-detail" class="truncate"></div>
+            <div id="fit-status" class="truncate"></div>
+            <button id="fit-listen">全曲试听</button>
+            <button id="fit-apply">应用方案</button>
+        </div>
+    </div>
 </body>
 </rml>

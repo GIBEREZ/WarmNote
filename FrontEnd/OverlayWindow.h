@@ -3,18 +3,27 @@
 #include "PlaybackOrder.h"
 #include "Player.h"
 #include "Studio.h"
+#include "Arranger/InstrumentFit.h"
+#include <array>
+#include <atomic>
 #include <deque>
 #include <future>
+#include <optional>
+#include <stop_token>
 
 namespace FrontEnd
 {
     class OverlayWindow final : public Rml::EventListener
     {
-    public:
+      public:
         int Run(HINSTANCE instance);
-        ~OverlayWindow() override { CancelAudio.request_stop(); }
+        ~OverlayWindow() override
+        {
+            CancelFit.request_stop();
+            CancelListen.request_stop();
+        }
 
-    private:
+      private:
         void ProcessEvent(Rml::Event& event) override;
         void Dispatch(const std::string& action);
         void FindScores();
@@ -31,15 +40,32 @@ namespace FrontEnd
         void OpenStudio();
         void SetupStudio();
         void StudioAction(const std::string& action);
+        void SetAdvanced(bool visible);
+        void ResetSuggestion();
+        bool EditArrangement(const std::string& action);
+        void UpdateArrangementControls(const std::string& error);
         void Import(const fs::path& path);
-        void FinishAudioImport();
         void DisplaySource();
         void Export();
         void ShowMessage(const std::string& text, bool error = false);
         void UpdatePreview();
         void UpdateInstrument(const std::string& error);
         void UpdateTimeline();
-        fs::path Dialog(bool save);
+        void CompareInstruments();
+        void StartFit();
+        void UpdateFitProgress();
+        void UpdateFitGrids();
+        void FitAction(const std::string& action);
+        void PollFit();
+        void ShowFitRows();
+        void UpdateFitSelection();
+        void CloseFit();
+        enum class FileAction
+        {
+            OpenMidi,
+            SaveScore
+        };
+        fs::path Dialog(FileAction action);
 
         // Desktop 先构造，保证两个面板各自释放渲染资源后才关闭 RmlUi。
         Desktop Host;
@@ -47,12 +73,29 @@ namespace FrontEnd
         Panel Editor;
         BackEnd::Player Performance;
         BackEnd::Studio Workshop;
-        struct AudioResult { BackEnd::Studio Input; std::string Error; };
-        std::future<AudioResult> AudioJob;
-        std::stop_source CancelAudio;
+        bool AdvancedOpen = false;
+        bool ManualArrangement = false;
+        std::optional<Interpreter::MidiToParamOptions> BeforeSuggestion;
+        // 后台任务结束后才销毁进度计数器。
+        std::atomic_size_t FitProgress{0};
+        size_t DisplayedFitProgress = 0;
+        std::future<Arranger::GridComparisons> FitJob;
+        std::future<std::string> ListenJob;
+        std::stop_source CancelFit, CancelListen;
+        static constexpr std::array GridSizes{1, 2, 4, 8, 16};
+        Arranger::GridComparisons FitResults;
+        int FitGrid = 4;
+        int FitInstrument = 0; // 手动点选后跟随乐器，未点选时跟随推荐。
+        size_t FitIndex = 0;
+        bool FitOpen = false, ShowTimbres = false;
         int Zoom = 1;
         int Page = 0;
-        enum class RollView { Original, Quantized, Arranged };
+        enum class RollView
+        {
+            Original,
+            Quantized,
+            Arranged
+        };
         RollView View = RollView::Quantized;
         Interpreter::ParamPlan Arrangement;
         double PreviewSeconds = 0;

@@ -37,7 +37,8 @@ namespace FrontEnd
 
         fs::path FindSourceMidi(const fs::path& folder, const BackEnd::Track& track)
         {
-            const auto find = [&](const std::wstring& stem) -> fs::path {
+            const auto find = [&](const std::wstring& stem) -> fs::path
+            {
                 if (stem.empty()) return {};
                 for (const auto* extension : {L".mid", L".midi"})
                 {
@@ -75,8 +76,7 @@ namespace FrontEnd
             MSG message{};
             while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE))
             {
-                if (message.message == WM_QUIT)
-                    return 0;
+                if (message.message == WM_QUIT) return 0;
                 TranslateMessage(&message);
                 DispatchMessageW(&message);
             }
@@ -87,10 +87,8 @@ namespace FrontEnd
                 Actions.pop_front();
                 Dispatch(action);
             }
-            if (Exit)
-                break;
-            if (AudioJob.valid() && AudioJob.wait_for(std::chrono::seconds(0)) == std::future_status::ready)
-                FinishAudioImport();
+            if (Exit) break;
+            PollFit();
             if (auto result = Performance.Tick())
             {
                 RefreshPlayer();
@@ -110,8 +108,7 @@ namespace FrontEnd
                 HideNoticeAt = 0;
             }
             DWORD wait = INFINITE;
-            if (HideNoticeAt)
-                wait = DWORD(HideNoticeAt - now);
+            if (HideNoticeAt) wait = DWORD(HideNoticeAt - now);
             if (Performance.Playing())
             {
                 wait = std::min(wait, 20UL);
@@ -126,7 +123,7 @@ namespace FrontEnd
                     wait = std::min(wait, DWORD(nextProgressUpdate - now));
                 }
             }
-            if (AudioJob.valid()) wait = std::min(wait, 50UL);
+            if (FitJob.valid() || ListenJob.valid()) wait = std::min(wait, 50UL);
             Panel::WaitAndDraw(Mini, Editor, wait);
         }
         Performance.Pause();
@@ -139,8 +136,7 @@ namespace FrontEnd
         Pinned = (GetWindowLongPtrW(Mini.Handle, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0;
         Mini.Get("pin").SetClass("unpinned", !Pinned);
         Mini.Dirty = true;
-        if (!success)
-            Notify("无法更改置顶状态");
+        if (!success) Notify("无法更改置顶状态");
     }
 
     void OverlayWindow::ProcessEvent(Rml::Event& event)
@@ -148,12 +144,14 @@ namespace FrontEnd
         auto* element = event.GetTargetElement();
         while (element && element->GetTagName() != "button")
             element = element->GetParentNode();
-        if (element && !element->HasAttribute("disabled"))
-            Actions.push_back(element->GetId());
+        if (element && !element->HasAttribute("disabled")) Actions.push_back(element->GetId());
     }
 
     void OverlayWindow::Dispatch(const std::string& action)
     {
+        if (action.starts_with("fit-")) return FitAction(action.substr(4));
+        if (action == "studio-compare") return CompareInstruments();
+        if (FitOpen && (action.starts_with("studio-") || action.starts_with("import-") || action == "export")) return;
         if (action == "exit")
             Exit = true;
         else if (action == "minimize")
@@ -175,17 +173,9 @@ namespace FrontEnd
             OpenStudio();
         else if (action == "close-studio")
             Editor.OnClose();
-        else if (action == "import")
+        else if (action == "import-midi")
         {
-            if (AudioJob.valid())
-            {
-                CancelAudio.request_stop();
-                Editor.Text("import-state", "取消中");
-                return;
-            }
-            const auto path = Dialog(false);
-            if (!path.empty())
-                Import(path);
+            if (const auto path = Dialog(FileAction::OpenMidi); !path.empty()) Import(path);
         }
         else if (action == "export")
             Export();
@@ -237,9 +227,9 @@ namespace FrontEnd
                 Files.push_back(file.path());
         }
         std::sort(Files.begin(), Files.end());
-        const auto example = std::find_if(Files.begin(), Files.end(), [](const auto& p) { return p.stem() == Example; });
-        if (example != Files.end())
-            std::rotate(Files.begin(), example, example + 1);
+        const auto example =
+            std::find_if(Files.begin(), Files.end(), [](const auto& p) { return p.stem() == Example; });
+        if (example != Files.end()) std::rotate(Files.begin(), example, example + 1);
     }
 
     bool OverlayWindow::Choose(size_t index)
@@ -267,13 +257,11 @@ namespace FrontEnd
     void OverlayWindow::Step(BackEnd::TrackChange change)
     {
         const auto target = Order.Target(Selected, Files.size(), change);
-        if (!target)
-            return;
+        if (!target) return;
         // 自然结束时 Player 已回到曲首。手动切歌则由 Choose 保留原播放状态。
         if (change == BackEnd::TrackChange::Finished)
         {
-            if (*target == Selected || Choose(*target))
-                Play(false);
+            if (*target == Selected || Choose(*target)) Play(false);
         }
         else
             Choose(*target);
@@ -304,6 +292,7 @@ namespace FrontEnd
 
     void OverlayWindow::Play(bool bringToFront)
     {
+        CancelListen.request_stop();
         switch (Performance.Play(bringToFront))
         {
         case BackEnd::StartResult::GameMissing:
@@ -401,8 +390,7 @@ namespace FrontEnd
                                      i == Selected ? " chosen" : "", i, i + 1, Escape(BackEnd::Utf8(Files[i].stem())));
             }
             Mini.Get("tracks").SetInnerRML(items);
-            if (Files.empty())
-                Notify("先从制谱工坊导入音乐");
+            if (Files.empty()) Notify("先从制谱工坊导入音乐");
         }
         QueueVisible = visible;
         Mini.Get("queue").SetClass("hidden", !visible);
@@ -425,14 +413,17 @@ namespace FrontEnd
         if (!Editor.Handle)
         {
             SetupStudio();
-            Editor.OnClose = [this] { CancelAudio.request_stop(); ShowWindow(Editor.Handle, SW_HIDE); };
+            Editor.OnClose = [this]
+            {
+                CloseFit();
+                ShowWindow(Editor.Handle, SW_HIDE);
+            };
             Editor.OnDrop = [this](const auto& path) { Import(path); };
             const auto& track = Performance.Current();
             if (const auto midi = FindSourceMidi(ScoreRoot / "midi", track); !midi.empty())
             {
                 for (const auto& profile : Instrument::All())
-                    if (profile.Name == track.Instrument)
-                        Workshop.Instrument = profile.Id;
+                    if (profile.Name == track.Instrument) Workshop.Instrument = profile.Id;
                 Import(midi);
             }
         }
@@ -445,8 +436,9 @@ namespace FrontEnd
         Editor.Get("message").SetClass("error", error);
     }
 
-    fs::path OverlayWindow::Dialog(bool save)
+    fs::path OverlayWindow::Dialog(FileAction action)
     {
+        const bool save = action == FileAction::SaveScore;
         Performance.Pause();
         RefreshPlayer();
         wchar_t file[32768]{};
@@ -463,8 +455,8 @@ namespace FrontEnd
         dialog.lpstrFile = file;
         dialog.nMaxFile = DWORD(std::size(file));
         dialog.lpstrInitialDir = folder.c_str();
-        dialog.lpstrFilter = save ? L"WarmNote 琴谱\0*.param\0" :
-            L"音乐文件\0*.mid;*.midi;*.wav;*.mp3\0伴奏音频\0*.wav;*.mp3\0MIDI 文件\0*.mid;*.midi\0";
+        dialog.lpstrTitle = save ? L"保存琴谱" : L"导入 MIDI";
+        dialog.lpstrFilter = save ? L"WarmNote 琴谱\0*.param\0" : L"MIDI 文件 (*.mid, *.midi)\0*.mid;*.midi\0";
         dialog.lpstrDefExt = save ? L"param" : L"mid";
         dialog.Flags = OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST | (save ? OFN_OVERWRITEPROMPT : OFN_FILEMUSTEXIST);
         const bool chosen = (save ? GetSaveFileNameW(&dialog) : GetOpenFileNameW(&dialog)) != FALSE;
@@ -473,14 +465,11 @@ namespace FrontEnd
 
     void OverlayWindow::Export()
     {
-        if (AudioJob.valid()) return;
-        auto path = Dialog(true);
-        if (path.empty())
-            return;
+        auto path = Dialog(FileAction::SaveScore);
+        if (path.empty()) return;
         Interpreter::MidiToParamReport report;
         const auto error = Workshop.Export(path, report);
-        if (!error.empty())
-            return ShowMessage(error, true);
+        if (!error.empty()) return ShowMessage(error, true);
         auto it = std::find(Files.begin(), Files.end(), path);
         if (it == Files.end())
         {
@@ -489,8 +478,7 @@ namespace FrontEnd
         }
         Performance.Pause();
         ShowQueue(false);
-        if (!Choose(it - Files.begin()))
-            return ShowMessage("琴谱已保存，播放器加载失败", true);
+        if (!Choose(it - Files.begin())) return ShowMessage("琴谱已保存，播放器加载失败", true);
         ShowMessage(std::format("已加入曲库。共 {} 次按键，{} 条记录。", report.WrittenNoteCount, report.RecordCount));
     }
 }

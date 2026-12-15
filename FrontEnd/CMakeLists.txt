@@ -38,21 +38,23 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     include(../cmake/WarmNoteModules.cmake)
 endif()
 
-add_executable(WarmNoteOverlay WIN32 main.cpp OverlayWindow.cpp StudioView.cpp Desktop.cpp WindowFrame.cpp
+set(warmnote_studio_sources
+    StudioView.cpp
+    FitView.cpp
+    Studio/ArrangementControls.cpp
+    Studio/PianoRoll.cpp
+    Studio/PreviewOutput.cpp)
+add_executable(WarmNoteOverlay WIN32
+    main.cpp OverlayWindow.cpp Desktop.cpp WindowFrame.cpp
+    ${warmnote_studio_sources}
     ../resources/WarmNote.rc)
-# 在本地化 MSVC 的头文件依赖输出未被 Ninja 识别时，入口也必须使用最新的窗口对象大小。
-set_property(SOURCE main.cpp OverlayWindow.cpp StudioView.cpp Desktop.cpp APPEND PROPERTY OBJECT_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/Desktop.h"
-    "${CMAKE_CURRENT_SOURCE_DIR}/OverlayWindow.h"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../BackEnd/Studio.h"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../BackEnd/Instrument/InstrumentProfile.h"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../BackEnd/Converter/ConversionPlan.h"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../BackEnd/Midi/MidiSong.h")
+warmnote_configure_target(WarmNoteOverlay ${warmnote_studio_headers}
+    BackEnd/Player.h FrontEnd/Desktop.h FrontEnd/OverlayWindow.h FrontEnd/WindowFrame.h
+    FrontEnd/Studio/PianoRoll.h FrontEnd/Studio/PreviewOutput.h FrontEnd/Studio/StudioUi.h)
 target_include_directories(WarmNoteOverlay PRIVATE ../resources)
-target_compile_options(WarmNoteOverlay PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:/W4;/permissive-;/utf-8>")
 target_link_options(WarmNoteOverlay PRIVATE "/MANIFESTUAC:level='requireAdministrator' uiAccess='false'")
 target_link_libraries(WarmNoteOverlay PRIVATE warmnote_rml warmnote_music warmnote_playback
-    windowscodecs ole32 shell32 comdlg32 shcore dcomp)
+    windowscodecs ole32 shell32 comdlg32 shcore dcomp winmm)
 
 # 单独改 RML 或样式后，构建目标也会更新资源，不必重新链接程序。
 add_custom_target(WarmNoteResources
