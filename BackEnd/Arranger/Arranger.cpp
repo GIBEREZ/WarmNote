@@ -25,6 +25,7 @@ namespace Arranger
         };
 
         using Strategies::Candidate;
+        using Strategies::WindfeatherDrum;
 
         int Priority(PartRole role)
         {
@@ -33,69 +34,9 @@ namespace Arranger
             return 1;
         }
 
-        // 仅作卷帘分行使用，鼓位没有旋律音高。
-        constexpr int DrumLane(int pad) { return 54 + pad * 5; }
-
-        // F/L 较强的第二次击打会晚约 200～300 ms。先把密集重音改为短击，
-        // 再按鼓类去重，避免同一时刻已有踩镲时重复触发。
-        void ShortenBusyRolls(std::vector<Candidate>& events, std::string_view pads, int bpm)
-        {
-            std::vector<size_t> accents;
-            for (const auto& e : events)
-                if (e.Note.Key == pads[3]) accents.push_back(e.Note.Slot);
-            if (accents.empty()) return;
-            std::ranges::sort(accents);
-            accents.erase(std::unique(accents.begin(), accents.end()), accents.end());
-            for (auto& e : events)
-            {
-                auto& note = e.Note;
-                if (note.Key != pads[3]) continue;
-                const auto it = std::lower_bound(accents.begin(), accents.end(), note.Slot);
-                const auto close = [bpm](size_t gap) { return gap * 60000ULL < 1000ULL * bpm; };
-                if ((it != accents.begin() && close(note.Slot - *(it - 1))) ||
-                    (it + 1 != accents.end() && close(*(it + 1) - note.Slot)))
-                {
-                    note.Key = pads[2];
-                    note.Pitch = DrumLane(2);
-                }
-            }
-        }
-
-        // 先按鼓类去重、取舍，再分手，避免同一鼓点被左右手各打一遍。
-        void AssignDrumHands(ParamPlan& plan, std::string_view pads)
-        {
-            if (pads.size() != 8) return;
-            std::array<std::optional<size_t>, 4> previous{};
-            std::array<bool, 4> lastRight{};
-            size_t slot = 0;
-            int balance = 0;
-            for (auto& note : plan.Notes)
-            {
-                if (note.Slot != slot)
-                {
-                    slot = note.Slot;
-                    balance = 0;
-                }
-                const size_t pad = pads.find(note.Key);
-                const bool repeat = previous[pad] &&
-                    (slot - *previous[pad]) * 60000ULL <= 300ULL * plan.Report.OutputBpm;
-                const bool preferRight = repeat ? !lastRight[pad] : pad >= 2;
-                const bool right = balance == 0 ? preferRight : balance > 0;
-                balance += right ? -1 : 1;
-                previous[pad] = slot;
-                lastRight[pad] = right;
-                if (right)
-                {
-                    note.Key = pads[pad + 4];
-                    note.Pitch = DrumLane(int(pad) + 4);
-                }
-            }
-        }
-
         // 优先减少半音修正，再尽量让整个声部落在同一八度偏移内。
-        int ChooseKey(std::map<std::pair<size_t, int>, Voice>& voices,
-                      const Instrument::InstrumentMapper& mapper, Instrument::Range range,
-                      const MidiToParamOptions& options)
+        int ChooseKey(std::map<std::pair<size_t, int>, Voice>& voices, const Instrument::InstrumentMapper& mapper,
+                      Instrument::Range range, const MidiToParamOptions& options)
         {
             double best = std::numeric_limits<double>::infinity();
             int result = 0;
@@ -115,8 +56,7 @@ namespace Arranger
                             if (!weight) continue;
                             const int target = p + shift + oct * 12;
                             const int distance = std::max({range.Min - target, target - range.Max, 0});
-                            if (distance)
-                                penalty += weight * ((options.FoldOctaves ? 2. : 16.) + distance * .15);
+                            if (distance) penalty += weight * ((options.FoldOctaves ? 2. : 16.) + distance * .15);
                             if (!mapper.HasPitchClass(target))
                                 penalty += weight * (options.Accidentals == Semitone::Strict ? 1e8 : 6.);
                         }
@@ -133,7 +73,8 @@ namespace Arranger
                 {
                     best = cost;
                     result = shift;
-                    for (auto& [key, voice] : voices) voice.Octave = voice.Trial;
+                    for (auto& [key, voice] : voices)
+                        voice.Octave = voice.Trial;
                 }
             }
             return result;
@@ -152,11 +93,21 @@ namespace Arranger
 
         // 单音乐器按乐句选择同名音的八度。局部越界时宁可整体移动一句，
         // 避免相邻的 B、C 因逐音折回，听成反向的大跳。
-        struct LineNote { int Pitch; bool Melody; };
-        void SmoothLine(ParamPlan& plan, const std::vector<LineNote>& original, const Instrument::InstrumentLayout& layout)
+        struct LineNote
+        {
+            int Pitch;
+            bool Melody;
+        };
+        void SmoothLine(ParamPlan& plan, const std::vector<LineNote>& original,
+                        const Instrument::InstrumentLayout& layout)
         {
             if (plan.Notes.empty()) return;
-            struct Step { int Pitch; double Cost; size_t Previous; };
+            struct Step
+            {
+                int Pitch;
+                double Cost;
+                size_t Previous;
+            };
             const auto rows = layout.RowC.size();
             std::vector<Step> path(rows * plan.Notes.size());
             size_t best = 0;
@@ -164,7 +115,8 @@ namespace Arranger
             {
                 const auto& note = plan.Notes[i];
                 best = i * rows;
-                const bool connected = i && note.Part == plan.Notes[i - 1].Part &&
+                const bool connected =
+                    i && note.Part == plan.Notes[i - 1].Part &&
                     (note.Slot - plan.Notes[i - 1].Slot) * 60000ULL <= 1250ULL * plan.Report.OutputBpm;
                 for (size_t j = 0; j < rows; ++j)
                 {
@@ -176,12 +128,12 @@ namespace Arranger
                         const auto prev = (i - 1) * rows + k;
                         const int motion = pitch - path[prev].Pitch;
                         // 保留主旋律的跳进，伴奏接奏时收窄钢琴左右手间的大跳。
-                        int wanted = original[i].Pitch - original[i-1].Pitch;
-                        if (!original[i].Melody && std::abs(wanted) >= 10)
-                            wanted = int(std::remainder(wanted, 12.));
+                        int wanted = original[i].Pitch - original[i - 1].Pitch;
+                        if (!original[i].Melody && std::abs(wanted) >= 10) wanted = int(std::remainder(wanted, 12.));
                         wanted = std::clamp(wanted, -12, 12);
-                        const double cost = path[prev].Cost + (connected ? std::abs(motion - wanted) +
-                            1.5 * std::max(0, std::abs(motion) - 7) : 0.);
+                        const double cost =
+                            path[prev].Cost +
+                            (connected ? std::abs(motion - wanted) + 1.5 * std::max(0, std::abs(motion) - 7) : 0.);
                         if (cost < step.Cost)
                         {
                             step.Cost = cost;
@@ -228,8 +180,7 @@ namespace Arranger
                 report.ShortenedNotes += duration < note.HoldMs;
                 note.HoldMs = duration > plan.TapMs ? duration : 0;
                 slot = note.Slot;
-                note.Tremolo = options.FluteTremolo && limit == 1 && profile.HasAction("Tremolo") &&
-                               note.HoldMs >= 700;
+                note.Tremolo = options.FluteTremolo && limit == 1 && profile.HasAction("Tremolo") && note.HoldMs >= 700;
                 report.TremoloNotes += note.Tremolo;
                 report.HeldNotes += note.HoldMs > 0 && !note.Tremolo;
             }
@@ -242,27 +193,30 @@ namespace Arranger
         {
             std::vector<LineNote> original;
             auto& report = plan.Report;
-            std::ranges::stable_sort(events, [](const Candidate& a, const Candidate& b) {
-                if (a.Note.Slot != b.Note.Slot) return a.Note.Slot < b.Note.Slot;
-                if (a.Note.Pitch != b.Note.Pitch) return a.Note.Pitch < b.Note.Pitch;
-                return a.Note.Part < b.Note.Part;
-            });
-            struct Active { size_t Index; std::pair<int, int> Rank; };
+            std::ranges::stable_sort(events,
+                                     [](const Candidate& a, const Candidate& b)
+                                     {
+                                         if (a.Note.Slot != b.Note.Slot) return a.Note.Slot < b.Note.Slot;
+                                         if (a.Note.Pitch != b.Note.Pitch) return a.Note.Pitch < b.Note.Pitch;
+                                         return a.Note.Part < b.Note.Part;
+                                     });
+            struct Active
+            {
+                size_t Index;
+                std::pair<int, int> Rank;
+            };
             std::vector<Active> active;
             std::vector<size_t> melody;
             if (phraseSlots)
                 for (const auto& item : events)
-                    if (item.Rank.first == Priority(PartRole::Melody))
-                        melody.push_back(item.Note.Slot);
-            const auto elapsed = [&](size_t i, size_t slot) {
-                return (slot - plan.Notes[i].Slot) * 60000ULL / report.OutputBpm;
-            };
+                    if (item.Rank.first == Priority(PartRole::Melody)) melody.push_back(item.Note.Slot);
+            const auto elapsed = [&](size_t i, size_t slot)
+            { return (slot - plan.Notes[i].Slot) * 60000ULL / report.OutputBpm; };
             for (auto begin = events.begin(); begin != events.end();)
             {
                 const size_t slot = begin->Note.Slot;
-                const auto end = std::find_if(begin, events.end(), [slot](const Candidate& item) {
-                    return item.Note.Slot != slot;
-                });
+                const auto end =
+                    std::find_if(begin, events.end(), [slot](const Candidate& item) { return item.Note.Slot != slot; });
                 const int low = begin->Note.Pitch, high = (end - 1)->Note.Pitch;
                 // 主旋律的短休止留给换气，长间奏仍允许伴奏接入。
                 const auto upcoming = std::lower_bound(melody.begin(), melody.end(), slot);
@@ -279,30 +233,27 @@ namespace Arranger
                     {
                         const auto role = it->Role;
                         const bool bass = role == PartRole::Bass;
-                        it->Rank.second = strategy.Score(role, it->Note.Pitch, bass ? high : low,
-                            bass ? low : high, it->Rank.second, it->LengthMs);
+                        it->Rank.second = strategy.Score(role, it->Note.Pitch, bass ? high : low, bass ? low : high,
+                                                         it->Rank.second, it->LengthMs);
                     }
                 }
                 std::stable_sort(begin, end, [](const Candidate& a, const Candidate& b) { return a.Rank > b.Rank; });
 
-                std::erase_if(active, [&](const Active& a) {
-                    return static_cast<uint64_t>(plan.Notes[a.Index].HoldMs) <= elapsed(a.Index, slot);
-                });
+                std::erase_if(active, [&](const Active& a)
+                              { return static_cast<uint64_t>(plan.Notes[a.Index].HoldMs) <= elapsed(a.Index, slot); });
                 for (auto it = begin; it != end; ++it)
                 {
                     const auto& note = it->Note;
-                    auto victim = std::find_if(active.begin(), active.end(), [&](const Active& a) {
-                        return plan.Notes[a.Index].Key == note.Key;
-                    });
+                    auto victim = std::find_if(active.begin(), active.end(),
+                                               [&](const Active& a) { return plan.Notes[a.Index].Key == note.Key; });
                     if (victim == active.end() && int(active.size()) == limit)
-                        victim = std::ranges::min_element(active, {}, [&](const Active& a) {
-                            return std::pair{plan.Notes[a.Index].Slot == slot, a.Rank};
-                        });
+                        victim =
+                            std::ranges::min_element(active, {}, [&](const Active& a)
+                                                     { return std::pair{plan.Notes[a.Index].Slot == slot, a.Rank}; });
                     if (victim != active.end())
                     {
                         auto& old = plan.Notes[victim->Index];
-                        if (old.Slot == slot || victim->Rank.first > it->Rank.first)
-                            continue;
+                        if (old.Slot == slot || victim->Rank.first > it->Rank.first) continue;
                         const int ms = int(elapsed(victim->Index, slot));
                         old.HoldMs = ms > plan.TapMs ? ms : 0;
                         active.erase(victim);
@@ -328,8 +279,7 @@ namespace Arranger
         plan = {};
         // 格式 2 没有共享速度表，用首轨确定输出格速，各音符仍用所属轨道换算。
         const auto& initial = song.TempoFor(0);
-        if (song.Notes.empty() || !initial.IsValid())
-            return "请先导入有音符的 MIDI 或音频";
+        if (song.Notes.empty() || !initial.IsValid()) return "请先导入有音符的 MIDI 文件";
         const auto* profile = Instrument::Find(options.Instrument);
         const bool drum = options.Instrument == MI_WINDFEATHER_DRUM;
         const auto* strategy = Strategies::Find(options.Instrument);
@@ -339,25 +289,23 @@ namespace Arranger
         if (drum && (!options.DrumEnabled || (pads.size() != 4 && pads.size() != 8)))
             return "请先在游戏内切到左右八键的手动模式，再启用手动八键";
         const auto* layout = options.LayoutKeys ? profile->FindLayout(options.LayoutKeys) : profile->DefaultLayout();
-        if (!drum && (!layout || !layout->NominalRange()))
-            return "该乐器不支持所选键数";
+        if (!drum && (!layout || !layout->NominalRange())) return "该乐器不支持所选键数";
         const int limit = options.Polyphony ? options.Polyphony : drum ? 2 : profile->SuggestedPolyphony.value_or(1);
         const int divisions = options.GridDivisionsPerQuarter;
-        if (limit < 1 || limit > (drum ? 4 : int(layout->RowC.size() * layout->Scale.size())) ||
-            divisions < 1 || divisions > 16 || options.SlotsPerRecord < 1 || options.SlotsPerRecord > 64 ||
-            options.RecordsPerSection < 1 || options.ActionDurationMs < 1 ||
-            options.Transpose.value_or(0) < -12 || options.Transpose > 12 ||
-            options.Octave.value_or(0) < -10 || options.Octave > 10)
+        if (limit < 1 || limit > (drum ? 4 : int(layout->RowC.size() * layout->Scale.size())) || divisions < 1 ||
+            divisions > 16 || options.SlotsPerRecord < 1 || options.SlotsPerRecord > 64 ||
+            options.RecordsPerSection < 1 || options.ActionDurationMs < 1 || options.Transpose.value_or(0) < -12 ||
+            options.Transpose > 12 || options.Octave.value_or(0) < -10 || options.Octave > 10)
             return "请检查量化、复音、移调及谱面设置";
 
         const bool preset = drum && options.DrumBpm != 0;
         const auto ppqn = song.TimeDivision.TicksPerQuarterNote;
-        if (preset && (song.TimeDivision.Mode != MidiTimeDivisionMode::PPQN || !ppqn ||
-                       options.DrumBpm < 30 || options.DrumBpm > 300))
+        if (preset && (song.TimeDivision.Mode != MidiTimeDivisionMode::PPQN || !ppqn || options.DrumBpm < 30 ||
+                       options.DrumBpm > 300))
             return "固定鼓速需要按拍计时的 MIDI 和 30 至 300 BPM";
-        const int bpm = preset ? options.DrumBpm * divisions : Quantizer::ResolveBpm(initial, options.OutputBpm, divisions);
-        if (bpm <= 0 || bpm > 60000)
-            return "谱面格速超出可用范围";
+        const int bpm =
+            preset ? options.DrumBpm * divisions : Quantizer::ResolveBpm(initial, options.OutputBpm, divisions);
+        if (bpm <= 0 || bpm > 60000) return "谱面格速超出可用范围";
         const Quantizer grid(bpm);
         constexpr uint64_t MaxSlots = 1000000;
         constexpr uint64_t MaxUs = uint64_t(std::numeric_limits<int>::max()) * 1000;
@@ -383,12 +331,13 @@ namespace Arranger
             const auto it = voices.find(key);
             if (it == voices.end()) continue;
             if (note.Pitch > 127 || note.Channel > 15 || note.EndTick < note.StartTick ||
-                (!song.TrackTempos.empty() && key.first >= song.TrackTempos.size()) || !song.TempoFor(key.first).IsValid())
+                (!song.TrackTempos.empty() && key.first >= song.TrackTempos.size()) ||
+                !song.TempoFor(key.first).IsValid())
                 return "MIDI 音符或速度表无效";
             ++it->second.Histogram[note.Pitch];
             selected.emplace_back(&note, &it->second);
         }
-        if (selected.empty()) return drum ? "请导入并勾选鼓轨或音频节奏声部" : "请至少选择一个有音符的声部";
+        if (selected.empty()) return drum ? "请导入并勾选 MIDI 第 10 通道的鼓轨" : "请至少选择一个有音符的声部";
 
         const Instrument::InstrumentLayout empty{};
         const Instrument::InstrumentMapper mapper(layout ? *layout : empty);
@@ -408,7 +357,8 @@ namespace Arranger
             strategy->DetectChange(samples, report);
         }
         const int slotMs = 60000 / bpm;
-        plan.TapMs = std::min(strategy->Tap(options.ActionDurationMs), slotMs - std::min(slotMs / 3, profile->ReleaseGapMs));
+        plan.TapMs =
+            std::min(strategy->Tap(options.ActionDurationMs), slotMs - std::min(slotMs / 3, profile->ReleaseGapMs));
         const bool sustain = options.Sustain && profile->HasAction("Hold");
         std::vector<Candidate> events;
         events.reserve(selected.size());
@@ -416,25 +366,28 @@ namespace Arranger
         {
             const auto& tempo = song.TempoFor(note->TrackIndex);
             const auto start = tempo.TickToMicroseconds(note->StartTick);
-            const auto slot = preset ? std::round(double(note->StartTick) * divisions / ppqn) : double(grid.SlotIndex(start));
+            const auto slot =
+                preset ? std::round(double(note->StartTick) * divisions / ppqn) : double(grid.SlotIndex(start));
             if (slot >= MaxSlots) return "音符时间超出谱面范围";
             if (drum)
             {
-                const int pad = Strategies::WindfeatherDrum::Pad(note->Pitch);
+                const int pad = WindfeatherDrum::Pad(note->Pitch);
                 if (pad < 0) continue;
-                events.push_back({{size_t(slot), pads[pad], DrumLane(pad), 0, voice->Choice.Index},
-                                  {pad < 2 ? 2 : 1, note->Velocity}, false, false});
+                events.push_back({{size_t(slot), pads[pad], WindfeatherDrum::Lane(pad), 0, voice->Choice.Index, false,
+                                   size_t(note - song.Notes.data())},
+                                  {pad < 2 ? 2 : 1, note->Velocity},
+                                  false,
+                                  false});
                 continue;
             }
             report.MelodyCount += voice->Choice.Role == PartRole::Melody;
-            const int shift = report.FinalTranspose && start/1000 >= report.ChangeMs ?
-                *report.FinalTranspose : report.Transpose;
+            const int shift =
+                report.FinalTranspose && start / 1000 >= report.ChangeMs ? *report.FinalTranspose : report.Transpose;
             const int target = note->Pitch + shift + 12 * voice->Octave;
             int pitch = target;
             if (!mapper.HasPitchClass(target))
             {
-                if (options.Accidentals == Semitone::Strict)
-                    return "严格模式下仍有半音无法演奏，请调整移调或半音策略";
+                if (options.Accidentals == Semitone::Strict) return "严格模式下仍有半音无法演奏，请调整移调或半音策略";
                 if (options.Accidentals == Semitone::Drop) continue;
                 pitch = Approximate(target, *voice, options.Accidentals);
             }
@@ -444,37 +397,43 @@ namespace Arranger
             const int unfolded = pitch;
             if (options.FoldOctaves)
             {
-                while (pitch < range.Min) pitch += 12;
-                while (pitch > range.Max) pitch -= 12;
+                while (pitch < range.Min)
+                    pitch += 12;
+                while (pitch > range.Max)
+                    pitch -= 12;
             }
             const auto key = mapper.Key(pitch);
             if (!key) continue;
 
             // 弓弦和管乐按实际抬键收音，钢琴的延音踏板不应让这些声部一直占键。
             const bool release = strategy->FollowKeyRelease && note->KeyReleaseTick > note->StartTick &&
-                                  note->KeyReleaseTick < note->EndTick;
+                                 note->KeyReleaseTick < note->EndTick;
             const auto end = tempo.TickToMicroseconds(release ? note->KeyReleaseTick : note->EndTick);
-            if (end < start || end > MaxUs)
-                return "音符时间超出谱面范围";
+            if (end < start || end > MaxUs) return "音符时间超出谱面范围";
             const int ms = int((end - start + 500) / 1000);
             const int hold = sustain && ms > plan.TapMs ? ms : 0;
             const auto rank = std::pair{Priority(voice->Choice.Role), int(note->Velocity)};
-            events.push_back({{size_t(slot), key, pitch, hold, voice->Choice.Index},
-                              rank, pitch - unfolded + 12 * voice->Octave != 0, adjusted,
-                              unfolded - 12 * voice->Octave, ms, voice->Choice.Role});
+            events.push_back(
+                {{size_t(slot), key, pitch, hold, voice->Choice.Index, false, size_t(note - song.Notes.data())},
+                 rank,
+                 pitch - unfolded + 12 * voice->Octave != 0,
+                 adjusted,
+                 unfolded - 12 * voice->Octave,
+                 ms,
+                 voice->Choice.Role});
         }
         const bool solo = limit == 1 && strategy->RestBeats > 0;
         const auto mapped = events.size();
         strategy->Prepare(events, options, bpm, limit);
-        if (drum) ShortenBusyRolls(events, pads, bpm);
+        if (drum) WindfeatherDrum::ShortenBusyRolls(events, pads, bpm);
         Reduce(events, limit, plan, solo && options.FoldOctaves && !options.Octave ? layout : nullptr,
                solo ? strategy->RestBeats * divisions : 0, drum, *strategy);
-        if (drum) AssignDrumHands(plan, pads);
+        if (drum) WindfeatherDrum::AssignHands(plan, pads);
         report.ReducedNotes = mapped - plan.Notes.size();
         strategy->Finalize(plan, options);
         Articulate(plan, *profile, limit, options);
-        if (plan.Notes.empty()) return drum ? "鼓轨中没有可映射的打击乐音符" :
-                                              "没有可演奏的音符，请调整移调、半音或音域设置";
+        if (plan.Notes.empty())
+            return drum ? "鼓轨中没有可映射的打击乐音符" : "没有可演奏的音符，请调整移调、半音或音域设置";
 
         // 播放器按完整记录计时。保留前奏和尾部休止，并为最后一个长按留足时间。
         size_t slots = size_t(grid.SlotCount(song.DurationMicroseconds));
@@ -485,7 +444,8 @@ namespace Arranger
             slots = size_t(beats);
         }
         for (const auto& note : plan.Notes)
-            slots = std::max(slots, note.Slot + size_t(grid.SlotCount((note.HoldMs ? note.HoldMs : plan.TapMs) * 1000ULL)));
+            slots =
+                std::max(slots, note.Slot + size_t(grid.SlotCount((note.HoldMs ? note.HoldMs : plan.TapMs) * 1000ULL)));
         report.RecordCount = (slots + options.SlotsPerRecord - 1) / options.SlotsPerRecord;
         report.SectionCount = (report.RecordCount + options.RecordsPerSection - 1) / options.RecordsPerSection;
         plan.SlotCount = report.RecordCount * options.SlotsPerRecord;

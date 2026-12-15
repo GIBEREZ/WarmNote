@@ -3,12 +3,17 @@
 
 #include <array>
 #include <cmath>
+#include <string_view>
 #include <utility>
 
 namespace Arranger::Strategies
 {
     using Interpreter::PartRole;
-    struct PitchSample { uint64_t TimeUs; int Pitch; };
+    struct PitchSample
+    {
+        uint64_t TimeUs;
+        int Pitch;
+    };
     struct Candidate
     {
         Interpreter::ArrangedNote Note;
@@ -26,7 +31,9 @@ namespace Arranger::Strategies
         int RestBeats; // 单声部时保留的乐句内休止
         bool FollowKeyRelease;
         explicit constexpr Strategy(int id, int beats = 0, bool release = false)
-            : Id(id), RestBeats(beats), FollowKeyRelease(release) {}
+            : Id(id), RestBeats(beats), FollowKeyRelease(release)
+        {
+        }
         virtual ~Strategy() = default;
         virtual int Score(PartRole, int pitch, int low, int high, int velocity, int ms) const
         {
@@ -47,9 +54,10 @@ namespace Arranger::Strategies
         int Score(PartRole role, int p, int lo, int hi, int v, int ms) const override
         {
             // 保留低音线，在伴奏和弦中优先保留根音一侧。
-            return Strategy::Score(role,p,lo,hi,v,ms) + (role == PartRole::Accompaniment && p == lo ? 140 : 0);
+            return Strategy::Score(role, p, lo, hi, v, ms) + (role == PartRole::Accompaniment && p == lo ? 140 : 0);
         }
-        void Prepare(std::vector<Candidate>&, const Interpreter::MidiToParamOptions&, int bpm, int limit) const override;
+        void Prepare(std::vector<Candidate>&, const Interpreter::MidiToParamOptions&, int bpm,
+                     int limit) const override;
         void Finalize(Interpreter::ParamPlan&, const Interpreter::MidiToParamOptions&) const override;
     };
 
@@ -59,8 +67,10 @@ namespace Arranger::Strategies
         int Score(PartRole role, int p, int lo, int hi, int v, int ms) const override
         {
             // 和弦优先保留低音与五度，避免高把位密集叠音。
-            return Strategy::Score(role,p,lo,hi,v,ms) +
-                (role != PartRole::Accompaniment ? 0 : p == lo ? 500 : (p-lo)%12 == 7 ? 460 : 0);
+            return Strategy::Score(role, p, lo, hi, v, ms) + (role != PartRole::Accompaniment ? 0
+                                                              : p == lo                       ? 500
+                                                              : (p - lo) % 12 == 7            ? 460
+                                                                                              : 0);
         }
     };
 
@@ -79,7 +89,7 @@ namespace Arranger::Strategies
         Violin() : Strategy(MI_VIOLIN, 2, true) {}
         int Score(PartRole role, int p, int lo, int hi, int v, int ms) const override
         {
-            return Strategy::Score(role,p,lo,hi,v,ms) + std::min(ms / 12, 100);
+            return Strategy::Score(role, p, lo, hi, v, ms) + std::min(ms / 12, 100);
         }
     };
     struct Flute final : Strategy
@@ -91,7 +101,7 @@ namespace Arranger::Strategies
         Lyre() : Strategy(MI_LYRE) {}
         int Score(PartRole role, int p, int lo, int hi, int v, int ms) const override
         {
-            return Strategy::Score(role,p,lo,hi,v,ms) + (role == PartRole::Accompaniment && p == lo ? 100 : 0);
+            return Strategy::Score(role, p, lo, hi, v, ms) + (role == PartRole::Accompaniment && p == lo ? 100 : 0);
         }
     };
     struct Suona final : Strategy
@@ -108,7 +118,7 @@ namespace Arranger::Strategies
         const char* Unavailable() const override { return "魂埙的 PC 音阶键位待核实，暂不能生成琴谱"; }
         int Score(PartRole, int p, int, int, int v, int ms) const override
         {
-            return v + std::min(ms / 5, 180) - std::abs(p-60);
+            return v + std::min(ms / 5, 180) - std::abs(p - 60);
         }
     };
     struct Harmonica final : Strategy
@@ -116,23 +126,17 @@ namespace Arranger::Strategies
         Harmonica() : Strategy(MI_HARMONICA, 2, true) {}
         int Score(PartRole role, int p, int lo, int hi, int v, int ms) const override
         {
-            return Strategy::Score(role,p,lo,hi,v,ms) + (ms >= 140 ? 80 : 0);
+            return Strategy::Score(role, p, lo, hi, v, ms) + (ms >= 140 ? 80 : 0);
         }
     };
     struct WindfeatherDrum final : Strategy
     {
         WindfeatherDrum() : Strategy(MI_WINDFEATHER_DRUM) {}
-        static int Pad(int pitch)
-        {
-            switch (pitch)
-            {
-            case 35: case 36: return 0;
-            case 37: case 38: case 39: case 40: case 41: case 43: case 45: return 1;
-            case 42: case 44: case 46: case 47: case 48: case 50: case 51: case 53: case 59: return 2;
-            case 49: case 52: case 55: case 57: return 3;
-            default: return -1;
-            }
-        }
+        // 鼓位只在卷帘中分行，没有旋律音高。
+        static constexpr int Lane(int pad) { return 54 + pad * 5; }
+        static int Pad(int pitch);
+        static void ShortenBusyRolls(std::vector<Candidate>& events, std::string_view pads, int bpm);
+        static void AssignHands(Interpreter::ParamPlan& plan, std::string_view pads);
     };
     struct Tambourine final : Strategy
     {
@@ -153,7 +157,8 @@ namespace Arranger::Strategies
         static const Harmonica harmonica;
         static const WindfeatherDrum drum;
         static const Tambourine tambourine;
-        static const Strategy* const all[]{&harp,&guitar,&pipa,&violin,&flute,&lyre,&suona,&xun,&harmonica,&drum,&tambourine};
+        static const Strategy* const all[]{&harp,  &guitar, &pipa,      &violin, &flute,     &lyre,
+                                           &suona, &xun,    &harmonica, &drum,   &tambourine};
         for (const auto* item : all)
             if (item->Id == id) return item;
         return nullptr;

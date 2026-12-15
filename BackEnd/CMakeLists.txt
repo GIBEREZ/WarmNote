@@ -39,7 +39,8 @@ add_library(warmnote_midi STATIC
 
 add_library(warmnote_music STATIC
     Studio.cpp Audio/AudioImporter.cpp Audio/Transcriber.cpp
-    Arranger/Quantizer.cpp Arranger/Arranger.cpp Arranger/Harp.cpp Instrument/InstrumentMapper.cpp
+    Arranger/Quantizer.cpp Arranger/Arranger.cpp Arranger/Harp.cpp Arranger/WindfeatherDrum.cpp
+    Instrument/InstrumentMapper.cpp
     Converter/MidiToParamConverter.cpp Converter/ParamWriter.cpp)
 target_link_libraries(warmnote_music PUBLIC warmnote_midi warmnote_instruments PRIVATE warmnote_playback
     mfplat mfreadwrite mfuuid ole32)
@@ -53,13 +54,13 @@ foreach(target warmnote_instruments warmnote_playback warmnote_midi warmnote_mus
 endforeach()
 
 # 本地化的 MSVC 输出可能让 Ninja 漏掉部分头文件依赖。
-set_property(SOURCE Studio.cpp Arranger/Arranger.cpp Arranger/Harp.cpp
+set_property(SOURCE Studio.cpp Arranger/Arranger.cpp Arranger/Harp.cpp Arranger/WindfeatherDrum.cpp
     Converter/MidiToParamConverter.cpp Converter/ParamWriter.cpp APPEND PROPERTY OBJECT_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/Studio.h" "${CMAKE_CURRENT_SOURCE_DIR}/Converter/ConversionPlan.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/Arranger/Quantizer.h" "${CMAKE_CURRENT_SOURCE_DIR}/Arranger/InstrumentStrategies.h")
 set_property(SOURCE Audio/AudioImporter.cpp Audio/Transcriber.cpp Studio.cpp APPEND PROPERTY OBJECT_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/Audio/AudioImporter.h")
 set_property(SOURCE Instrument/InstrumentRegistry.cpp Instrument/InstrumentMapper.cpp
-    Core.cpp Control.cpp Score.cpp Player.cpp Studio.cpp Arranger/Arranger.cpp Arranger/Harp.cpp
+    Core.cpp Control.cpp Score.cpp Player.cpp Studio.cpp Arranger/Arranger.cpp Arranger/Harp.cpp Arranger/WindfeatherDrum.cpp
     Converter/MidiToParamConverter.cpp Converter/ParamWriter.cpp ${WARMNOTE_ACTION_LAYER_SOURCES}
     APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Instrument/InstrumentProfile.h")
