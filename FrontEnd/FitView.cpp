@@ -12,6 +12,9 @@ namespace FrontEnd
 {
     namespace
     {
+        // 暂停开放全曲试听。按钮刷新和动作分发共用此开关。
+        constexpr bool FullSongPreviewEnabled = false;
+
         std::string Percent(double x)
         {
             return std::to_string(std::lround(x * 100)) + "%";
@@ -49,14 +52,13 @@ namespace FrontEnd
             const auto& report = row.Plan.Report;
             auto status = std::format("{} · {}/{} 音", row.Drum ? "鼓点" : "成谱", report.WrittenNoteCount,
                                       report.SelectedNoteCount);
-            if (!row.Rendered) return status + " · 缺少所需采样，无法试听";
-            if (row.Drum) return status + " · 试听按手动八键模拟";
+            if (row.Drum) return status + " · 手动八键";
 
             status += std::format(" · 移调 {:+}", report.Transpose);
             if (report.FinalTranspose) status += std::format(" / {:+}", *report.FinalTranspose);
             if (!row.Optimized) return status + " · 伴奏与和声 " + Percent(row.Texture);
 
-            // 把试听采用的调整直接列出来，用户无需展开高级设置逐项查找。
+            // 列出自动编曲采用的调整。
             const auto& settings = row.Settings;
             if (settings.Accidentals != Interpreter::Semitone::Smart)
                 status += std::format(" · 半音{}", Semitones[size_t(settings.Accidentals)]);
@@ -80,8 +82,8 @@ namespace FrontEnd
         Editor.Get("fit-head").SetInnerRML("");
         Editor.Get("fit-toggle").SetClass("hidden", true);
         Editor.Text("fit-context", ShowTimbres
-                                       ? "正在分析本地乐器采样，可随时关闭。"
-                                       : "正在逐件编曲和模拟演奏。可先选择要查看的量化精度，全部完成后一起显示。");
+                                       ? "正在整理乐器信息…"
+                                       : "正在评估各档量化精度，完成后一起显示。");
         UpdateFitSelection();
         if (!FitJob.valid())
             StartFit();
@@ -117,7 +119,7 @@ namespace FrontEnd
     {
         DisplayedFitProgress = FitProgress.load();
         Editor.Text("fit-result",
-                    std::format("{}  ·  已完成 {} / {} 件乐器", Workshop.Source.empty() ? "读取音色库" : "评估全部量化",
+                    std::format("{}  ·  已完成 {} / {} 件乐器", Workshop.Source.empty() ? "乐器信息" : "评估全部量化",
                                 DisplayedFitProgress, Instrument::All().size()));
     }
 
@@ -169,7 +171,7 @@ namespace FrontEnd
             }
             catch (const std::exception&)
             {
-                message = "试听失败，请检查采样文件";
+                message = "试听失败";
             }
             if (FitOpen)
             {
@@ -225,7 +227,7 @@ namespace FrontEnd
             UpdatePreview();
             if (needPads) ShowMessage("请先在游戏中切到手动八键，确认后在下方启用鼓位");
         }
-        else if (action == "listen" && row.Rendered)
+        else if (FullSongPreviewEnabled && action == "listen" && row.Rendered)
         {
             if (ListenJob.valid())
                 CancelListen.request_stop();
@@ -258,13 +260,12 @@ namespace FrontEnd
         Editor.Get("fit-head")
             .SetInnerRML(
                 ShowTimbres
-                    ? "<span class='fit-name'>乐器</span><span>采样数</span><span>起音</span><span>有效时长</span>"
+                    ? "<span class='fit-name'>乐器</span><span>建议复音</span><span>起音</span><span>有效时长</span>"
                       "<span>尾音能量</span><span>亮度指数</span><span>循环音数</span><span "
                       "class='fit-method'>键位</span>"
                     : "<span class='fit-name'>乐器</span><span>适配分</span><span>保留率</span><span>旋律走向</span>"
                       "<span>节奏</span><span>清晰度</span><span>发音覆盖</span><span "
                       "class='fit-method'>评估方式</span>");
-        size_t total = 0;
         std::string rows;
         const auto chosen = comparison.Recommendation;
         for (size_t i = 0; i < comparison.Rows.size(); ++i)
@@ -277,11 +278,9 @@ namespace FrontEnd
             const auto method = !ok        ? (!Instrument::Find(row.Id)->DefaultLayout() && !row.Drum ? "键位待核实"
                                               : row.Drum                                              ? "无可用鼓轨"
                                                                                                       : "未成谱")
-                                : row.Drum ? (row.Rendered ? "节奏 · 采样" : "节奏 · 规则")
-                                : comparison.AcousticRanking ? "规则 + 采样"
-                                : row.Rendered               ? "规则 · 可试听"
-                                                             : "仅规则";
-            total += row.Samples;
+                                : row.Drum ? "节奏评估"
+                                : comparison.AcousticRanking ? "综合评估"
+                                                             : "规则评估";
             if (ShowTimbres)
             {
                 const auto* profile = Instrument::Find(row.Id);
@@ -294,7 +293,9 @@ namespace FrontEnd
                     std::format("<button id='fit-row-{}' class='fit-row'><span class='fit-name'>{}</span>"
                                 "<span class='fit-score'>{}</span><span>{}</span><span>{}</span><span>{}</span>"
                                 "<span>{}</span><span>{}</span><span class='fit-method'>{}</span></button>",
-                                i, profile->Name, row.Samples, row.Samples ? std::format("{} ms", row.AttackMs) : "—",
+                                i, profile->Name,
+                                profile->SuggestedPolyphony ? std::to_string(*profile->SuggestedPolyphony) : "—",
+                                row.Samples ? std::format("{} ms", row.AttackMs) : "—",
                                 row.Samples ? std::format("{:.2f} s", row.AudibleMs / 1000.) : "—",
                                 row.Samples ? Percent(row.TailShare) : "—",
                                 row.Samples ? std::format("{:.1f}", 100 * row.Brightness) : "—",
@@ -313,9 +314,8 @@ namespace FrontEnd
         Editor.Get("fit-rows").SetInnerRML(rows);
         if (ShowTimbres)
         {
-            Editor.Text("fit-result", std::format("音色特征  ·  {} 个本地采样", total));
-            Editor.Text("fit-context",
-                        "各音色取中位数，尾音按 250 ms 后的能量计算。循环音可持键延长，有效时长仅表示采样本身。");
+            Editor.Text("fit-result", "音色特征");
+            Editor.Text("fit-context", "建议复音是编曲时默认同时按下的键数上限。暂无数据的项目显示为 —。");
             return UpdateFitSelection();
         }
         std::string title =
@@ -324,10 +324,9 @@ namespace FrontEnd
             title += comparison.Rows.front().Timing < .65 && FitGrid < GridSizes.back() ? " · 可试更细量化"
                                                                                         : " · 可调整声部或移调";
         Editor.Text("fit-result", title);
-        const auto mode = comparison.AcousticRanking ? "规则与全曲采样混音" : "仅规则";
-        Editor.Text("fit-context", std::format("{} · 工坊 1/{} · {} · {} 个采样 · {} · 风翎鼓单独评分",
+        Editor.Text("fit-context", std::format("{} · 工坊 1/{} · {} · 风翎鼓单独评分",
                                                ManualArrangement ? "手动编曲" : "自动编曲", Workshop.Grid * 4,
-                                               comparison.Inferred ? "高音线估算" : "选定主旋律", total, mode));
+                                               comparison.Inferred ? "高音线估算" : "选定主旋律"));
         UpdateFitSelection();
     }
 
@@ -369,22 +368,22 @@ namespace FrontEnd
             Editor.Get("fit-row-" + std::to_string(i)).SetClass("selected", i == FitIndex);
         const auto& row = rows.at(FitIndex);
         Enable(Editor.Get("fit-apply"), row.Score >= 0);
-        Enable(Editor.Get("fit-listen"), row.Rendered && (!busy || !CancelListen.stop_requested()));
+        Enable(Editor.Get("fit-listen"),
+               FullSongPreviewEnabled && row.Rendered && (!busy || !CancelListen.stop_requested()));
         const auto name = Instrument::Name(row.Id);
-        Editor.Text(
-            "fit-detail",
-            !row.Samples ? "未找到本地音色，请检查 instruments/samples/index.json 和 WAV 目录"
-            : !ShowTimbres && row.Score >= 0
-                ? std::format("{}   ·   {}", name, Explain(row, FitGrid < GridSizes.back()))
-                : std::format(
-                      "{}   ·   {} 个采样   ·   起音 {} ms   ·   有效时长 {:.2f} s   ·   尾音能量 {}   ·   {} 个循环音",
-                      name, row.Samples, row.AttackMs, row.AudibleMs / 1000., Percent(row.TailShare), row.Loops));
+        std::string detail(name);
+        if (!ShowTimbres && row.Score >= 0)
+            detail += "   ·   " + Explain(row, FitGrid < GridSizes.back());
+        else if (ShowTimbres && row.Samples)
+            detail += std::format("   ·   起音 {} ms   ·   有效时长 {:.2f} s   ·   尾音能量 {}",
+                                  row.AttackMs, row.AudibleMs / 1000., Percent(row.TailShare));
+        Editor.Text("fit-detail", detail);
         std::string status = row.Unavailable;
         if (Workshop.Source.empty())
-            status = "导入 MIDI 后可以试听全曲";
+            status = "导入 MIDI 后可比较乐器适配度";
         else if (busy)
             status = CancelListen.stop_requested() ? "正在停止试听"
-                                                   : std::format("正在试听 {}  ·  本机采样模拟，未连接游戏", name);
+                                                   : std::format("正在试听 {}", name);
         else if (row.Score >= 0)
             status = PlanSummary(row);
         Editor.Text("fit-status", status);

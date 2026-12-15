@@ -195,13 +195,16 @@ scrollbarvertical sliderbar:hover, scrollbarvertical sliderbar:active { backgrou
 #fit-head { color: #797399; font-size: 12dp; }
 button.fit-row { background-color: #f0effa; }
 button.fit-row.suggested { background-color: #daf2ee; color: #206960; }
-button.fit-row:hover, #studio-compare:hover, #fit-listen:hover { background-color: #ded9fa; }
+button.fit-row:hover, #studio-compare:hover { background-color: #ded9fa; }
 button.fit-row.selected { background-color: #6859b7; color: white; }
 #fit-detail { top: 535dp; color: #4e477a; font-size: 13dp; }
 #fit-status { top: 586dp; right: 275dp; font-size: 12dp; color: #70688e; }
 #fit-listen, #fit-apply {
     position: absolute; top: 578dp; right: 151dp; width: 115dp; height: 40dp; line-height: 40dp;
     background-color: #ebe7ff; color: #594aa5; font-size: 14dp; border-radius: 12dp;
+}
+#fit-listen:disabled, #fit-listen.unavailable {
+    background-color: #ebeaf0; color: #8b8999; opacity: 1; cursor: arrow; pointer-events: none; transition: none;
 }
 #fit-apply { right: 24dp; background-color: #6758bb; color: white; }
 #fit-apply:hover { background-color: #796bd0; }
