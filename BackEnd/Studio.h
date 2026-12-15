@@ -39,12 +39,13 @@ namespace BackEnd
         Interpreter::MidiToParamOptions Settings;
 
         std::string Import(const std::filesystem::path& path, std::stop_token stop = {});
+        void SelectInstrument(int id);
         [[nodiscard]] std::string Analyze(Interpreter::ParamPlan& plan) const;
         std::string Export(const std::filesystem::path& path, Interpreter::MidiToParamReport& report) const;
         int Bpm() const;
         int DurationMs() const;
         [[nodiscard]] std::vector<PreviewNote> Preview(bool original = false) const;
-    private:
-        [[nodiscard]] Interpreter::MidiToParamOptions Options() const;
+        // 将界面声部选择与通用参数合成一次编曲的输入。
+        [[nodiscard]] Interpreter::MidiToParamOptions Options(Interpreter::MidiToParamOptions settings, int grid) const;
     };
 }

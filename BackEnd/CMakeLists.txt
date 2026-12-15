@@ -1,5 +1,6 @@
 # 根工程与 FrontEnd 单独构建时使用相同的动作层、谱面解析和计时实现。
-include("${CMAKE_CURRENT_SOURCE_DIR}/../cmake/WarmNoteAddActionLayer.cmake")
+include(../cmake/WarmNoteBuild.cmake)
+include(../cmake/WarmNoteAddActionLayer.cmake)
 option(WARMNOTE_ENABLE_LOGGING "Enable WarmNote stderr logging" ON)
 set(WARMNOTE_ACTION_LAYER_SOURCES)
 set(WARMNOTE_ACTION_LAYER_TYPES)
@@ -37,30 +38,32 @@ add_library(warmnote_midi STATIC
     Midi/MidiBytes.cpp Midi/MidiFileReader.cpp Midi/MidiFileWriter.cpp
     Midi/MidiTempoMap.cpp Midi/MidiInterpreter.cpp)
 
+set(warmnote_fit_sources
+    Arranger/InstrumentFit.cpp Arranger/FitScoring.cpp Arranger/AutoArrangement.cpp)
 add_library(warmnote_music STATIC
-    Studio.cpp Audio/AudioImporter.cpp Audio/Transcriber.cpp
+    Studio.cpp Instrument/InstrumentMapper.cpp
+    Audio/AudioImporter.cpp Audio/Transcriber.cpp
+    Audio/SampleBank.cpp Audio/SampleMixer.cpp
     Arranger/Quantizer.cpp Arranger/Arranger.cpp Arranger/Harp.cpp Arranger/WindfeatherDrum.cpp
-    Instrument/InstrumentMapper.cpp
+    ${warmnote_fit_sources}
     Converter/MidiToParamConverter.cpp Converter/ParamWriter.cpp)
 target_link_libraries(warmnote_music PUBLIC warmnote_midi warmnote_instruments PRIVATE warmnote_playback
-    mfplat mfreadwrite mfuuid ole32)
+    mfplat mfreadwrite mfuuid ole32 windowsapp)
 
 foreach(target warmnote_instruments warmnote_playback warmnote_midi warmnote_music)
     target_include_directories(${target} PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
     target_compile_features(${target} PUBLIC cxx_std_20)
     target_compile_definitions(${target} PUBLIC UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN
         WARMNOTE_ENABLE_LOGGING=$<BOOL:${WARMNOTE_ENABLE_LOGGING}>)
-    target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8)
 endforeach()
 
-# 本地化的 MSVC 输出可能让 Ninja 漏掉部分头文件依赖。
-set_property(SOURCE Studio.cpp Arranger/Arranger.cpp Arranger/Harp.cpp Arranger/WindfeatherDrum.cpp
-    Converter/MidiToParamConverter.cpp Converter/ParamWriter.cpp APPEND PROPERTY OBJECT_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/Studio.h" "${CMAKE_CURRENT_SOURCE_DIR}/Converter/ConversionPlan.h"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Arranger/Quantizer.h" "${CMAKE_CURRENT_SOURCE_DIR}/Arranger/InstrumentStrategies.h")
-set_property(SOURCE Audio/AudioImporter.cpp Audio/Transcriber.cpp Studio.cpp APPEND PROPERTY OBJECT_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/Audio/AudioImporter.h")
-set_property(SOURCE Instrument/InstrumentRegistry.cpp Instrument/InstrumentMapper.cpp
-    Core.cpp Control.cpp Score.cpp Player.cpp Studio.cpp Arranger/Arranger.cpp Arranger/Harp.cpp Arranger/WindfeatherDrum.cpp
-    Converter/MidiToParamConverter.cpp Converter/ParamWriter.cpp ${WARMNOTE_ACTION_LAYER_SOURCES}
-    APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Instrument/InstrumentProfile.h")
+warmnote_configure_target(warmnote_instruments ${warmnote_profile_headers})
+warmnote_configure_target(warmnote_midi
+    BackEnd/Midi/MidiFile.h BackEnd/Midi/MidiSong.h BackEnd/Midi/MidiTempoMap.h)
+warmnote_configure_target(warmnote_playback ${warmnote_profile_headers}
+    BackEnd/Player.h BackEnd/Core.h BackEnd/Control.h BackEnd/Score.h
+    BackEnd/ActionLayer/KeyCodeInputLayer.h BackEnd/ActionLayer/SpecialKeyLayer.h
+    BackEnd/ActionLayer/TremoloLayer.h)
+warmnote_configure_target(warmnote_music BackEnd/Audio/AudioImporter.h ${warmnote_studio_headers}
+    BackEnd/Arranger/Arranger.h BackEnd/Arranger/InstrumentStrategies.h
+    BackEnd/Arranger/Quantizer.h BackEnd/Arranger/FitScoring.h BackEnd/Arranger/AutoArrangement.h)
