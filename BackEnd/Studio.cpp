@@ -1,5 +1,4 @@
 #include "Studio.h"
-#include "Audio/AudioImporter.h"
 #include "Arranger/Arranger.h"
 #include "Arranger/Quantizer.h"
 #include "Converter/MidiToParamConverter.h"
@@ -17,27 +16,23 @@
 
 namespace BackEnd
 {
-    std::string Studio::Import(const std::filesystem::path& path, std::stop_token stop)
+    std::string Studio::Import(const std::filesystem::path& path)
     {
+        const auto ext = path.extension().wstring();
+        if (_wcsicmp(ext.c_str(), L".mid") && _wcsicmp(ext.c_str(), L".midi")) return "仅支持 MIDI 文件（.mid、.midi）";
+
         Interpreter::MidiFileReader reader;
         Interpreter::MidiFile file;
         Interpreter::MidiFileInterpreter interpreter;
         Interpreter::MidiSong song;
-        const auto ext = path.extension().wstring();
-        const bool audio = !_wcsicmp(ext.c_str(), L".wav") || !_wcsicmp(ext.c_str(), L".mp3");
-        if (audio)
-        {
-            if (auto error = Audio::Import(path, song, stop); !error.empty()) return error;
-        }
-        else if (reader.Load(path, file, {.RecoverLastTrack = true}) != 0)
+        if (reader.Load(path, file, {.RecoverLastTrack = true}) != 0)
         {
             const auto& error = reader.GetLastError();
             return (error.TrackIndex ? "第 " + std::to_string(*error.TrackIndex + 1) + " 轨 · " : "") + error.Message;
         }
         else if (interpreter.Interpret(file, song) != 0)
             return interpreter.GetLastError().Message;
-        if (song.Notes.empty())
-            return "文件中没有可制谱的音符";
+        if (song.Notes.empty()) return "文件中没有可制谱的音符";
         // 一个音轨可以包含多个通道，速度轨等无音符轨只参与时间计算。
         std::map<std::pair<size_t, int>, std::vector<size_t>> groups;
         for (size_t i = 0; i < song.Notes.size(); ++i)
@@ -47,21 +42,21 @@ namespace BackEnd
         {
             using Interpreter::PartRole;
             auto name = song.TrackNames[key.first];
-            std::ranges::transform(name, name.begin(), [](unsigned char c) {
-                return c < 128 ? char(std::tolower(c)) : char(c);
-            });
-            const bool melody = (audio && key.second == 0) || name == "melody" || name == "lead" || name == "vocal" ||
-                                name == "vocals" || name == "主旋律" || name == "人声";
+            std::ranges::transform(name, name.begin(),
+                                   [](unsigned char c) { return c < 128 ? char(std::tolower(c)) : char(c); });
+            const bool melody = name == "melody" || name == "lead" || name == "vocal" || name == "vocals" ||
+                                name == "主旋律" || name == "人声";
             const bool bass = name == "bass" || name == "低音" || name == "贝斯";
             parts.push_back({key.first, key.second, std::move(notes), key.second != 9,
-                             melody ? PartRole::Melody : bass ? PartRole::Bass : PartRole::Accompaniment});
+                             melody ? PartRole::Melody
+                             : bass ? PartRole::Bass
+                                    : PartRole::Accompaniment});
         }
 
         Source = path;
         Midi = std::move(song);
         Parts = std::move(parts);
-        AudioSource = audio;
-        RecoveredTail = !audio && reader.RecoveredLastTrack();
+        RecoveredTail = reader.RecoveredLastTrack();
         return {};
     }
 

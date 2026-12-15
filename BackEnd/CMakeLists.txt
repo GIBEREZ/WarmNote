@@ -42,13 +42,12 @@ set(warmnote_fit_sources
     Arranger/InstrumentFit.cpp Arranger/FitScoring.cpp Arranger/AutoArrangement.cpp)
 add_library(warmnote_music STATIC
     Studio.cpp Instrument/InstrumentMapper.cpp
-    Audio/AudioImporter.cpp Audio/Transcriber.cpp
     Audio/SampleBank.cpp Audio/SampleMixer.cpp
     Arranger/Quantizer.cpp Arranger/Arranger.cpp Arranger/Harp.cpp Arranger/WindfeatherDrum.cpp
     ${warmnote_fit_sources}
     Converter/MidiToParamConverter.cpp Converter/ParamWriter.cpp)
 target_link_libraries(warmnote_music PUBLIC warmnote_midi warmnote_instruments PRIVATE warmnote_playback
-    mfplat mfreadwrite mfuuid ole32 windowsapp)
+    ole32 windowsapp)
 
 foreach(target warmnote_instruments warmnote_playback warmnote_midi warmnote_music)
     target_include_directories(${target} PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -64,6 +63,6 @@ warmnote_configure_target(warmnote_playback ${warmnote_profile_headers}
     BackEnd/Player.h BackEnd/Core.h BackEnd/Control.h BackEnd/Score.h
     BackEnd/ActionLayer/KeyCodeInputLayer.h BackEnd/ActionLayer/SpecialKeyLayer.h
     BackEnd/ActionLayer/TremoloLayer.h)
-warmnote_configure_target(warmnote_music BackEnd/Audio/AudioImporter.h ${warmnote_studio_headers}
+warmnote_configure_target(warmnote_music ${warmnote_studio_headers}
     BackEnd/Arranger/Arranger.h BackEnd/Arranger/InstrumentStrategies.h
     BackEnd/Arranger/Quantizer.h BackEnd/Arranger/FitScoring.h BackEnd/Arranger/AutoArrangement.h)
